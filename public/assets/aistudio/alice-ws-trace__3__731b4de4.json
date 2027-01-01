@@ -1,0 +1,1231 @@
+{
+  "capturedAt": "2027-01-01T21:39:16.757Z",
+  "rpcStateOk": true,
+  "variants": [
+    {
+      "variant": "A_long_no_dialog_full_vins",
+      "wsConnected": true,
+      "wsCloseCode": 1000,
+      "wsError": null,
+      "effectiveMode": "External",
+      "replyText": "",
+      "receivedFrames": [
+        {
+          "parsedKind": "ack",
+          "namespace": "System",
+          "name": "SynchronizeStateResponse",
+          "done": false,
+          "textPreview": "",
+          "body": {
+            "format": "json",
+            "data": {
+              "directive": {
+                "payload": {
+                  "SessionId": "<REDACTED len=35>"
+                },
+                "header": {
+                  "name": "SynchronizeStateResponse",
+                  "refMessageId": "3ffd07b7-31f6-4c49-a1f4-86b15f7a25ff",
+                  "namespace": "System"
+                }
+              }
+            }
+          }
+        },
+        {
+          "parsedKind": "other",
+          "namespace": "System",
+          "name": "InputStartAck",
+          "done": false,
+          "textPreview": "",
+          "body": {
+            "format": "json",
+            "data": {
+              "directive": {
+                "payload": {
+                  "input_start_ack": {
+                    "request_start_time": 1798839557237381
+                  }
+                },
+                "header": {
+                  "name": "InputStartAck",
+                  "refMessageId": "067057c6-7fe3-4615-a7b1-1a8bd2f75f9f",
+                  "messageId": "5b8ffe2d-984954dd-9b690827-577ab4e8",
+                  "namespace": "System"
+                }
+              }
+            }
+          }
+        },
+        {
+          "parsedKind": "stream_start",
+          "namespace": "Vins",
+          "name": "VinsResponse",
+          "done": false,
+          "textPreview": "",
+          "body": {
+            "format": "json",
+            "data": {
+              "streaming": {
+                "source": "InitialRequest"
+              },
+              "directive": {
+                "payload": {
+                  "version": "tags/releases/alice/megamind/stable-738-6@22826637",
+                  "sbs_eligible": true,
+                  "header": {
+                    "response_id": "78ead88f-f98997d7-86541d71-39d4cda9",
+                    "ref_message_id": "067057c6-7fe3-4615-a7b1-1a8bd2f75f9f",
+                    "request_id": "99abb186-e993-42f6-852f-07b9ad6ad573",
+                    "session_id": "<REDACTED len=35>",
+                    "dialog_id": null
+                  },
+                  "response": {
+                    "alice_2_effective_settings": {
+                      "effective_settings": {
+                        "preset": "agents_RnServiceAliceExpert",
+                        "mode": "External"
+                      }
+                    },
+                    "directives": [],
+                    "experiments": {},
+                    "streaming_options": {},
+                    "card": null,
+                    "quality_storage": {},
+                    "chat_dialog_update": [
+                      {
+                        "add_message_request": {
+                          "resolved_settings": {
+                            "mode": "Base"
+                          },
+                          "effective_settings": {
+                            "preset": "agents_RnServiceAliceExpert",
+                            "mode": "External"
+                          },
+                          "message_contexts": [
+                            {
+                              "message_context_data": "<MAX_DEPTH>",
+                              "message_context_key": "<REDACTED>"
+                            }
+                          ],
+                          "messages": [
+                            {
+                              "internal_dialog_type": "<MAX_DEPTH>",
+                              "request_id": "<MAX_DEPTH>",
+                              "history_message_id": "<MAX_DEPTH>",
+                              "ts_ms": "<MAX_DEPTH>",
+                              "content": "<MAX_DEPTH>"
+                            }
+                          ],
+                          "common_req_info": {
+                            "subscription_type": "BASE",
+                            "device_id": "00000000000005766512431798831498",
+                            "feature_limiter_request": {
+                              "RequestId": "<MAX_DEPTH>",
+                              "Experiments": "<MAX_DEPTH>",
+                              "UserClass": "<MAX_DEPTH>",
+                              "UserId": "<MAX_DEPTH>"
+                            },
+                            "supported_features": {
+                              "supports_unlimited_dialogs_creation": "<MAX_DEPTH>",
+                              "supports_default_dialog_as_dedicated": "<MAX_DEPTH>",
+                              "supports_multi_model_dialogs": "<MAX_DEPTH>"
+                            },
+                            "app_id": "ru.yandex.webstandalone.desktop",
+                            "puid_hash": "<REDACTED len=32>",
+                            "uuid": "<REDACTED len=32>"
+                          }
+                        }
+                      }
+                    ],
+                    "directives_execution_policy": "BeforeSpeech",
+                    "is_streaming": true,
+                    "cards": []
+                  },
+                  "effective_alice_2_settings": {
+                    "preset": "agents_RnServiceAliceExpert",
+                    "mode": "External"
+                  },
+                  "voice_response": {
+                    "uniproxy_directives": [
+                      {
+                        "non_transparent_context_save_directive": {
+                          "switch_to_agent_mode": {}
+                        }
+                      }
+                    ],
+                    "is_streaming_response": true
+                  },
+                  "counteractivation_features": {
+                    "scenario_features": {
+                      "is_general_conversation": true
+                    }
+                  }
+                },
+                "header": {
+                  "name": "VinsResponse",
+                  "refMessageId": "067057c6-7fe3-4615-a7b1-1a8bd2f75f9f",
+                  "messageId": "cd239e06-697a08c0-11f08d2b-6603713f",
+                  "namespace": "Vins"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "variant": "B_long_dedicated_chat_rpc_check",
+      "wsConnected": true,
+      "wsCloseCode": 1000,
+      "wsError": null,
+      "effectiveMode": "External",
+      "replyText": "",
+      "receivedFrames": [
+        {
+          "parsedKind": "ack",
+          "namespace": "System",
+          "name": "SynchronizeStateResponse",
+          "done": false,
+          "textPreview": "",
+          "body": {
+            "format": "json",
+            "data": {
+              "directive": {
+                "payload": {
+                  "SessionId": "<REDACTED len=35>"
+                },
+                "header": {
+                  "name": "SynchronizeStateResponse",
+                  "refMessageId": "665790f1-31dc-419a-8d31-7f0b9b19ebb1",
+                  "namespace": "System"
+                }
+              }
+            }
+          }
+        },
+        {
+          "parsedKind": "other",
+          "namespace": "System",
+          "name": "InputStartAck",
+          "done": false,
+          "textPreview": "",
+          "body": {
+            "format": "json",
+            "data": {
+              "directive": {
+                "payload": {
+                  "input_start_ack": {
+                    "request_start_time": 1798839578024730
+                  }
+                },
+                "header": {
+                  "name": "InputStartAck",
+                  "refMessageId": "e945c45b-6cd8-4bc3-bff6-bf6efcb6b2c1",
+                  "messageId": "4c9db884-6696f7fa-f3eba208-8af19362",
+                  "namespace": "System"
+                }
+              }
+            }
+          }
+        },
+        {
+          "parsedKind": "stream_start",
+          "namespace": "Vins",
+          "name": "VinsResponse",
+          "done": false,
+          "textPreview": "",
+          "body": {
+            "format": "json",
+            "data": {
+              "streaming": {
+                "source": "InitialRequest",
+                "routing": {
+                  "dialog_id": "369343b2-ab46-4b4d-82f7-2307bded1920"
+                }
+              },
+              "directive": {
+                "payload": {
+                  "version": "tags/releases/alice/megamind/stable-738-6@22826637",
+                  "sbs_eligible": true,
+                  "header": {
+                    "response_id": "8cf0a93e-bac42429-ab137854-7d1eb138",
+                    "ref_message_id": "e945c45b-6cd8-4bc3-bff6-bf6efcb6b2c1",
+                    "request_id": "132ec697-a515-4c6b-9858-4710b82752ae",
+                    "session_id": "<REDACTED len=35>",
+                    "dialog_id": "369343b2-ab46-4b4d-82f7-2307bded1920"
+                  },
+                  "response": {
+                    "alice_2_effective_settings": {
+                      "effective_settings": {
+                        "preset": "agents_RnServiceAliceExpert",
+                        "mode": "External"
+                      }
+                    },
+                    "directives": [],
+                    "experiments": {},
+                    "streaming_options": {},
+                    "card": null,
+                    "quality_storage": {},
+                    "chat_dialog_update": [
+                      {
+                        "create_dialog_request": {
+                          "internal_dialog_type": "DHDT_STD_CHAT",
+                          "dialog_type": "DEDICATED_CHAT",
+                          "alice2_mode_info": {
+                            "mode": "Base"
+                          },
+                          "title": "Привет! Назови столицу Италии и подробно объясни почему так называется. Как профессор по истории.",
+                          "ts_ms": "1798839578027",
+                          "dialog_id": "369343b2-ab46-4b4d-82f7-2307bded1920",
+                          "common_req_info": {
+                            "subscription_type": "BASE",
+                            "device_id": "00000000000005766512431798831498",
+                            "supported_features": {
+                              "supports_unlimited_dialogs_creation": "<MAX_DEPTH>",
+                              "supports_default_dialog_as_dedicated": "<MAX_DEPTH>",
+                              "supports_multi_model_dialogs": "<MAX_DEPTH>"
+                            },
+                            "app_id": "ru.yandex.webstandalone.desktop",
+                            "puid_hash": "<REDACTED len=32>",
+                            "uuid": "<REDACTED len=32>"
+                          }
+                        }
+                      },
+                      {
+                        "add_message_request": {
+                          "resolved_settings": {
+                            "mode": "Base"
+                          },
+                          "effective_settings": {
+                            "preset": "agents_RnServiceAliceExpert",
+                            "mode": "External"
+                          },
+                          "message_contexts": [
+                            {
+                              "message_context_data": "<MAX_DEPTH>",
+                              "message_context_key": "<REDACTED>"
+                            }
+                          ],
+                          "messages": [
+                            {
+                              "internal_dialog_type": "<MAX_DEPTH>",
+                              "request_id": "<MAX_DEPTH>",
+                              "history_message_id": "<MAX_DEPTH>",
+                              "ts_ms": "<MAX_DEPTH>",
+                              "content": "<MAX_DEPTH>",
+                              "dialog_id": "<MAX_DEPTH>"
+                            }
+                          ],
+                          "common_req_info": {
+                            "subscription_type": "BASE",
+                            "device_id": "00000000000005766512431798831498",
+                            "feature_limiter_request": {
+                              "RequestId": "<MAX_DEPTH>",
+                              "Experiments": "<MAX_DEPTH>",
+                              "UserClass": "<MAX_DEPTH>",
+                              "UserId": "<MAX_DEPTH>"
+                            },
+                            "supported_features": {
+                              "supports_unlimited_dialogs_creation": "<MAX_DEPTH>",
+                              "supports_default_dialog_as_dedicated": "<MAX_DEPTH>",
+                              "supports_multi_model_dialogs": "<MAX_DEPTH>"
+                            },
+                            "app_id": "ru.yandex.webstandalone.desktop",
+                            "puid_hash": "<REDACTED len=32>",
+                            "uuid": "<REDACTED len=32>"
+                          }
+                        }
+                      }
+                    ],
+                    "directives_execution_policy": "BeforeSpeech",
+                    "is_streaming": true,
+                    "cards": []
+                  },
+                  "effective_alice_2_settings": {
+                    "preset": "agents_RnServiceAliceExpert",
+                    "mode": "External"
+                  },
+                  "voice_response": {
+                    "uniproxy_directives": [
+                      {
+                        "non_transparent_context_save_directive": {
+                          "switch_to_agent_mode": {}
+                        }
+                      }
+                    ],
+                    "is_streaming_response": true
+                  },
+                  "counteractivation_features": {
+                    "scenario_features": {
+                      "is_general_conversation": true
+                    }
+                  }
+                },
+                "header": {
+                  "name": "VinsResponse",
+                  "refMessageId": "e945c45b-6cd8-4bc3-bff6-bf6efcb6b2c1",
+                  "messageId": "b484920e-981b5d80-39c81342-3a3eb11d",
+                  "namespace": "Vins"
+                }
+              }
+            }
+          }
+        },
+        {
+          "parsedKind": "delta",
+          "namespace": "Vins",
+          "name": "DeferredAliceResponse",
+          "done": false,
+          "textPreview": "",
+          "body": {
+            "format": "json",
+            "data": {
+              "streaming": {
+                "source": "InitialRequest",
+                "routing": {
+                  "dialog_id": "369343b2-ab46-4b4d-82f7-2307bded1920"
+                }
+              },
+              "directive": {
+                "payload": {
+                  "serialized_response": "<REDACTED_TOKEN len=3908>",
+                  "json_response": {
+                    "response_partial_num": 7,
+                    "base_response": {
+                      "cards": [
+                        {
+                          "card_id": "futuris_status_artifact",
+                          "neuro_structured_blocks_card": {
+                            "json_rephrase_items": "[]",
+                            "plain_text": "Привет! Столица Италии — **Рим**, и это один из тех городов, чьё имя древнее самой письменной истории. Давайте разберёмся, откуда оно взялось — как я люблю говорить студентам: этимология столицы — это расчёсывать волосы истории, там всегда ...<truncated len=250>",
+                            "json_structured_data": "{\"BlocksData\":[{\"Id\":\"Root\",\"IsFinalState\":false,\"LastUpdatedStreamingRevision\":\"0\",\"ContinuesStreamingCompatibilitySinceRev\":\"0\",\"MetaType\":\"Compositional\",\"ContentType\":\"VerticalComposition\",\"CompositionInfo\":{\"ChildIds\":[\"ReasoningSteps_...<truncated len=1994>",
+                            "json_source_data": "[]"
+                          }
+                        }
+                      ]
+                    },
+                    "request_id": "132ec697-a515-4c6b-9858-4710b82752ae"
+                  }
+                },
+                "header": {
+                  "name": "DeferredAliceResponse",
+                  "refMessageId": "e945c45b-6cd8-4bc3-bff6-bf6efcb6b2c1",
+                  "messageId": "84b09961-9d4a154-578bd48b-3f9f7797",
+                  "namespace": "Vins"
+                }
+              }
+            }
+          }
+        },
+        {
+          "parsedKind": "delta",
+          "namespace": "Vins",
+          "name": "DeferredAliceResponse",
+          "done": false,
+          "textPreview": "",
+          "body": {
+            "format": "json",
+            "data": {
+              "streaming": {
+                "source": "InitialRequest",
+                "routing": {
+                  "dialog_id": "369343b2-ab46-4b4d-82f7-2307bded1920"
+                }
+              },
+              "directive": {
+                "payload": {
+                  "serialized_response": "<REDACTED_TOKEN len=5044>",
+                  "json_response": {
+                    "response_partial_num": 8,
+                    "base_response": {
+                      "cards": [
+                        {
+                          "card_id": "futuris_status_artifact",
+                          "neuro_structured_blocks_card": {
+                            "json_rephrase_items": "[]",
+                            "plain_text": "Привет! Столица Италии — **Рим**, и это один из тех городов, чьё имя древнее самой письменной истории. Давайте разберёмся, откуда оно взялось — как я люблю говорить студентам: этимология столицы — это расчёсывать волосы истории, там всегда ...<truncated len=500>",
+                            "json_structured_data": "{\"BlocksData\":[{\"Id\":\"Root\",\"IsFinalState\":false,\"LastUpdatedStreamingRevision\":\"0\",\"ContinuesStreamingCompatibilitySinceRev\":\"0\",\"MetaType\":\"Compositional\",\"ContentType\":\"VerticalComposition\",\"CompositionInfo\":{\"ChildIds\":[\"ReasoningSteps_...<truncated len=2250>",
+                            "json_source_data": "[]"
+                          }
+                        }
+                      ]
+                    },
+                    "request_id": "132ec697-a515-4c6b-9858-4710b82752ae"
+                  }
+                },
+                "header": {
+                  "name": "DeferredAliceResponse",
+                  "refMessageId": "e945c45b-6cd8-4bc3-bff6-bf6efcb6b2c1",
+                  "messageId": "56d6a1d5-aaffa574-b8ae21e0-47d13f30",
+                  "namespace": "Vins"
+                }
+              }
+            }
+          }
+        },
+        {
+          "parsedKind": "delta",
+          "namespace": "Vins",
+          "name": "DeferredAliceResponse",
+          "done": false,
+          "textPreview": "",
+          "body": {
+            "format": "json",
+            "data": {
+              "streaming": {
+                "source": "InitialRequest",
+                "routing": {
+                  "dialog_id": "369343b2-ab46-4b4d-82f7-2307bded1920"
+                }
+              },
+              "directive": {
+                "payload": {
+                  "serialized_response": "<REDACTED_TOKEN len=5044>",
+                  "json_response": {
+                    "response_partial_num": 9,
+                    "base_response": {
+                      "cards": [
+                        {
+                          "card_id": "futuris_status_artifact",
+                          "neuro_structured_blocks_card": {
+                            "json_rephrase_items": "[]",
+                            "plain_text": "Привет! Столица Италии — **Рим**, и это один из тех городов, чьё имя древнее самой письменной истории. Давайте разберёмся, откуда оно взялось — как я люблю говорить студентам: этимология столицы — это расчёсывать волосы истории, там всегда ...<truncated len=500>",
+                            "json_structured_data": "{\"BlocksData\":[{\"Id\":\"Root\",\"IsFinalState\":false,\"LastUpdatedStreamingRevision\":\"0\",\"ContinuesStreamingCompatibilitySinceRev\":\"0\",\"MetaType\":\"Compositional\",\"ContentType\":\"VerticalComposition\",\"CompositionInfo\":{\"ChildIds\":[\"ReasoningSteps_...<truncated len=2250>",
+                            "json_source_data": "[]"
+                          }
+                        }
+                      ]
+                    },
+                    "request_id": "132ec697-a515-4c6b-9858-4710b82752ae"
+                  }
+                },
+                "header": {
+                  "name": "DeferredAliceResponse",
+                  "refMessageId": "e945c45b-6cd8-4bc3-bff6-bf6efcb6b2c1",
+                  "messageId": "7b70efe5-75923ce0-3206a8fe-9273f34e",
+                  "namespace": "Vins"
+                }
+              }
+            }
+          }
+        },
+        {
+          "parsedKind": "delta",
+          "namespace": "Vins",
+          "name": "DeferredAliceResponse",
+          "done": false,
+          "textPreview": "",
+          "body": {
+            "format": "json",
+            "data": {
+              "streaming": {
+                "source": "InitialRequest",
+                "routing": {
+                  "dialog_id": "369343b2-ab46-4b4d-82f7-2307bded1920"
+                }
+              },
+              "directive": {
+                "payload": {
+                  "serialized_response": "<REDACTED_TOKEN len=5044>",
+                  "json_response": {
+                    "response_partial_num": 10,
+                    "base_response": {
+                      "cards": [
+                        {
+                          "card_id": "futuris_status_artifact",
+                          "neuro_structured_blocks_card": {
+                            "json_rephrase_items": "[]",
+                            "plain_text": "Привет! Столица Италии — **Рим**, и это один из тех городов, чьё имя древнее самой письменной истории. Давайте разберёмся, откуда оно взялось — как я люблю говорить студентам: этимология столицы — это расчёсывать волосы истории, там всегда ...<truncated len=500>",
+                            "json_structured_data": "{\"BlocksData\":[{\"Id\":\"Root\",\"IsFinalState\":false,\"LastUpdatedStreamingRevision\":\"0\",\"ContinuesStreamingCompatibilitySinceRev\":\"0\",\"MetaType\":\"Compositional\",\"ContentType\":\"VerticalComposition\",\"CompositionInfo\":{\"ChildIds\":[\"ReasoningSteps_...<truncated len=2250>",
+                            "json_source_data": "[]"
+                          }
+                        }
+                      ]
+                    },
+                    "request_id": "132ec697-a515-4c6b-9858-4710b82752ae"
+                  }
+                },
+                "header": {
+                  "name": "DeferredAliceResponse",
+                  "refMessageId": "e945c45b-6cd8-4bc3-bff6-bf6efcb6b2c1",
+                  "messageId": "53077cd2-5ae56c1c-28892eaa-d5630870",
+                  "namespace": "Vins"
+                }
+              }
+            }
+          }
+        },
+        {
+          "parsedKind": "delta",
+          "namespace": "Vins",
+          "name": "DeferredAliceResponse",
+          "done": false,
+          "textPreview": "",
+          "body": {
+            "format": "json",
+            "data": {
+              "streaming": {
+                "source": "InitialRequest",
+                "routing": {
+                  "dialog_id": "369343b2-ab46-4b4d-82f7-2307bded1920"
+                }
+              },
+              "directive": {
+                "payload": {
+                  "serialized_response": "<REDACTED_TOKEN len=5044>",
+                  "json_response": {
+                    "response_partial_num": 11,
+                    "base_response": {
+                      "cards": [
+                        {
+                          "card_id": "futuris_status_artifact",
+                          "neuro_structured_blocks_card": {
+                            "json_rephrase_items": "[]",
+                            "plain_text": "Привет! Столица Италии — **Рим**, и это один из тех городов, чьё имя древнее самой письменной истории. Давайте разберёмся, откуда оно взялось — как я люблю говорить студентам: этимология столицы — это расчёсывать волосы истории, там всегда ...<truncated len=500>",
+                            "json_structured_data": "{\"BlocksData\":[{\"Id\":\"Root\",\"IsFinalState\":false,\"LastUpdatedStreamingRevision\":\"0\",\"ContinuesStreamingCompatibilitySinceRev\":\"0\",\"MetaType\":\"Compositional\",\"ContentType\":\"VerticalComposition\",\"CompositionInfo\":{\"ChildIds\":[\"ReasoningSteps_...<truncated len=2250>",
+                            "json_source_data": "[]"
+                          }
+                        }
+                      ]
+                    },
+                    "request_id": "132ec697-a515-4c6b-9858-4710b82752ae"
+                  }
+                },
+                "header": {
+                  "name": "DeferredAliceResponse",
+                  "refMessageId": "e945c45b-6cd8-4bc3-bff6-bf6efcb6b2c1",
+                  "messageId": "c1c41f1c-7653328a-64451c9-94976e80",
+                  "namespace": "Vins"
+                }
+              }
+            }
+          }
+        },
+        {
+          "parsedKind": "delta",
+          "namespace": "Vins",
+          "name": "DeferredAliceResponse",
+          "done": false,
+          "textPreview": "",
+          "body": {
+            "format": "json",
+            "data": {
+              "streaming": {
+                "source": "InitialRequest",
+                "routing": {
+                  "dialog_id": "369343b2-ab46-4b4d-82f7-2307bded1920"
+                }
+              },
+              "directive": {
+                "payload": {
+                  "serialized_response": "<REDACTED_TOKEN len=7480>",
+                  "json_response": {
+                    "response_partial_num": 16,
+                    "base_response": {
+                      "cards": [
+                        {
+                          "card_id": "futuris_status_artifact",
+                          "neuro_structured_blocks_card": {
+                            "json_rephrase_items": "[]",
+                            "plain_text": "Привет! Столица Италии — **Рим**, и это один из тех городов, чьё имя древнее самой письменной истории. Давайте разберёмся, откуда оно взялось — как я люблю говорить студентам: этимология столицы — это расчёсывать волосы истории, там всегда ...<truncated len=1000>",
+                            "json_structured_data": "{\"BlocksData\":[{\"Id\":\"Root\",\"IsFinalState\":false,\"LastUpdatedStreamingRevision\":\"0\",\"ContinuesStreamingCompatibilitySinceRev\":\"0\",\"MetaType\":\"Compositional\",\"ContentType\":\"VerticalComposition\",\"CompositionInfo\":{\"ChildIds\":[\"ReasoningSteps_...<truncated len=2754>",
+                            "json_source_data": "[]"
+                          }
+                        }
+                      ]
+                    },
+                    "request_id": "132ec697-a515-4c6b-9858-4710b82752ae"
+                  }
+                },
+                "header": {
+                  "name": "DeferredAliceResponse",
+                  "refMessageId": "e945c45b-6cd8-4bc3-bff6-bf6efcb6b2c1",
+                  "messageId": "87494d46-ab7057b-5f67f4b5-16a0b28c",
+                  "namespace": "Vins"
+                }
+              }
+            }
+          }
+        },
+        {
+          "parsedKind": "delta",
+          "namespace": "Vins",
+          "name": "DeferredAliceResponse",
+          "done": false,
+          "textPreview": "",
+          "body": {
+            "format": "json",
+            "data": {
+              "streaming": {
+                "source": "InitialRequest",
+                "routing": {
+                  "dialog_id": "369343b2-ab46-4b4d-82f7-2307bded1920"
+                }
+              },
+              "directive": {
+                "payload": {
+                  "serialized_response": "<REDACTED_TOKEN len=9820>",
+                  "json_response": {
+                    "response_partial_num": 21,
+                    "base_response": {
+                      "cards": [
+                        {
+                          "card_id": "futuris_status_artifact",
+                          "neuro_structured_blocks_card": {
+                            "json_rephrase_items": "[]",
+                            "plain_text": "Привет! Столица Италии — **Рим**, и это один из тех городов, чьё имя древнее самой письменной истории. Давайте разберёмся, откуда оно взялось — как я люблю говорить студентам: этимология столицы — это расчёсывать волосы истории, там всегда ...<truncated len=1500>",
+                            "json_structured_data": "{\"BlocksData\":[{\"Id\":\"Root\",\"IsFinalState\":false,\"LastUpdatedStreamingRevision\":\"0\",\"ContinuesStreamingCompatibilitySinceRev\":\"0\",\"MetaType\":\"Compositional\",\"ContentType\":\"VerticalComposition\",\"CompositionInfo\":{\"ChildIds\":[\"ReasoningSteps_...<truncated len=3258>",
+                            "json_source_data": "[]"
+                          }
+                        }
+                      ]
+                    },
+                    "request_id": "132ec697-a515-4c6b-9858-4710b82752ae"
+                  }
+                },
+                "header": {
+                  "name": "DeferredAliceResponse",
+                  "refMessageId": "e945c45b-6cd8-4bc3-bff6-bf6efcb6b2c1",
+                  "messageId": "9b78d1ed-b944f438-5686dd9d-1d11a8d3",
+                  "namespace": "Vins"
+                }
+              }
+            }
+          }
+        },
+        {
+          "parsedKind": "delta",
+          "namespace": "Vins",
+          "name": "DeferredAliceResponse",
+          "done": false,
+          "textPreview": "",
+          "body": {
+            "format": "json",
+            "data": {
+              "streaming": {
+                "source": "InitialRequest",
+                "routing": {
+                  "dialog_id": "369343b2-ab46-4b4d-82f7-2307bded1920"
+                }
+              },
+              "directive": {
+                "payload": {
+                  "serialized_response": "<REDACTED_TOKEN len=11004>",
+                  "json_response": {
+                    "response_partial_num": 25,
+                    "base_response": {
+                      "cards": [
+                        {
+                          "card_id": "futuris_status_artifact",
+                          "neuro_structured_blocks_card": {
+                            "json_rephrase_items": "[]",
+                            "plain_text": "Привет! Столица Италии — **Рим**, и это один из тех городов, чьё имя древнее самой письменной истории. Давайте разберёмся, откуда оно взялось — как я люблю говорить студентам: этимология столицы — это расчёсывать волосы истории, там всегда ...<truncated len=1750>",
+                            "json_structured_data": "{\"BlocksData\":[{\"Id\":\"Root\",\"IsFinalState\":false,\"LastUpdatedStreamingRevision\":\"0\",\"ContinuesStreamingCompatibilitySinceRev\":\"0\",\"MetaType\":\"Compositional\",\"ContentType\":\"VerticalComposition\",\"CompositionInfo\":{\"ChildIds\":[\"ReasoningSteps_...<truncated len=3508>",
+                            "json_source_data": "[]"
+                          }
+                        }
+                      ]
+                    },
+                    "request_id": "132ec697-a515-4c6b-9858-4710b82752ae"
+                  }
+                },
+                "header": {
+                  "name": "DeferredAliceResponse",
+                  "refMessageId": "e945c45b-6cd8-4bc3-bff6-bf6efcb6b2c1",
+                  "messageId": "58d60748-962a2767-95a0cfa3-9f0e5400",
+                  "namespace": "Vins"
+                }
+              }
+            }
+          }
+        },
+        {
+          "parsedKind": "delta",
+          "namespace": "Vins",
+          "name": "DeferredAliceResponse",
+          "done": false,
+          "textPreview": "",
+          "body": {
+            "format": "json",
+            "data": {
+              "streaming": {
+                "source": "InitialRequest",
+                "routing": {
+                  "dialog_id": "369343b2-ab46-4b4d-82f7-2307bded1920"
+                }
+              },
+              "directive": {
+                "payload": {
+                  "serialized_response": "<REDACTED_TOKEN len=12208>",
+                  "json_response": {
+                    "response_partial_num": 30,
+                    "base_response": {
+                      "cards": [
+                        {
+                          "card_id": "futuris_status_artifact",
+                          "neuro_structured_blocks_card": {
+                            "json_rephrase_items": "[]",
+                            "plain_text": "Привет! Столица Италии — **Рим**, и это один из тех городов, чьё имя древнее самой письменной истории. Давайте разберёмся, откуда оно взялось — как я люблю говорить студентам: этимология столицы — это расчёсывать волосы истории, там всегда ...<truncated len=2000>",
+                            "json_structured_data": "{\"BlocksData\":[{\"Id\":\"Root\",\"IsFinalState\":false,\"LastUpdatedStreamingRevision\":\"0\",\"ContinuesStreamingCompatibilitySinceRev\":\"0\",\"MetaType\":\"Compositional\",\"ContentType\":\"VerticalComposition\",\"CompositionInfo\":{\"ChildIds\":[\"ReasoningSteps_...<truncated len=3762>",
+                            "json_source_data": "[]"
+                          }
+                        }
+                      ]
+                    },
+                    "request_id": "132ec697-a515-4c6b-9858-4710b82752ae"
+                  }
+                },
+                "header": {
+                  "name": "DeferredAliceResponse",
+                  "refMessageId": "e945c45b-6cd8-4bc3-bff6-bf6efcb6b2c1",
+                  "messageId": "2ffd05d-3aa3a9b3-c4053bf6-79b8eb25",
+                  "namespace": "Vins"
+                }
+              }
+            }
+          }
+        },
+        {
+          "parsedKind": "delta",
+          "namespace": "Vins",
+          "name": "DeferredAliceResponse",
+          "done": false,
+          "textPreview": "",
+          "body": {
+            "format": "json",
+            "data": {
+              "streaming": {
+                "source": "InitialRequest",
+                "routing": {
+                  "dialog_id": "369343b2-ab46-4b4d-82f7-2307bded1920"
+                }
+              },
+              "directive": {
+                "payload": {
+                  "serialized_response": "<REDACTED_TOKEN len=12208>",
+                  "json_response": {
+                    "response_partial_num": 33,
+                    "base_response": {
+                      "cards": [
+                        {
+                          "card_id": "futuris_status_artifact",
+                          "neuro_structured_blocks_card": {
+                            "json_rephrase_items": "[]",
+                            "plain_text": "Привет! Столица Италии — **Рим**, и это один из тех городов, чьё имя древнее самой письменной истории. Давайте разберёмся, откуда оно взялось — как я люблю говорить студентам: этимология столицы — это расчёсывать волосы истории, там всегда ...<truncated len=2000>",
+                            "json_structured_data": "{\"BlocksData\":[{\"Id\":\"Root\",\"IsFinalState\":false,\"LastUpdatedStreamingRevision\":\"0\",\"ContinuesStreamingCompatibilitySinceRev\":\"0\",\"MetaType\":\"Compositional\",\"ContentType\":\"VerticalComposition\",\"CompositionInfo\":{\"ChildIds\":[\"ReasoningSteps_...<truncated len=3762>",
+                            "json_source_data": "[]"
+                          }
+                        }
+                      ]
+                    },
+                    "request_id": "132ec697-a515-4c6b-9858-4710b82752ae"
+                  }
+                },
+                "header": {
+                  "name": "DeferredAliceResponse",
+                  "refMessageId": "e945c45b-6cd8-4bc3-bff6-bf6efcb6b2c1",
+                  "messageId": "2b9fe9dd-bd3f6215-8e129d73-830d0ef3",
+                  "namespace": "Vins"
+                }
+              }
+            }
+          }
+        },
+        {
+          "parsedKind": "delta",
+          "namespace": "Vins",
+          "name": "DeferredAliceResponse",
+          "done": false,
+          "textPreview": "",
+          "body": {
+            "format": "json",
+            "data": {
+              "streaming": {
+                "source": "InitialRequest",
+                "routing": {
+                  "dialog_id": "369343b2-ab46-4b4d-82f7-2307bded1920"
+                }
+              },
+              "directive": {
+                "payload": {
+                  "serialized_response": "<REDACTED_TOKEN len=16736>",
+                  "json_response": {
+                    "response_partial_num": 40,
+                    "base_response": {
+                      "cards": [
+                        {
+                          "card_id": "futuris_status_artifact",
+                          "neuro_structured_blocks_card": {
+                            "json_rephrase_items": "[]",
+                            "plain_text": "Привет! Столица Италии — **Рим**, и это один из тех городов, чьё имя древнее самой письменной истории. Давайте разберёмся, откуда оно взялось — как я люблю говорить студентам: этимология столицы — это расчёсывать волосы истории, там всегда ...<truncated len=2870>",
+                            "json_structured_data": "{\"BlocksData\":[{\"Id\":\"Root\",\"IsFinalState\":false,\"LastUpdatedStreamingRevision\":\"0\",\"ContinuesStreamingCompatibilitySinceRev\":\"0\",\"MetaType\":\"Compositional\",\"ContentType\":\"VerticalComposition\",\"CompositionInfo\":{\"ChildIds\":[\"ReasoningSteps_...<truncated len=4896>",
+                            "json_source_data": "[]"
+                          }
+                        }
+                      ]
+                    },
+                    "request_id": "132ec697-a515-4c6b-9858-4710b82752ae"
+                  }
+                },
+                "header": {
+                  "name": "DeferredAliceResponse",
+                  "refMessageId": "e945c45b-6cd8-4bc3-bff6-bf6efcb6b2c1",
+                  "messageId": "9311eb1-1a593812-336f8484-f81eae84",
+                  "namespace": "Vins"
+                }
+              }
+            }
+          }
+        },
+        {
+          "parsedKind": "final",
+          "namespace": "Vins",
+          "name": "DeferredAliceResponse",
+          "done": true,
+          "textPreview": "",
+          "body": {
+            "format": "json",
+            "data": {
+              "streaming": {
+                "source": "InitialRequest",
+                "routing": {
+                  "dialog_id": "369343b2-ab46-4b4d-82f7-2307bded1920"
+                }
+              },
+              "directive": {
+                "payload": {
+                  "serialized_response": "<REDACTED_TOKEN len=17096>",
+                  "json_response": {
+                    "is_last": true,
+                    "response_partial_num": 42,
+                    "base_response": {
+                      "cards": [
+                        {
+                          "card_id": "futuris_status_artifact",
+                          "neuro_structured_blocks_card": {
+                            "json_rephrase_items": "[]",
+                            "plain_text": "Привет! Столица Италии — **Рим**, и это один из тех городов, чьё имя древнее самой письменной истории. Давайте разберёмся, откуда оно взялось — как я люблю говорить студентам: этимология столицы — это расчёсывать волосы истории, там всегда ...<truncated len=2870>",
+                            "json_structured_data": "{\"BlocksData\":[{\"Id\":\"Root\",\"IsFinalState\":true,\"LastUpdatedStreamingRevision\":\"0\",\"ContinuesStreamingCompatibilitySinceRev\":\"0\",\"MetaType\":\"Compositional\",\"ContentType\":\"VerticalComposition\",\"CompositionInfo\":{\"ChildIds\":[\"ReasoningSteps_1...<truncated len=4895>",
+                            "json_source_data": "[]"
+                          }
+                        }
+                      ]
+                    },
+                    "chat_history_response_keys": "<REDACTED>",
+                    "request_id": "132ec697-a515-4c6b-9858-4710b82752ae"
+                  }
+                },
+                "header": {
+                  "name": "DeferredAliceResponse",
+                  "refMessageId": "e945c45b-6cd8-4bc3-bff6-bf6efcb6b2c1",
+                  "messageId": "ab0a64b0-2b1ef10f-2bdce975-b05ca9da",
+                  "namespace": "Vins"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dialogRpcCheck": {
+        "format": "json",
+        "data": {
+          "objects": [
+            {
+              "dialog": {
+                "dialog_id": "369343b2-ab46-4b4d-82f7-2307bded1920",
+                "creation_ts_ms": "1798839578027",
+                "title": "Столица Италии: история названия",
+                "last_update_ts_ms": "1798839578028",
+                "alice_2_settings": {
+                  "mode": "Base"
+                },
+                "dialog_type": "DEDICATED_CHAT",
+                "dialog_state": "COMMON",
+                "last_read_ts_ms": "1798839578026",
+                "original_title": "Привет! Назови столицу Италии и подробно объясни почему так называется. Как профессор по истории.",
+                "hide_ts_ms": "1806615578027",
+                "expire_ts_ms": "1806701978027"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "variant": "C_long_no_features",
+      "wsConnected": true,
+      "wsCloseCode": null,
+      "wsError": null,
+      "effectiveMode": "Base",
+      "replyText": "Давайте поищем",
+      "receivedFrames": [
+        {
+          "parsedKind": "ack",
+          "namespace": "System",
+          "name": "SynchronizeStateResponse",
+          "done": false,
+          "textPreview": "",
+          "body": {
+            "format": "json",
+            "data": {
+              "directive": {
+                "payload": {
+                  "SessionId": "<REDACTED len=35>"
+                },
+                "header": {
+                  "name": "SynchronizeStateResponse",
+                  "refMessageId": "ec608d8f-0bf0-4e4f-bd29-92dbcc178ef0",
+                  "namespace": "System"
+                }
+              }
+            }
+          }
+        },
+        {
+          "parsedKind": "other",
+          "namespace": "System",
+          "name": "InputStartAck",
+          "done": false,
+          "textPreview": "",
+          "body": {
+            "format": "json",
+            "data": {
+              "directive": {
+                "payload": {
+                  "input_start_ack": {
+                    "request_start_time": 1798839584147384
+                  }
+                },
+                "header": {
+                  "name": "InputStartAck",
+                  "refMessageId": "0b139b54-6e0d-4e28-96c6-e90e044d2130",
+                  "messageId": "3273b2c2-e85837c3-d042e647-b4b65653",
+                  "namespace": "System"
+                }
+              }
+            }
+          }
+        },
+        {
+          "parsedKind": "final",
+          "namespace": "Vins",
+          "name": "VinsResponse",
+          "done": true,
+          "textPreview": "Давайте поищем",
+          "body": {
+            "format": "json",
+            "data": {
+              "streaming": {
+                "source": "InitialRequest"
+              },
+              "directive": {
+                "payload": {
+                  "version": "tags/releases/alice/megamind/stable-738-6@22826637",
+                  "sbs_eligible": true,
+                  "header": {
+                    "response_id": "32979ed8-7901d8d7-b96aa190-8c5bb2e1",
+                    "ref_message_id": "0b139b54-6e0d-4e28-96c6-e90e044d2130",
+                    "request_id": "d4ef5e4c-a19c-4a22-bef5-c48089e69e90",
+                    "session_id": "<REDACTED len=35>",
+                    "dialog_id": null
+                  },
+                  "response": {
+                    "card": {
+                      "card_id": "42f35aa9-25b15121-bce54ff2-d7c2ad63",
+                      "type": "text_with_button",
+                      "text": "Давайте поищем",
+                      "buttons": [
+                        {
+                          "type": "action",
+                          "title": "Поискать в Яндексе",
+                          "directives": [
+                            {
+                              "name": "<MAX_DEPTH>",
+                              "payload": "<MAX_DEPTH>",
+                              "sub_name": "<MAX_DEPTH>",
+                              "type": "<MAX_DEPTH>",
+                              "is_led_silent": "<MAX_DEPTH>"
+                            },
+                            {
+                              "name": "<MAX_DEPTH>",
+                              "payload": "<MAX_DEPTH>",
+                              "ignore_answer": "<MAX_DEPTH>",
+                              "type": "<MAX_DEPTH>",
+                              "is_led_silent": "<MAX_DEPTH>"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "cards": [
+                      {
+                        "card_id": "42f35aa9-25b15121-bce54ff2-d7c2ad63",
+                        "type": "text_with_button",
+                        "text": "Давайте поищем",
+                        "buttons": [
+                          {
+                            "type": "action",
+                            "title": "Поискать в Яндексе",
+                            "directives": [
+                              "<MAX_DEPTH>",
+                              "<MAX_DEPTH>"
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "quality_storage": {
+                      "post_win_reason": "WR_FORMULA",
+                      "scenarios_information": {
+                        "FindPoi": {
+                          "reason": "LR_NOT_ENABLED",
+                          "classification_stage": "ECS_PRE"
+                        },
+                        "ForeignSkills": "<REDACTED>",
+                        "Vins": {
+                          "reason": "LR_NOT_ENABLED",
+                          "classification_stage": "ECS_PRE"
+                        },
+                        "TestScenario": {
+                          "reason": "LR_NOT_ENABLED",
+                          "classification_stage": "ECS_PRE"
+                        },
+                        "Agenticmind": {
+                          "reason": "LR_NOT_ENABLED",
+                          "classification_stage": "ECS_PRE"
+                        },
+                        "HardcodedResponse": {
+                          "reason": "LR_IRRELEVANT",
+                          "classification_stage": "ECS_POST"
+                        },
+                        "HollywoodMusic": {
+                          "reason": "LR_FORMULA",
+                          "classification_stage": "ECS_POST"
+                        },
+                        "ContentSearch": {
+                          "reason": "LR_NOT_ENABLED",
+                          "classification_stage": "ECS_PRE"
+                        },
+                        "MultiQuerySequencer": {
+                          "reason": "LR_NOT_ENABLED",
+                          "classification_stage": "ECS_PRE"
+                        },
+                        "GeneralConversation": {
+                          "reason": "LR_FORMULA",
+                          "classification_stage": "ECS_POST"
+                        },
+                        "News": {
+                          "reason": "LR_NOT_ENABLED",
+                          "classification_stage": "ECS_PRE"
+                        },
+                        "OpenAppsFixlist": {
+                          "reason": "LR_NOT_ENABLED",
+                          "classification_stage": "ECS_PRE"
+                        },
+                        "GptFuncPrototype": {
+                          "reason": "LR_NOT_ENABLED",
+                          "classification_stage": "ECS_PRE"
+                        },
+                        "SkillDiscoveryGc": "<REDACTED>",
+                        "Alice4Business": {
+                          "reason": "LR_NOT_ENABLED",
+                          "classification_stage": "ECS_PRE"
+                        },
+                        "GeneralConversationTr": {
+                          "reason": "LR_UNSUPPORTED_LANGUAGE",
+                          "classification_stage": "ECS_PRE"
+                        },
+                        "NaviExternalConfirmationTr": {
+                          "reason": "LR_UNSUPPORTED_LANGUAGE",
+                          "classification_stage": "ECS_PRE"
+                        },
+                        "Video": {
+                          "reason": "LR_NOT_ENABLED",
+                          "classification_stage": "ECS_PRE"
+                        },
+                        "SideSpeech": "<REDACTED>",
+                        "SkillsDiscovery": "<REDACTED>",
+                        "DialogovoB2b": {
+                          "reason": "LR_NOT_ENABLED",
+                          "classification_stage": "ECS_PRE"
+                        },
+                        "FactOrConversation": {
+                          "reason": "LR_NOT_ENABLED",
+                          "classification_stage": "ECS_PRE"
+                        },
+                        "ForeignGeo": {
+                          "reason": "LR_UNSUPPORTED_LANGUAGE",
+                          "classification_stage": "ECS_PRE"
+                        },
+                        "Oim": {
+                          "reason": "LR_NOT_ENABLED",
+                          "classification_stage": "ECS_PRE"
+                        },
+                        "SerpEthic": {
+                          "reason": "LR_EARLY_PRIORITY",
+                          "classification_stage": "ECS_POST"
+                        },
+                        "AliceStubResponse": {
+                          "reason": "LR_NOT_ENABLED",
+                          "classification_stage": "ECS_PRE"
+                        }
+                      },
+                      "pre_predicts": {
+                        "GeneralConversation": -3.52724671,
+                        "alice.general_conversation": 0,
+                        "Search": 3.12198853,
+                        "HollywoodMusic": -5.42793083,
+                        "SerpEthic": 0,
+                        "HardcodedResponse": 0
+                      },
+                      "post_predicts": {
+                        "GeneralConversation": -1.08745384,
+                        "Search": 1.35476327,
+                        "HollywoodMusic": -7.10867453
+                      }
+                    },
+                    "experiments": {},
+                    "alice_2_effective_settings": {
+                      "effective_settings": {
+                        "mode": "Base"
+                      }
+                    },
+                    "directives_execution_policy": "BeforeSpeech",
+                    "directives": [
+                      {
+                        "name": "open_uri",
+                        "payload": {
+                          "uri": "https://yandex.by/search/?l10n=ru&lr=157&query_source=alice&text=%D0%BD%D0%B0%D0%B7%D0%BE%D0%B2%D0%B8%20%D1%81%D1%82%D0%BE%D0%BB%D0%B8%D1%86%D1%83%20%D0%B8%D1%82%D0%B0%D0%BB%D0%B8%D0%B8%20%D0%B8%20%D0%BF%D0%BE%D0%B4%D1%80%D0%BE%D0%B1%D0%BD%...<truncated len=551>",
+                          "open_in_current_tab": null
+                        },
+                        "sub_name": "open_uri",
+                        "type": "client_action",
+                        "is_led_silent": true
+                      }
+                    ]
+                  },
+                  "effective_alice_2_settings": {
+                    "mode": "Base"
+                  },
+                  "voice_response": {},
+                  "counteractivation_features": {
+                    "has_directive": true,
+                    "scenario_features": {},
+                    "has_client_directive": true
+                  }
+                },
+                "header": {
+                  "name": "VinsResponse",
+                  "refMessageId": "0b139b54-6e0d-4e28-96c6-e90e044d2130",
+                  "messageId": "951d5113-ca777a1f-42496b9c-5d66178b",
+                  "namespace": "Vins"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

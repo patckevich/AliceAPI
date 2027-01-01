@@ -154,6 +154,30 @@ test('parseUniProxyMessage handles ack, delta, final, and errors', () => {
     assert.equal(deferredFinal.text, 'Париж');
     assert.equal(deferredFinal.dialogId, 'd-def-1');
 
+    const structuredDelta = alice.parseUniProxyMessage({
+        streaming: { source: 'InitialRequest', routing: { dialog_id: 'd-struct-1' } },
+        directive: {
+            header: { namespace: 'Vins', name: 'DeferredAliceResponse' },
+            payload: {
+                json_response: {
+                    response_partial_num: 7,
+                    base_response: {
+                        cards: [{
+                            card_id: 'futuris_status_artifact',
+                            neuro_structured_blocks_card: {
+                                plain_text: 'Привет! Столица Италии — **Рим**',
+                            },
+                        }],
+                    },
+                },
+            },
+        },
+    });
+    assert.equal(structuredDelta.kind, 'delta');
+    assert.equal(structuredDelta.done, false);
+    assert.equal(structuredDelta.text, 'Привет! Столица Италии — **Рим**');
+    assert.equal(structuredDelta.dialogId, 'd-struct-1');
+
     const dialogCtrl = alice.parseUniProxyMessage({
         streaming: { source: 'BackgroundResponseStreaming', routing: { dialog_id: 'd-def-1' } },
         directive: {
@@ -189,13 +213,20 @@ test('runAliceCompletion completes handshake, streams deltas, and captures dialo
         lastUsedAt: 0,
     };
     const deltas = [];
+    let lastWs = null;
+    class CapturingMockWS extends MockWebSocket {
+        constructor(url, options) { super(url, options); lastWs = this; }
+    }
     const result = await alice.runAliceCompletion(account, {
         text: 'Привет',
         mode: 'Pro',
         preset: '',
-        WebSocketImpl: MockWebSocket,
+        WebSocketImpl: CapturingMockWS,
         onDelta: (content, reasoning) => deltas.push({ content, reasoning }),
     });
+    const textInput = lastWs.sent.find(e => e?.event?.header?.name === 'TextInput');
+    assert.ok(textInput?.event?.payload?.header?.dialog_id, 'expected auto-generated dialog_id');
+    assert.equal(textInput?.event?.payload?.header?.dialog_type, 'DEDICATED_CHAT');
     assert.equal(result.dialogId, 'dlg-mock-1');
     assert.equal(result.text, 'Привет из mock Алисы!');
     assert.equal(result.reasoning, 'Краткое размышление');

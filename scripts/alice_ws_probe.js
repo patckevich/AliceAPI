@@ -194,35 +194,16 @@ async function main() {
     }
 
     const longPrompt = 'Привет! Назови столицу Италии и подробно объясни почему так называется. Как профессор по истории.';
-    const freshDialogId = crypto.randomUUID();
     const variants = [
         {
-            name: 'A_long_no_dialog_full_vins',
+            name: 'A_long_professor_dedicated_chat',
             params: {
                 text: longPrompt,
                 mode: 'Base',
-                includeExperiments: true,
-                includeFeatures: true,
-            },
-        },
-        {
-            name: 'B_long_dedicated_chat_rpc_check',
-            params: {
-                text: longPrompt,
-                mode: 'Base',
-                dialogId: freshDialogId,
+                dialogId: crypto.randomUUID(),
                 includeExperiments: true,
                 includeFeatures: true,
                 headerExtras: { dialog_type: 'DEDICATED_CHAT' },
-            },
-        },
-        {
-            name: 'C_long_no_features',
-            params: {
-                text: longPrompt,
-                mode: 'Base',
-                includeExperiments: true,
-                includeFeatures: false,
             },
         },
     ];
