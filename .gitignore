@@ -12,6 +12,7 @@ data/accounts/*.json
 .chrome-for-testing-profile-deepseek.stale-*/
 alice-auth.json
 alice-trace.json
+alice-ws-trace.json
 .chrome-for-testing-profile-alice/
 .chrome-for-testing-profile-alice.stale-*/
 *.session.json

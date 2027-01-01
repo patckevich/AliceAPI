@@ -57,7 +57,7 @@ function convertHarToTraceAndAuth(har) {
 
         for (const [k, v] of Object.entries(reqHeaders)) {
             const lk = k.toLowerCase();
-            if (/^(x-csrf-token|x-xsrf-token|x-retpath-y|authorization)$/i.test(lk) && v) {
+            if ((/^(x-csrf-token|x-xsrf-token|x-retpath-y|authorization)$/i.test(lk) || lk.startsWith('x-ya-')) && v) {
                 authHeaderNames.add(lk);
                 authHeaders[lk] = String(v);
             }

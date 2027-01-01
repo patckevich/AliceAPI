@@ -20,6 +20,7 @@ const events = require('events');
 const { spawnSync } = require('child_process');
 const { solvePOW } = require('./lib/pow');
 const { loadDotEnv } = require('./lib/env');
+const aliceProvider = require('./lib/providers/alice');
 
 // Real environment variables always win over .env.
 if (require.main === module) loadDotEnv(path.join(__dirname, '.env'));
@@ -456,8 +457,19 @@ async function readDeepSeekJsonResponse(resp, label, account) {
     if (!resp.ok) markAccountFailure(account, resp.status, label);
     return { json, text };
 }
+const aliceAccounts = [];
+const alicePoolState = { roundRobin: 0 };
+function reloadAliceAccounts() {
+    aliceAccounts.length = 0;
+    aliceAccounts.push(...aliceProvider.loadAliceAccounts(__dirname));
+    if (aliceAccounts.length > 0) {
+        console.log(`[ALICE] Loaded ${aliceAccounts.length} Alice auth account(s): ${aliceAccounts.map(a => a.id).join(', ')}`);
+    }
+    return aliceAccounts;
+}
 if (require.main === module) {
     loadDeepSeekConfig({ fatal: false });
+    reloadAliceAccounts();
 }
 
 function createSession() {
@@ -583,11 +595,13 @@ const MODEL_CONFIGS = {
             ? undefined
             : 'Image upload is disabled. Set DEEPSEEK_IMAGE_UPLOAD=1 to send images to the DeepSeek Web unified mode.',
     },
+    ...aliceProvider.ALICE_MODEL_CONFIGS,
 };
 
 const SUPPORTED_MODEL_IDS = Object.keys(MODEL_CONFIGS).filter(id => MODEL_CONFIGS[id].supported);
 const ALL_MODEL_CAPABILITIES = Object.fromEntries(Object.entries(MODEL_CONFIGS).map(([id, cfg]) => [id, {
     id,
+    provider: cfg.provider || 'deepseek',
     real_model: cfg.real_model,
     model_type: cfg.model_type,
     thinking_enabled: cfg.thinking_enabled,
@@ -2593,6 +2607,8 @@ const server = http.createServer(async (req, res) => {
             in_flight: inFlight,
             accounts: accounts.map(accountStatus),
             config_ready: hasAuthConfig(),
+            alice_accounts: aliceAccounts.map(aliceProvider.aliceAccountStatus),
+            alice_config_ready: aliceProvider.hasAliceAuth(aliceAccounts),
             session_reuse: { strategy: 'sticky per x-agent-session/user', ttl_minutes: Math.round(SESSION_TTL_MS / 60000), max_messages: MAX_MESSAGE_DEPTH, reset_all: 'POST /reset-session?agent=all' },
         });
         res.writeHead(200, { 'Content-Type': 'application/json' });
@@ -2604,16 +2620,24 @@ const server = http.createServer(async (req, res) => {
     // one account can serve right now, so an aggregator/LB won't route to a cold pool.
     if (req.method === 'GET' && url.pathname === '/readyz') {
         const now = Date.now();
-        const ready = accounts.filter(a => a.config.token && a.config.cookie && a.cooldownUntil <= now).length;
+        const dsReady = accounts.filter(a => a.config.token && a.config.cookie && a.cooldownUntil <= now).length;
+        const aliceReady = aliceAccounts.filter(a => (a.config.cookie || a.config.oauthToken) && a.cooldownUntil <= now).length;
+        const ready = dsReady + aliceReady;
         res.writeHead(ready > 0 ? 200 : 503, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ ready: ready > 0, ready_accounts: ready, total_accounts: accounts.length }));
+        res.end(JSON.stringify({
+            ready: ready > 0,
+            ready_accounts: ready,
+            total_accounts: accounts.length + aliceAccounts.length,
+            deepseek_ready_accounts: dsReady,
+            alice_ready_accounts: aliceReady,
+        }));
         return;
     }
 
     // Models: OpenAI-compatible list exposes only aliases verified to work through this proxy.
     if (req.method === 'GET' && url.pathname === '/v1/models') {
         res.writeHead(200, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ object: 'list', data: SUPPORTED_MODEL_IDS.map(id => ({ id, object: 'model', created: 1700000000, owned_by: 'deepseek-web', real_model: MODEL_CONFIGS[id].real_model, capabilities: MODEL_CONFIGS[id].capabilities })) }));
+        res.end(JSON.stringify({ object: 'list', data: SUPPORTED_MODEL_IDS.map(id => ({ id, object: 'model', created: 1700000000, owned_by: MODEL_CONFIGS[id].provider === 'alice' ? 'alice-yandex-web' : 'deepseek-web', real_model: MODEL_CONFIGS[id].real_model, capabilities: MODEL_CONFIGS[id].capabilities })) }));
         return;
     }
 
@@ -2816,6 +2840,38 @@ const server = http.createServer(async (req, res) => {
                 const pushContent = live.source('content');
                 return (content, reasoning) => { pushReasoning(reasoning); pushContent(content); };
             };
+
+            const modelCfg = resolveModelConfig(requestedModel);
+            if (modelCfg.provider === 'alice') {
+                const aliceAccount = aliceProvider.selectAliceAccount(aliceAccounts, alicePoolState);
+                const aliceSession = getOrCreateAgentSession(agentId);
+                const alicePromptText = buildBoundedPrompt(
+                    systemPrompt,
+                    hasExplicitConversationHistory(messages) ? '' : buildRecoveryHistoryPrefix(aliceSession.history),
+                    prompt
+                ).prompt;
+                const onAliceDelta = liveProgress();
+                const aliceResult = await aliceProvider.runAliceCompletion(aliceAccount, {
+                    text: alicePromptText,
+                    mode: modelCfg.alice_mode || 'Pro',
+                    preset: modelCfg.alice_preset || '',
+                    dialogId: aliceSession.aliceDialogId || null,
+                    signal: reqAbort.signal,
+                    onDelta: onAliceDelta || null,
+                });
+                if (aliceResult.dialogId) aliceSession.aliceDialogId = aliceResult.dialogId;
+                const fullAliceContent = String(aliceResult.text || '');
+                const aliceReasoning = String(aliceResult.reasoning || '');
+                const aliceToolCall = allowedToolNames.size > 0 ? parseToolCall(fullAliceContent, allowedToolNames) : null;
+                storeHistory(aliceSession, prompt, fullAliceContent, aliceToolCall);
+                const openaiResponse = aliceToolCall
+                    ? buildToolCallResponse(aliceToolCall, requestedModel, clientPromptText, aliceReasoning)
+                    : buildTextResponse(fullAliceContent, clientPromptText, requestedModel, aliceReasoning, 'stop');
+                if (live) live.finish(openaiResponse);
+                else sendCompletion(res, apiMode, false, openaiResponse);
+                console.log(`${agentTag} [alice:${aliceAccount.id}] ${stream ? 'Streamed' : 'Response'} ${apiMode} (${requestedModel}, ${Date.now() - startTime}ms, ${fullAliceContent.length} chars)`);
+                return;
+            }
 
             // One DeepSeek chat generates one answer at a time, and a second
             // turn sent meanwhile would land on the wrong parent message. The
@@ -3326,6 +3382,7 @@ async function runAuthScript() {
 function printStatus() {
     console.log(`\n${formatWatermark()}`);
     console.log(`Auth: ${hasAuthConfig() ? '✅ OK' : '❌ не найден deepseek-auth.json'}`);
+    console.log(`Alice Auth: ${aliceProvider.hasAliceAuth(aliceAccounts) ? '✅ OK' : '⚠️ не найден alice-auth.json (npm run alice:har / alice:capture)'}`);
     console.log(`Auth source: ${process.env.DEEPSEEK_AUTH_DIR || DS_CONFIG_PATH}`);
     console.log(`Аккаунты: ${accounts.length ? accounts.map(a => `${a.id}${a.cooldownUntil > Date.now() ? ' (cooldown)' : ''}`).join(', ') : 'нет'}`);
     console.log(`Рабочие модели: ${SUPPORTED_MODEL_IDS.join(', ')}`);
@@ -3469,6 +3526,8 @@ module.exports = {
         sweepIdleSessions,
         sessions,
         accounts,
+        aliceAccounts,
+        reloadAliceAccounts,
         selectAccountForSession,
         isProxyAuthorized,
         loadProxyApiKey,

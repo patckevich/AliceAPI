@@ -861,7 +861,7 @@ test('remote sessions roll over once their accumulated context gets too large', 
 });
 
 test('every supported model alias targets the unified DeepSeek Web mode (#31)', () => {
-  for (const id of serverInternals.SUPPORTED_MODEL_IDS) {
+  for (const id of serverInternals.SUPPORTED_MODEL_IDS.filter(m => (serverInternals.MODEL_CONFIGS[m].provider || 'deepseek') === 'deepseek')) {
     assert.equal(serverInternals.MODEL_CONFIGS[id].model_type, 'default', id);
   }
   assert.equal(serverInternals.resolveModelConfig('deepseek-expert').thinking_enabled, true);

@@ -55,7 +55,7 @@ const SAFE_HEADER_NAMES = new Set([
     'sec-fetch-site',
 ]);
 const IGNORED_URL_RE =
-    /(\.(?:png|jpe?g|gif|webp|svg|ico|woff2?|ttf|otf|eot|css|map|mp3|mp4|webm|wasm)(?:\?|$))|(mc\.yandex\.|metrika\.|an\.yandex\.|yastatic\.net|yandex-metrica|report\.yandex|clck\.yandex|strm\.yandex|favicon|fonts\.googleapis|google-analytics)/i;
+    /(\.(?:png|jpe?g|gif|webp|svg|ico|woff2?|ttf|otf|eot|css|map|mp3|mp4|webm|wasm)(?:\?|$))|(mc\.yandex\.|metrika\.|an\.yandex\.|yastatic\.net|yandex-metrica|report\.yandex|clck\.yandex|strm\.yandex|favicon|fonts\.googleapis|google-analytics|iot\.quasar\.yandex\.|surveys\.yandex\.|\/clck\/|\/messenger\/api\/unread_count)/i;
 const INTERESTING_HOST_RE = /(^|\.)(alice\.yandex\.(ru|net|com|by|kz|uz|com\.tr)|yandex\.(ru|net|com|by|kz|uz|com\.tr)|ya\.ru)$/i;
 
 function isInterestingUrl(rawUrl) {
@@ -501,7 +501,7 @@ async function main() {
             const rawHeaders = req.headers || {};
             for (const [k, v] of Object.entries(rawHeaders)) {
                 const lk = k.toLowerCase();
-                if (/^(x-csrf-token|x-xsrf-token|x-retpath-y|authorization)$/i.test(lk) && v) {
+                if ((/^(x-csrf-token|x-xsrf-token|x-retpath-y|authorization)$/i.test(lk) || lk.startsWith('x-ya-')) && v) {
                     authHeaderNames.add(lk);
                     authHeaders[lk] = String(v);
                 }

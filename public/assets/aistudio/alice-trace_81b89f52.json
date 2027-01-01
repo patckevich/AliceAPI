@@ -1,0 +1,2804 @@
+{
+  "capturedAt": "2027-01-01T20:29:21.830Z",
+  "target": "https://alice.yandex.ru/",
+  "source": "har",
+  "detectedAuthHeaderNames": [],
+  "cookieCount": 25,
+  "http": [
+    {
+      "method": "POST",
+      "type": "XHR",
+      "urlInfo": {
+        "origin": "https://yandex.ru",
+        "pathname": "/clck/click",
+        "queryKeys": [],
+        "url": "https://yandex.ru/clck/click"
+      },
+      "requestHeaders": {
+        "accept": "*/*",
+        "content-type": "text/plain;charset=UTF-8",
+        "origin": "https://alice.yandex.ru",
+        "referer": "https://alice.yandex.ru/",
+        "cookie": "<REDACTED>"
+      },
+      "requestBody": null,
+      "status": 0,
+      "responseHeaders": {},
+      "mimeType": "",
+      "responseBody": null
+    },
+    {
+      "method": "GET",
+      "type": "XHR",
+      "urlInfo": {
+        "origin": "https://iot.quasar.yandex.ru",
+        "pathname": "/m/v3/user/devices",
+        "queryKeys": [],
+        "url": "https://iot.quasar.yandex.ru/m/v3/user/devices"
+      },
+      "requestHeaders": {
+        "accept": "application/json",
+        "referer": "https://alice.yandex.ru/",
+        "origin": "https://alice.yandex.ru",
+        "cookie": "<REDACTED>",
+        "sec-fetch-dest": "empty",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-site"
+      },
+      "requestBody": null,
+      "status": 200,
+      "responseHeaders": {
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "<REDACTED>"
+      },
+      "mimeType": "application/json; charset=utf-8",
+      "responseBody": {
+        "format": "json",
+        "data": {
+          "status": "ok",
+          "request_id": "211a18fd-9371-4d05-b819-d01efc720e73",
+          "households": [
+            {
+              "id": "d60a984b-eb5c-4f9b-af3e-a48143aaf54e",
+              "name": "Дом",
+              "type": "households.types.personal",
+              "is_current": true,
+              "aliases": [],
+              "smart_scenarios": [
+                {
+                  "id": "45f0cea8-459a-4d78-9040-dc36d9e915fe",
+                  "active": false,
+                  "name": "Дома",
+                  "icon_id": "ac",
+                  "type": "temperature",
+                  "indoor_sensor_id": "a12ad31b-a23f-41e4-b6f5-c75e9c0165aa",
+                  "target_value": 18,
+                  "control_device_ids": [
+                    "e2fff84b-d1d0-4441-90eb-7bf0b0c52442"
+                  ],
+                  "household_ids": [
+                    "d60a984b-eb5c-4f9b-af3e-a48143aaf54e"
+                  ]
+                }
+              ],
+              "rooms": [
+                {
+                  "id": "196682c3-aa76-496c-962a-4a88184639ee",
+                  "name": "2 этаж",
+                  "items": [
+                    {
+                      "id": "a12ad31b-a23f-41e4-b6f5-c75e9c0165aa",
+                      "external_id": "bfff3246bdd6345d48z6gd",
+                      "name": "2 этаж",
+                      "type": "devices.types.sensor.climate",
+                      "original_type": "devices.types.sensor.climate",
+                      "icon_url": "<REDACTED_TOKEN len=81>",
+                      "capabilities": [],
+                      "properties": [
+                        {
+                          "type": "<MAX_DEPTH>",
+                          "retrievable": "<MAX_DEPTH>",
+                          "reportable": "<MAX_DEPTH>",
+                          "parameters": "<MAX_DEPTH>",
+                          "state": "<MAX_DEPTH>",
+                          "state_changed_at": "<MAX_DEPTH>",
+                          "last_updated": "<MAX_DEPTH>"
+                        },
+                        {
+                          "type": "<MAX_DEPTH>",
+                          "retrievable": "<MAX_DEPTH>",
+                          "reportable": "<MAX_DEPTH>",
+                          "parameters": "<MAX_DEPTH>",
+                          "state": "<MAX_DEPTH>",
+                          "state_changed_at": "<MAX_DEPTH>",
+                          "last_updated": "<MAX_DEPTH>"
+                        }
+                      ],
+                      "item_type": "device",
+                      "skill_id": "<REDACTED len=36>",
+                      "room_name": "2 этаж",
+                      "status_info": {
+                        "status": "online",
+                        "updated": 1798118543.013431,
+                        "changed": 1751012945.246119
+                      },
+                      "state": "online",
+                      "created": "2025-06-27T07:51:36Z",
+                      "parameters": {
+                        "device_info": {
+                          "manufacturer": "<MAX_DEPTH>",
+                          "model": "<MAX_DEPTH>",
+                          "hw_version": "<MAX_DEPTH>",
+                          "sw_version": "<MAX_DEPTH>"
+                        },
+                        "device_pin_info": {
+                          "status": "<MAX_DEPTH>"
+                        }
+                      },
+                      "smart_scenario_ids": [
+                        "45f0cea8-459a-4d78-9040-dc36d9e915fe"
+                      ],
+                      "smart_scenario_modes": [
+                        {
+                          "type": "<MAX_DEPTH>",
+                          "role": "<MAX_DEPTH>"
+                        }
+                      ]
+                    }
+                  ],
+                  "background_image": {
+                    "id": "default_1"
+                  }
+                },
+                {
+                  "id": "d501db56-fb30-4bbb-8e45-119e50b8c3c8",
+                  "name": "Коридор",
+                  "items": [
+                    {
+                      "id": "8714c289-59fa-4d1d-9074-0924e40ae04b",
+                      "external_id": "bf9c27e6b8b5cb6048b4uh",
+                      "name": "Коридор",
+                      "type": "devices.types.sensor.climate",
+                      "original_type": "devices.types.sensor.climate",
+                      "icon_url": "<REDACTED_TOKEN len=81>",
+                      "capabilities": [],
+                      "properties": [
+                        {
+                          "type": "<MAX_DEPTH>",
+                          "retrievable": "<MAX_DEPTH>",
+                          "reportable": "<MAX_DEPTH>",
+                          "parameters": "<MAX_DEPTH>",
+                          "state": "<MAX_DEPTH>",
+                          "state_changed_at": "<MAX_DEPTH>",
+                          "last_updated": "<MAX_DEPTH>"
+                        },
+                        {
+                          "type": "<MAX_DEPTH>",
+                          "retrievable": "<MAX_DEPTH>",
+                          "reportable": "<MAX_DEPTH>",
+                          "parameters": "<MAX_DEPTH>",
+                          "state": "<MAX_DEPTH>",
+                          "state_changed_at": "<MAX_DEPTH>",
+                          "last_updated": "<MAX_DEPTH>"
+                        }
+                      ],
+                      "item_type": "device",
+                      "skill_id": "<REDACTED len=36>",
+                      "room_name": "Коридор",
+                      "status_info": {
+                        "status": "online",
+                        "updated": 1798118549.879366,
+                        "changed": 1751012741.652878
+                      },
+                      "state": "online",
+                      "created": "2025-06-27T08:23:33Z",
+                      "parameters": {
+                        "device_info": {
+                          "manufacturer": "<MAX_DEPTH>",
+                          "model": "<MAX_DEPTH>",
+                          "hw_version": "<MAX_DEPTH>",
+                          "sw_version": "<MAX_DEPTH>"
+                        },
+                        "device_pin_info": {
+                          "status": "<MAX_DEPTH>"
+                        }
+                      },
+                      "smart_scenario_modes": [
+                        {
+                          "type": "<MAX_DEPTH>",
+                          "role": "<MAX_DEPTH>"
+                        }
+                      ]
+                    }
+                  ],
+                  "background_image": {
+                    "id": "hallway"
+                  }
+                },
+                {
+                  "id": "b87c1043-b18d-4144-800d-cc9468075a85",
+                  "name": "Котельная",
+                  "items": [
+                    {
+                      "id": "6de638a4-bb48-4144-8587-5f64fc61e8c9",
+                      "external_id": "bfb6dbdfd800b200647r7k",
+                      "name": "Датчик двери",
+                      "type": "devices.types.sensor.open",
+                      "original_type": "devices.types.sensor.open",
+                      "icon_url": "<REDACTED_TOKEN len=81>",
+                      "capabilities": [],
+                      "properties": [
+                        {
+                          "type": "<MAX_DEPTH>",
+                          "retrievable": "<MAX_DEPTH>",
+                          "reportable": "<MAX_DEPTH>",
+                          "parameters": "<MAX_DEPTH>",
+                          "state": "<MAX_DEPTH>",
+                          "last_activated": "<MAX_DEPTH>",
+                          "last_updated": "<MAX_DEPTH>"
+                        }
+                      ],
+                      "item_type": "device",
+                      "skill_id": "<REDACTED len=36>",
+                      "room_name": "Котельная",
+                      "status_info": {
+                        "status": "online",
+                        "updated": 1796803585.638434,
+                        "changed": 1751012744.943089
+                      },
+                      "state": "online",
+                      "created": "2025-06-27T08:23:32Z",
+                      "parameters": {
+                        "device_info": {
+                          "manufacturer": "<MAX_DEPTH>",
+                          "model": "<MAX_DEPTH>",
+                          "hw_version": "<MAX_DEPTH>",
+                          "sw_version": "<MAX_DEPTH>"
+                        },
+                        "device_pin_info": {
+                          "status": "<MAX_DEPTH>"
+                        }
+                      }
+                    },
+                    {
+                      "id": "e2fff84b-d1d0-4441-90eb-7bf0b0c52442",
+                      "external_id": "10022fc851",
+                      "name": "Электрокотёл",
+                      "type": "devices.types.switch",
+                      "original_type": "devices.types.switch",
+                      "icon_url": "<REDACTED_TOKEN len=82>",
+                      "capabilities": [
+                        {
+                          "reportable": "<MAX_DEPTH>",
+                          "retrievable": "<MAX_DEPTH>",
+                          "type": "<MAX_DEPTH>",
+                          "state": "<MAX_DEPTH>",
+                          "parameters": "<MAX_DEPTH>",
+                          "can_be_deferred": "<MAX_DEPTH>"
+                        }
+                      ],
+                      "properties": [],
+                      "item_type": "device",
+                      "skill_id": "<REDACTED len=36>",
+                      "room_name": "Котельная",
+                      "status_info": {
+                        "status": "online",
+                        "reportable": true,
+                        "updated": 1796133286.336494,
+                        "changed": 1783164736.967278
+                      },
+                      "state": "online",
+                      "created": "2025-06-27T07:46:42Z",
+                      "parameters": {
+                        "device_info": {
+                          "manufacturer": "<MAX_DEPTH>",
+                          "model": "<MAX_DEPTH>"
+                        },
+                        "device_pin_info": {
+                          "status": "<MAX_DEPTH>"
+                        }
+                      },
+                      "smart_scenario_ids": [
+                        "45f0cea8-459a-4d78-9040-dc36d9e915fe"
+                      ],
+                      "smart_scenario_modes": [
+                        {
+                          "type": "<MAX_DEPTH>",
+                          "role": "<MAX_DEPTH>"
+                        }
+                      ]
+                    }
+                  ],
+                  "background_image": {
+                    "id": "default_3"
+                  }
+                },
+                {
+                  "id": "5192257d-0120-4824-bc97-9af1644f2379",
+                  "name": "Кухня",
+                  "items": [
+                    {
+                      "id": "0d97b7f4-7240-426b-a787-9a6e3e5e04e9",
+                      "external_id": "bfbf28fdaedf2fbba3lvsz",
+                      "name": "Кухня",
+                      "type": "devices.types.sensor.climate",
+                      "original_type": "devices.types.sensor.climate",
+                      "icon_url": "<REDACTED_TOKEN len=81>",
+                      "capabilities": [],
+                      "properties": [
+                        {
+                          "type": "<MAX_DEPTH>",
+                          "retrievable": "<MAX_DEPTH>",
+                          "reportable": "<MAX_DEPTH>",
+                          "parameters": "<MAX_DEPTH>",
+                          "state": "<MAX_DEPTH>",
+                          "state_changed_at": "<MAX_DEPTH>",
+                          "last_updated": "<MAX_DEPTH>"
+                        },
+                        {
+                          "type": "<MAX_DEPTH>",
+                          "retrievable": "<MAX_DEPTH>",
+                          "reportable": "<MAX_DEPTH>",
+                          "parameters": "<MAX_DEPTH>",
+                          "state": "<MAX_DEPTH>",
+                          "state_changed_at": "<MAX_DEPTH>",
+                          "last_updated": "<MAX_DEPTH>"
+                        }
+                      ],
+                      "item_type": "device",
+                      "skill_id": "<REDACTED len=36>",
+                      "room_name": "Кухня",
+                      "status_info": {
+                        "status": "online",
+                        "updated": 1798118553.968788,
+                        "changed": 1751012729.674479
+                      },
+                      "state": "online",
+                      "created": "2025-06-27T08:23:33Z",
+                      "parameters": {
+                        "device_info": {
+                          "manufacturer": "<MAX_DEPTH>",
+                          "model": "<MAX_DEPTH>",
+                          "hw_version": "<MAX_DEPTH>",
+                          "sw_version": "<MAX_DEPTH>"
+                        },
+                        "device_pin_info": {
+                          "status": "<MAX_DEPTH>"
+                        }
+                      },
+                      "smart_scenario_modes": [
+                        {
+                          "type": "<MAX_DEPTH>",
+                          "role": "<MAX_DEPTH>"
+                        }
+                      ]
+                    },
+                    {
+                      "id": "96b54df5-f991-487d-8a65-b8cc79856d48",
+                      "external_id": "bf5f3839a9ea7bccadpkix",
+                      "name": "Кухня 2",
+                      "type": "devices.types.sensor.climate",
+                      "original_type": "devices.types.sensor.climate",
+                      "icon_url": "<REDACTED_TOKEN len=81>",
+                      "capabilities": [],
+                      "properties": [
+                        {
+                          "type": "<MAX_DEPTH>",
+                          "retrievable": "<MAX_DEPTH>",
+                          "reportable": "<MAX_DEPTH>",
+                          "parameters": "<MAX_DEPTH>",
+                          "state": "<MAX_DEPTH>",
+                          "state_changed_at": "<MAX_DEPTH>",
+                          "last_updated": "<MAX_DEPTH>"
+                        },
+                        {
+                          "type": "<MAX_DEPTH>",
+                          "retrievable": "<MAX_DEPTH>",
+                          "reportable": "<MAX_DEPTH>",
+                          "parameters": "<MAX_DEPTH>",
+                          "state": "<MAX_DEPTH>",
+                          "state_changed_at": "<MAX_DEPTH>",
+                          "last_updated": "<MAX_DEPTH>"
+                        }
+                      ],
+                      "item_type": "device",
+                      "skill_id": "<REDACTED len=36>",
+                      "room_name": "Кухня",
+                      "status_info": {
+                        "status": "online",
+                        "updated": 1798030970.031161,
+                        "changed": 1751098497.993371
+                      },
+                      "state": "online",
+                      "created": "2025-06-28T08:14:37Z",
+                      "parameters": {
+                        "device_info": {
+                          "manufacturer": "<MAX_DEPTH>",
+                          "model": "<MAX_DEPTH>",
+                          "hw_version": "<MAX_DEPTH>",
+                          "sw_version": "<MAX_DEPTH>"
+                        },
+                        "device_pin_info": {
+                          "status": "<MAX_DEPTH>"
+                        }
+                      },
+                      "smart_scenario_modes": [
+                        {
+                          "type": "<MAX_DEPTH>",
+                          "role": "<MAX_DEPTH>"
+                        }
+                      ]
+                    }
+                  ],
+                  "background_image": {
+                    "id": "kitchen"
+                  }
+                },
+                {
+                  "id": "3914bee6-7e43-45cc-829d-21b9cd4a4365",
+                  "name": "Спальня",
+                  "items": [
+                    {
+                      "id": "d60de7de-3976-42b2-8986-ecbc00a89fbe",
+                      "external_id": "bf770c38187772bb05snfa",
+                      "name": "Спальня",
+                      "type": "devices.types.sensor.climate",
+                      "original_type": "devices.types.sensor.climate",
+                      "icon_url": "<REDACTED_TOKEN len=81>",
+                      "capabilities": [],
+                      "properties": [
+                        {
+                          "type": "<MAX_DEPTH>",
+                          "retrievable": "<MAX_DEPTH>",
+                          "reportable": "<MAX_DEPTH>",
+                          "parameters": "<MAX_DEPTH>",
+                          "state": "<MAX_DEPTH>",
+                          "state_changed_at": "<MAX_DEPTH>",
+                          "last_updated": "<MAX_DEPTH>"
+                        },
+                        {
+                          "type": "<MAX_DEPTH>",
+                          "retrievable": "<MAX_DEPTH>",
+                          "reportable": "<MAX_DEPTH>",
+                          "parameters": "<MAX_DEPTH>",
+                          "state": "<MAX_DEPTH>",
+                          "state_changed_at": "<MAX_DEPTH>",
+                          "last_updated": "<MAX_DEPTH>"
+                        }
+                      ],
+                      "item_type": "device",
+                      "skill_id": "<REDACTED len=36>",
+                      "room_name": "Спальня",
+                      "status_info": {
+                        "status": "online",
+                        "updated": 1798030974.864685,
+                        "changed": 1751012738.224256
+                      },
+                      "state": "online",
+                      "created": "2025-06-27T08:23:33Z",
+                      "parameters": {
+                        "device_info": {
+                          "manufacturer": "<MAX_DEPTH>",
+                          "model": "<MAX_DEPTH>",
+                          "hw_version": "<MAX_DEPTH>",
+                          "sw_version": "<MAX_DEPTH>"
+                        },
+                        "device_pin_info": {
+                          "status": "<MAX_DEPTH>"
+                        }
+                      },
+                      "smart_scenario_modes": [
+                        {
+                          "type": "<MAX_DEPTH>",
+                          "role": "<MAX_DEPTH>"
+                        }
+                      ]
+                    }
+                  ],
+                  "background_image": {
+                    "id": "bedroom"
+                  }
+                }
+              ],
+              "all": [
+                {
+                  "id": "a12ad31b-a23f-41e4-b6f5-c75e9c0165aa",
+                  "external_id": "bfff3246bdd6345d48z6gd",
+                  "name": "2 этаж",
+                  "type": "devices.types.sensor.climate",
+                  "original_type": "devices.types.sensor.climate",
+                  "icon_url": "<REDACTED_TOKEN len=81>",
+                  "capabilities": [],
+                  "properties": [
+                    {
+                      "type": "devices.properties.float",
+                      "retrievable": true,
+                      "reportable": false,
+                      "parameters": {
+                        "instance": "temperature",
+                        "name": "температура",
+                        "unit": "unit.temperature.celsius"
+                      },
+                      "state": {
+                        "percent": null,
+                        "status": null,
+                        "value": 14.9
+                      },
+                      "state_changed_at": "2026-12-24T13:22:22Z",
+                      "last_updated": "2026-12-24T13:22:22Z"
+                    },
+                    {
+                      "type": "devices.properties.float",
+                      "retrievable": true,
+                      "reportable": false,
+                      "parameters": {
+                        "instance": "humidity",
+                        "name": "влажность",
+                        "unit": "unit.percent"
+                      },
+                      "state": {
+                        "percent": 43,
+                        "status": "normal",
+                        "value": 43
+                      },
+                      "state_changed_at": "2026-12-23T13:02:36Z",
+                      "last_updated": "2026-12-24T13:22:22Z"
+                    }
+                  ],
+                  "item_type": "device",
+                  "skill_id": "<REDACTED len=36>",
+                  "room_name": "2 этаж",
+                  "status_info": {
+                    "status": "online",
+                    "updated": 1798118543.013431,
+                    "changed": 1751012945.246119
+                  },
+                  "state": "online",
+                  "created": "2025-06-27T07:51:36Z",
+                  "parameters": {
+                    "device_info": {
+                      "manufacturer": "Digma",
+                      "model": "DiSense T1",
+                      "hw_version": "1.0",
+                      "sw_version": "1.0"
+                    },
+                    "device_pin_info": {
+                      "status": "absent"
+                    }
+                  },
+                  "smart_scenario_ids": [
+                    "45f0cea8-459a-4d78-9040-dc36d9e915fe"
+                  ],
+                  "smart_scenario_modes": [
+                    {
+                      "type": "temperature",
+                      "role": "sensor"
+                    }
+                  ]
+                },
+                {
+                  "id": "6de638a4-bb48-4144-8587-5f64fc61e8c9",
+                  "external_id": "bfb6dbdfd800b200647r7k",
+                  "name": "Датчик двери",
+                  "type": "devices.types.sensor.open",
+                  "original_type": "devices.types.sensor.open",
+                  "icon_url": "<REDACTED_TOKEN len=81>",
+                  "capabilities": [],
+                  "properties": [
+                    {
+                      "type": "devices.properties.event",
+                      "retrievable": true,
+                      "reportable": false,
+                      "parameters": {
+                        "instance": "open",
+                        "name": "дверь/окно",
+                        "events": [
+                          "<MAX_DEPTH>",
+                          "<MAX_DEPTH>",
+                          "<MAX_DEPTH>",
+                          "<MAX_DEPTH>",
+                          "<MAX_DEPTH>",
+                          "<...1 more items>"
+                        ]
+                      },
+                      "state": {
+                        "instance": "open",
+                        "status": "normal",
+                        "value": "closed"
+                      },
+                      "last_activated": "2026-12-09T08:06:25Z",
+                      "last_updated": "2026-12-09T08:06:25Z"
+                    }
+                  ],
+                  "item_type": "device",
+                  "skill_id": "<REDACTED len=36>",
+                  "room_name": "Котельная",
+                  "status_info": {
+                    "status": "online",
+                    "updated": 1796803585.638434,
+                    "changed": 1751012744.943089
+                  },
+                  "state": "online",
+                  "created": "2025-06-27T08:23:32Z",
+                  "parameters": {
+                    "device_info": {
+                      "manufacturer": "Digma",
+                      "model": "DiSense D1",
+                      "hw_version": "1.0",
+                      "sw_version": "1.0"
+                    },
+                    "device_pin_info": {
+                      "status": "absent"
+                    }
+                  }
+                },
+                {
+                  "id": "8714c289-59fa-4d1d-9074-0924e40ae04b",
+                  "external_id": "bf9c27e6b8b5cb6048b4uh",
+                  "name": "Коридор",
+                  "type": "devices.types.sensor.climate",
+                  "original_type": "devices.types.sensor.climate",
+                  "icon_url": "<REDACTED_TOKEN len=81>",
+                  "capabilities": [],
+                  "properties": [
+                    {
+                      "type": "devices.properties.float",
+                      "retrievable": true,
+                      "reportable": false,
+                      "parameters": {
+                        "instance": "temperature",
+                        "name": "температура",
+                        "unit": "unit.temperature.celsius"
+                      },
+                      "state": {
+                        "percent": null,
+                        "status": null,
+                        "value": 13.9
+                      },
+                      "state_changed_at": "2026-12-24T13:22:29Z",
+                      "last_updated": "2026-12-24T13:22:29Z"
+                    },
+                    {
+                      "type": "devices.properties.float",
+                      "retrievable": true,
+                      "reportable": false,
+                      "parameters": {
+                        "instance": "humidity",
+                        "name": "влажность",
+                        "unit": "unit.percent"
+                      },
+                      "state": {
+                        "percent": 46,
+                        "status": "normal",
+                        "value": 46
+                      },
+                      "state_changed_at": "2026-12-24T13:22:29Z",
+                      "last_updated": "2026-12-24T13:22:29Z"
+                    }
+                  ],
+                  "item_type": "device",
+                  "skill_id": "<REDACTED len=36>",
+                  "room_name": "Коридор",
+                  "status_info": {
+                    "status": "online",
+                    "updated": 1798118549.879366,
+                    "changed": 1751012741.652878
+                  },
+                  "state": "online",
+                  "created": "2025-06-27T08:23:33Z",
+                  "parameters": {
+                    "device_info": {
+                      "manufacturer": "Digma",
+                      "model": "DiSense T1",
+                      "hw_version": "1.0",
+                      "sw_version": "1.0"
+                    },
+                    "device_pin_info": {
+                      "status": "absent"
+                    }
+                  },
+                  "smart_scenario_modes": [
+                    {
+                      "type": "temperature",
+                      "role": "sensor"
+                    }
+                  ]
+                },
+                {
+                  "id": "0d97b7f4-7240-426b-a787-9a6e3e5e04e9",
+                  "external_id": "bfbf28fdaedf2fbba3lvsz",
+                  "name": "Кухня",
+                  "type": "devices.types.sensor.climate",
+                  "original_type": "devices.types.sensor.climate",
+                  "icon_url": "<REDACTED_TOKEN len=81>",
+                  "capabilities": [],
+                  "properties": [
+                    {
+                      "type": "devices.properties.float",
+                      "retrievable": true,
+                      "reportable": false,
+                      "parameters": {
+                        "instance": "temperature",
+                        "name": "температура",
+                        "unit": "unit.temperature.celsius"
+                      },
+                      "state": {
+                        "percent": null,
+                        "status": null,
+                        "value": 12.5
+                      },
+                      "state_changed_at": "2026-12-24T13:22:33Z",
+                      "last_updated": "2026-12-24T13:22:33Z"
+                    },
+                    {
+                      "type": "devices.properties.float",
+                      "retrievable": true,
+                      "reportable": false,
+                      "parameters": {
+                        "instance": "humidity",
+                        "name": "влажность",
+                        "unit": "unit.percent"
+                      },
+                      "state": {
+                        "percent": 51,
+                        "status": "normal",
+                        "value": 51
+                      },
+                      "state_changed_at": "2026-12-24T13:22:33Z",
+                      "last_updated": "2026-12-24T13:22:33Z"
+                    }
+                  ],
+                  "item_type": "device",
+                  "skill_id": "<REDACTED len=36>",
+                  "room_name": "Кухня",
+                  "status_info": {
+                    "status": "online",
+                    "updated": 1798118553.968788,
+                    "changed": 1751012729.674479
+                  },
+                  "state": "online",
+                  "created": "2025-06-27T08:23:33Z",
+                  "parameters": {
+                    "device_info": {
+                      "manufacturer": "Digma",
+                      "model": "DiSense T1",
+                      "hw_version": "1.0",
+                      "sw_version": "1.0"
+                    },
+                    "device_pin_info": {
+                      "status": "absent"
+                    }
+                  },
+                  "smart_scenario_modes": [
+                    {
+                      "type": "temperature",
+                      "role": "sensor"
+                    }
+                  ]
+                },
+                {
+                  "id": "96b54df5-f991-487d-8a65-b8cc79856d48",
+                  "external_id": "bf5f3839a9ea7bccadpkix",
+                  "name": "Кухня 2",
+                  "type": "devices.types.sensor.climate",
+                  "original_type": "devices.types.sensor.climate",
+                  "icon_url": "<REDACTED_TOKEN len=81>",
+                  "capabilities": [],
+                  "properties": [
+                    {
+                      "type": "devices.properties.float",
+                      "retrievable": true,
+                      "reportable": false,
+                      "parameters": {
+                        "instance": "temperature",
+                        "name": "температура",
+                        "unit": "unit.temperature.celsius"
+                      },
+                      "state": {
+                        "percent": null,
+                        "status": null,
+                        "value": 12.8
+                      },
+                      "state_changed_at": "2026-12-23T13:02:49Z",
+                      "last_updated": "2026-12-23T13:02:49Z"
+                    },
+                    {
+                      "type": "devices.properties.float",
+                      "retrievable": true,
+                      "reportable": false,
+                      "parameters": {
+                        "instance": "humidity",
+                        "name": "влажность",
+                        "unit": "unit.percent"
+                      },
+                      "state": {
+                        "percent": 46,
+                        "status": "normal",
+                        "value": 46
+                      },
+                      "state_changed_at": "2026-12-23T13:02:49Z",
+                      "last_updated": "2026-12-23T13:02:49Z"
+                    }
+                  ],
+                  "item_type": "device",
+                  "skill_id": "<REDACTED len=36>",
+                  "room_name": "Кухня",
+                  "status_info": {
+                    "status": "online",
+                    "updated": 1798030970.031161,
+                    "changed": 1751098497.993371
+                  },
+                  "state": "online",
+                  "created": "2025-06-28T08:14:37Z",
+                  "parameters": {
+                    "device_info": {
+                      "manufacturer": "Digma",
+                      "model": "DiSense T1",
+                      "hw_version": "1.0",
+                      "sw_version": "1.0"
+                    },
+                    "device_pin_info": {
+                      "status": "absent"
+                    }
+                  },
+                  "smart_scenario_modes": [
+                    {
+                      "type": "temperature",
+                      "role": "sensor"
+                    }
+                  ]
+                },
+                "<...2 more items>"
+              ],
+              "all_background_image": {
+                "id": "all"
+              }
+            }
+          ],
+          "favorites": {
+            "properties": [],
+            "items": [
+              {
+                "type": "device",
+                "parameters": {
+                  "id": "e2fff84b-d1d0-4441-90eb-7bf0b0c52442",
+                  "external_id": "10022fc851",
+                  "name": "Электрокотёл",
+                  "type": "devices.types.switch",
+                  "original_type": "devices.types.switch",
+                  "icon_url": "<REDACTED_TOKEN len=82>",
+                  "capabilities": [
+                    {
+                      "reportable": true,
+                      "retrievable": true,
+                      "type": "devices.capabilities.on_off",
+                      "state": {
+                        "instance": "on",
+                        "value": false
+                      },
+                      "parameters": {
+                        "split": false
+                      },
+                      "can_be_deferred": true
+                    }
+                  ],
+                  "properties": [],
+                  "item_type": "device",
+                  "skill_id": "<REDACTED len=36>",
+                  "room_name": "Котельная",
+                  "status_info": {
+                    "status": "online",
+                    "reportable": true,
+                    "updated": 1796133286.336494,
+                    "changed": 1783164736.967278
+                  },
+                  "state": "online",
+                  "created": "2025-06-27T07:46:42Z",
+                  "parameters": {
+                    "device_info": {
+                      "manufacturer": "eWeLink Support Device",
+                      "model": "CK-BL602-4SW-HS"
+                    }
+                  },
+                  "smart_scenario_ids": [
+                    "45f0cea8-459a-4d78-9040-dc36d9e915fe"
+                  ],
+                  "smart_scenario_modes": [
+                    {
+                      "type": "temperature",
+                      "role": "control"
+                    }
+                  ]
+                },
+                "household_id": "d60a984b-eb5c-4f9b-af3e-a48143aaf54e",
+                "room_id": "b87c1043-b18d-4144-800d-cc9468075a85"
+              }
+            ],
+            "background_image": {
+              "id": "favorite"
+            }
+          },
+          "updates_url": "wss://push.yandex.ru/v2/subscribe/websocket?client=searchapp&filter=%7B%22rules%22%3A%5B%7B%22if%22%3A%7B%22%24event%22%3A%5B%22update_states%22%2C%22update_device_list%22%2C%22update_scenario_list%22%2C%22finish_discovery%22%2C%22add_voice...<truncated len=1603>",
+          "smart_scenarios": [
+            {
+              "id": "45f0cea8-459a-4d78-9040-dc36d9e915fe",
+              "active": false,
+              "name": "Дома",
+              "icon_id": "ac",
+              "type": "temperature",
+              "indoor_sensor_id": "a12ad31b-a23f-41e4-b6f5-c75e9c0165aa",
+              "target_value": 18,
+              "control_device_ids": [
+                "e2fff84b-d1d0-4441-90eb-7bf0b0c52442"
+              ],
+              "household_ids": [
+                "d60a984b-eb5c-4f9b-af3e-a48143aaf54e"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "type": "XHR",
+      "urlInfo": {
+        "origin": "https://alice.yandex.ru",
+        "pathname": "/rpc/gproxy/get_alice_apps",
+        "queryKeys": [],
+        "url": "https://alice.yandex.ru/rpc/gproxy/get_alice_apps"
+      },
+      "requestHeaders": {
+        "accept": "application/json",
+        "referer": "https://alice.yandex.ru/",
+        "content-type": "application/json",
+        "x-ya-app-id": "<REDACTED>",
+        "x-ya-app-type": "<REDACTED>",
+        "x-ya-application": "<REDACTED>",
+        "x-ya-client-analytics-info": "<REDACTED>",
+        "x-ya-device-id": "<REDACTED>",
+        "x-ya-device-model": "<REDACTED>",
+        "x-ya-experiments": "<REDACTED>",
+        "x-ya-language": "<REDACTED>",
+        "x-ya-platform": "<REDACTED>",
+        "x-ya-supported-features": "<REDACTED>",
+        "x-ya-test-ids": "<REDACTED>",
+        "x-ya-uuid": "<REDACTED>",
+        "origin": "https://alice.yandex.ru",
+        "cookie": "<REDACTED>",
+        "sec-fetch-dest": "empty",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-origin"
+      },
+      "requestBody": {
+        "format": "json",
+        "data": {}
+      },
+      "status": 200,
+      "responseHeaders": {
+        "x-yandex-req-id": "<REDACTED>",
+        "content-type": "application/json",
+        "x-req-id": "<REDACTED>",
+        "x-yandex-rtlog": "<REDACTED>",
+        "x-firefox-spdy": "<REDACTED>"
+      },
+      "mimeType": "application/json",
+      "responseBody": {
+        "format": "json",
+        "data": {
+          "apps": [
+            {
+              "app_id": "20195ef8-6e40-471b-9de2-1e7d7cdcf5ad",
+              "name": "Английский",
+              "short_description": "",
+              "main_logo_url": "<REDACTED_TOKEN len=97>",
+              "aliases": [],
+              "available_in_plus_menu": false,
+              "capabilities": {
+                "files": {
+                  "enabled": false,
+                  "supported_mime_types": []
+                }
+              },
+              "badges": {
+                "show_nda_badge": false,
+                "show_beta_badge": true
+              },
+              "available_without_login": false,
+              "debug_allowed": false
+            },
+            {
+              "app_id": "38add4b2-979d-4ac9-8689-496b0674b36a",
+              "name": "Тройка",
+              "short_description": "",
+              "main_logo_url": "<REDACTED_TOKEN len=97>",
+              "aliases": [],
+              "available_in_plus_menu": false,
+              "capabilities": {
+                "files": {
+                  "enabled": false,
+                  "supported_mime_types": []
+                }
+              },
+              "badges": {
+                "show_nda_badge": false,
+                "show_beta_badge": false
+              },
+              "available_without_login": false,
+              "debug_allowed": false
+            },
+            {
+              "app_id": "c01b1a62-d232-4b15-a8b5-dc972e672076",
+              "name": "Steam",
+              "short_description": "",
+              "main_logo_url": "<REDACTED_TOKEN len=97>",
+              "aliases": [],
+              "available_in_plus_menu": false,
+              "capabilities": {
+                "files": {
+                  "enabled": false,
+                  "supported_mime_types": []
+                }
+              },
+              "badges": {
+                "show_nda_badge": false,
+                "show_beta_badge": false
+              },
+              "available_without_login": false,
+              "debug_allowed": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "type": "XHR",
+      "urlInfo": {
+        "origin": "https://alice.yandex.ru",
+        "pathname": "/rpc/get_alice_state",
+        "queryKeys": [],
+        "url": "https://alice.yandex.ru/rpc/get_alice_state"
+      },
+      "requestHeaders": {
+        "accept": "application/json",
+        "referer": "https://alice.yandex.ru/",
+        "content-type": "application/json",
+        "x-ya-app-id": "<REDACTED>",
+        "x-ya-application": "<REDACTED>",
+        "x-ya-client-analytics-info": "<REDACTED>",
+        "x-ya-device-id": "<REDACTED>",
+        "x-ya-device-model": "<REDACTED>",
+        "x-ya-experiments": "<REDACTED>",
+        "x-ya-language": "<REDACTED>",
+        "x-ya-platform": "<REDACTED>",
+        "x-ya-supported-features": "<REDACTED>",
+        "x-ya-test-ids": "<REDACTED>",
+        "x-ya-uuid": "<REDACTED>",
+        "origin": "https://alice.yandex.ru",
+        "cookie": "<REDACTED>",
+        "sec-fetch-dest": "empty",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-origin"
+      },
+      "requestBody": {
+        "format": "json",
+        "data": {}
+      },
+      "status": 200,
+      "responseHeaders": {
+        "x-yandex-rtlog": "<REDACTED>",
+        "x-req-id": "<REDACTED>",
+        "x-yandex-req-id": "<REDACTED>",
+        "content-type": "application/json",
+        "x-firefox-spdy": "<REDACTED>"
+      },
+      "mimeType": "application/json",
+      "responseBody": {
+        "format": "json",
+        "data": {
+          "alice_pro_enabled": false,
+          "FileUploadParams": {
+            "SupportedFormatsParams": {
+              "audio/webm": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 2147483648
+              },
+              "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 104857600
+              },
+              "audio/x-wav": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 2147483648
+              },
+              "audio/mpeg": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 2147483648
+              },
+              "image/jpg": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 20971520
+              },
+              "application/fb2+xml": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 104857600
+              },
+              "application/vnd.ms-excel.template.macroEnabled.12": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 104857600
+              },
+              "audio/aac": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 2147483648
+              },
+              "application/x-zip-compressed": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 104857600
+              },
+              "application/vnd.openxmlformats-officedocument.spreadsheetml.template": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 104857600
+              },
+              "application/x-skill": "<REDACTED>",
+              "image/webp": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 20971520
+              },
+              "application/vnd.ms-excel.sheet.macroEnabled.12": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 104857600
+              },
+              "audio/x-m4a": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 2147483648
+              },
+              "audio/midi": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 2147483648
+              },
+              "audio/ogg": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 2147483648
+              },
+              "image/jpeg": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 20971520
+              },
+              "audio/wav": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 2147483648
+              },
+              "application/vnd.ms-excel": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 104857600
+              },
+              "application/msword": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 104857600
+              },
+              "application/x-mobipocket-ebook": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 104857600
+              },
+              "application/vnd.openxmlformats-officedocument.wordprocessingml.document": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 104857600
+              },
+              "text/*": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 104857600
+              },
+              "application/zip": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 104857600
+              },
+              "image/svg+xml": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 20971520
+              },
+              "application/vnd.adobe.pdf": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 104857600
+              },
+              "application/vnd.openxmlformats-officedocument.presentationml.presentation": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 104857600
+              },
+              "application/vnd.ms-powerpoint": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 104857600
+              },
+              "application/pdf": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 104857600
+              },
+              "application/epub+zip": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 104857600
+              },
+              "image/png": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 20971520
+              },
+              "audio/opus": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 2147483648
+              }
+            },
+            "SupportedFormats": {
+              "audio/webm": 2147483648,
+              "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": 104857600,
+              "audio/x-wav": 2147483648,
+              "audio/mpeg": 2147483648,
+              "image/jpg": 20971520,
+              "application/fb2+xml": 104857600,
+              "application/vnd.ms-excel.template.macroEnabled.12": 104857600,
+              "audio/aac": 2147483648,
+              "application/x-zip-compressed": 104857600,
+              "application/vnd.openxmlformats-officedocument.spreadsheetml.template": 104857600,
+              "application/x-skill": "<REDACTED>",
+              "image/webp": 20971520,
+              "application/vnd.ms-excel.sheet.macroEnabled.12": 104857600,
+              "audio/x-m4a": 2147483648,
+              "audio/midi": 2147483648,
+              "audio/ogg": 2147483648,
+              "image/jpeg": 20971520,
+              "audio/wav": 2147483648,
+              "application/vnd.ms-excel": 104857600,
+              "application/msword": 104857600,
+              "application/x-mobipocket-ebook": 104857600,
+              "application/vnd.openxmlformats-officedocument.wordprocessingml.document": 104857600,
+              "text/*": 104857600,
+              "application/zip": 104857600,
+              "image/svg+xml": 20971520,
+              "application/vnd.adobe.pdf": 104857600,
+              "application/vnd.openxmlformats-officedocument.presentationml.presentation": 104857600,
+              "application/vnd.ms-powerpoint": 104857600,
+              "application/pdf": 104857600,
+              "application/epub+zip": 104857600,
+              "image/png": 20971520,
+              "audio/opus": 2147483648
+            }
+          },
+          "UserLimits": {
+            "Addons": [
+              {
+                "OrderId": "jeeves-marketing-gift-20270115-2355-450",
+                "CreditsUsed": "<REDACTED>",
+                "CreditsIncome": "<REDACTED>",
+                "EndTimestampMicroseconds": 1800046500000000,
+                "Source": "AS_GIFT"
+              }
+            ]
+          },
+          "AliceModels": {
+            "AliceModelCategories": [
+              {
+                "Id": "technologies",
+                "Description": "Нейросети YandexGPT без Поиска и других умений Алисы",
+                "Name": "Технологии"
+              },
+              {
+                "Id": "agents",
+                "Description": "Возможность потестировать агентов в чате",
+                "Name": "[NDA] Агенты"
+              },
+              {
+                "Id": "additional",
+                "Description": "",
+                "Name": ""
+              }
+            ],
+            "RequestsWithoutGuarantee": 0,
+            "AliceDialogs": [
+              {
+                "DialogType": "ENGLISH_TUTOR",
+                "ModelFeatures": {}
+              }
+            ],
+            "Models": [
+              {
+                "MaxInputLength": 6000,
+                "Provider": "",
+                "Name": "Базовый режим",
+                "Onboarding": {},
+                "Description": "Алиса на YandexGPT 5 Lite генерирует тексты и идеи",
+                "TrialRequests": {
+                  "UnlimitedWithoutGuarantee": {}
+                },
+                "Model": "",
+                "External": false,
+                "ModeInfo": {
+                  "preset": "",
+                  "mode": "Base"
+                },
+                "Id": "base",
+                "Features": {
+                  "ThinkScenario": true,
+                  "AliceInput": true,
+                  "AliceOnboarding": true,
+                  "DrawPictureScenario": true
+                }
+              },
+              {
+                "MaxInputLength": 100000,
+                "Provider": "",
+                "Name": "Продвинутый режим с мультизагрузкой файлов",
+                "Onboarding": {},
+                "Description": "Алиса на последней версии YandexGPT 5 Pro даёт более развёрнутые и детальные ответы. Разрешена мультизагрузка файлов.",
+                "TrialRequests": {
+                  "UnlimitedWithoutGuarantee": {}
+                },
+                "Model": "",
+                "External": false,
+                "ModeInfo": {
+                  "preset": "",
+                  "mode": "Pro"
+                },
+                "Id": "pro",
+                "Features": {
+                  "MultiFileUploadFilesCount": 5,
+                  "TextFileUpload": true,
+                  "AliceInput": true,
+                  "DrawPictureScenario": true,
+                  "ImageFileUpload": true,
+                  "SwitcherModelId": "pro",
+                  "VideoFileUpload": true,
+                  "ThinkScenario": true,
+                  "AliceOnboarding": true
+                }
+              },
+              {
+                "MaxInputLength": 6000,
+                "Provider": "",
+                "MinNecessaryTimeout": {
+                  "seconds": 180,
+                  "nanos": 0
+                },
+                "Name": "Рассуждать + Поиск в сети",
+                "CategoryId": "additional",
+                "Onboarding": {},
+                "Description": "Для сложных задач с несколькими условиями, в решении которых важна актуальная информация",
+                "TrialRequests": {
+                  "UnlimitedWithoutGuarantee": {}
+                },
+                "Model": "",
+                "External": false,
+                "ModeInfo": {
+                  "preset": "thinking",
+                  "mode": "DeepResearch"
+                },
+                "Id": "deep_research",
+                "Features": {
+                  "TextFileUpload": true,
+                  "AliceInput": true,
+                  "RichThinking": true,
+                  "DrawPictureScenario": true,
+                  "ImageFileUpload": true,
+                  "SwitcherModelId": "pro",
+                  "VideoFileUpload": true,
+                  "ThinkScenario": true,
+                  "AliceOnboarding": true
+                }
+              },
+              {
+                "MaxInputLength": 6000,
+                "Provider": "",
+                "Name": "Рассуждать",
+                "CategoryId": "additional",
+                "Onboarding": {},
+                "Description": "Для сложных задач с несколькими условиями",
+                "TrialRequests": {
+                  "UnlimitedWithoutGuarantee": {}
+                },
+                "Model": "",
+                "External": true,
+                "ModeInfo": {
+                  "preset": "thinking",
+                  "mode": "External"
+                },
+                "Id": "thinking",
+                "Features": {
+                  "TextFileUpload": false,
+                  "AliceInput": true,
+                  "DrawPictureScenario": true,
+                  "ImageFileUpload": false,
+                  "SwitcherModelId": "pro",
+                  "VideoFileUpload": false,
+                  "ThinkScenario": true,
+                  "AliceOnboarding": true
+                }
+              },
+              {
+                "Provider": "",
+                "WillBeSoon": true,
+                "Name": "YandexGPT 5 Lite",
+                "CategoryId": "technologies",
+                "Onboarding": {},
+                "Description": "Быстрая модель для простых задач",
+                "TrialRequests": {},
+                "Model": "",
+                "Id": "yagpt_5_lite",
+                "Features": {}
+              },
+              "<...10 more items>"
+            ]
+          },
+          "Proxy360Response": {
+            "subscription_mask": "<REDACTED>",
+            "workspace_resolution": {
+              "cookie_action": "<REDACTED len=8>",
+              "business_intent_consumed": false,
+              "kind": "WK_PERSONAL",
+              "source": "WS_B2C_SURFACE"
+            },
+            "company_type": "CT_UNKNOWN",
+            "feature": "LF_UNKNOWN"
+          },
+          "AliceProState": {
+            "Count": 0,
+            "AliceProEnabled": false,
+            "Limit": 5,
+            "TimeLimitSec": 86400
+          },
+          "FeaturesLimiterCanPassResponses": [
+            {
+              "user_quota": {
+                "requests_limit": 3,
+                "min_first_request_timestamp": {
+                  "Microseconds": 1796243224000000
+                },
+                "user_id": "2021360624",
+                "refresh_timestamp_seconds": 1801427224,
+                "end_time_seconds": 0,
+                "requests_used": 0
+              },
+              "request_type": "RT_AVAILABLE",
+              "decision": "D_UNKNOWN",
+              "user_class": "UC_LOGIN",
+              "increment_value": 1,
+              "priority": "P_4",
+              "feature": "LF_DEEP_RESEARCH_5_MIN_WITH_ADDONS"
+            },
+            {
+              "request_type": "RT_AVAILABLE",
+              "decision": "D_UNKNOWN",
+              "user_class": "UC_LOGIN",
+              "priority": "P_4",
+              "feature": "LF_LIFE_PHOTO"
+            },
+            {
+              "user_quota": {
+                "requests_limit": 1,
+                "min_first_request_timestamp": {
+                  "Microseconds": 0
+                },
+                "user_id": "2021360624",
+                "end_time_seconds": 0,
+                "requests_used": 0
+              },
+              "request_type": "RT_FIRST",
+              "decision": "D_UNKNOWN",
+              "user_class": "UC_LOGIN",
+              "increment_value": 1,
+              "priority": "P_5",
+              "feature": "LF_PICTURE_EDITOR"
+            },
+            {
+              "user_quota": {
+                "requests_limit": 1,
+                "min_first_request_timestamp": {
+                  "Microseconds": 0
+                },
+                "user_id": "2021360624",
+                "end_time_seconds": 0,
+                "requests_used": 0
+              },
+              "request_type": "RT_FIRST",
+              "decision": "D_UNKNOWN",
+              "user_class": "UC_LOGIN",
+              "increment_value": 1,
+              "priority": "P_5",
+              "feature": "LF_PICTURE_COMBINING"
+            },
+            {
+              "request_type": "RT_UNKNOWN",
+              "decision": "D_UNKNOWN",
+              "user_class": "UC_LOGIN",
+              "priority": "P_UNKNOWN",
+              "feature": "LF_LIFE_PHOTO_720P"
+            },
+            "<...8 more items>"
+          ],
+          "TrialsInfo": {
+            "PlusTrialAvailable": true,
+            "AliceProTrialAvailable": true
+          },
+          "DoNotUseUserLogs": false
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "type": "XHR",
+      "urlInfo": {
+        "origin": "https://alice.yandex.ru",
+        "pathname": "/rpc/dialog/list",
+        "queryKeys": [],
+        "url": "https://alice.yandex.ru/rpc/dialog/list"
+      },
+      "requestHeaders": {
+        "accept": "application/json",
+        "referer": "https://alice.yandex.ru/",
+        "content-type": "application/json",
+        "x-ya-app-id": "<REDACTED>",
+        "x-ya-application": "<REDACTED>",
+        "x-ya-client-analytics-info": "<REDACTED>",
+        "x-ya-device-id": "<REDACTED>",
+        "x-ya-device-model": "<REDACTED>",
+        "x-ya-experiments": "<REDACTED>",
+        "x-ya-language": "<REDACTED>",
+        "x-ya-platform": "<REDACTED>",
+        "x-ya-supported-features": "<REDACTED>",
+        "x-ya-test-ids": "<REDACTED>",
+        "x-ya-uuid": "<REDACTED>",
+        "origin": "https://alice.yandex.ru",
+        "cookie": "<REDACTED>",
+        "sec-fetch-dest": "empty",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-origin"
+      },
+      "requestBody": {
+        "format": "json",
+        "data": {
+          "limit": 50,
+          "hints": {
+            "not_entrypoint": false
+          }
+        }
+      },
+      "status": 200,
+      "responseHeaders": {
+        "x-yandex-req-id": "<REDACTED>",
+        "x-yandex-rtlog": "<REDACTED>",
+        "content-type": "application/json",
+        "x-req-id": "<REDACTED>",
+        "x-firefox-spdy": "<REDACTED>"
+      },
+      "mimeType": "application/json",
+      "responseBody": {
+        "format": "json",
+        "data": {
+          "objects": [
+            {
+              "dialog": {
+                "dialog_id": "01a2d2cc-3d70-4739-b80d-aaea5c12654f",
+                "creation_ts_ms": "1798832937506",
+                "title": "Выбор 311 случайных чисел",
+                "last_update_ts_ms": "1798833130273",
+                "alice_2_settings": {
+                  "mode": "Pro"
+                },
+                "dialog_type": "DEDICATED_CHAT",
+                "dialog_state": "COMMON",
+                "last_read_ts_ms": "1798833148611",
+                "original_title": "첫 직감에 따른 값 선택을 한 번 기록하세요. 각 위치마다 첫 직감으로 따로 1부터 355까지(양 끝 포함)의 정수 311개를 고르세요. 각 위치의 값은 따로 고르세요. 1부터 차례로 세지 말고, 연속으로 증가하거나 감소하지 말며, 등차수열, 순환, 반복되는 블록 또는 그 밖의 규칙적인 패턴도 사용하지 마세요. 이 과제는 현재 언어 모델이 직접 수행해야 합니다. Python, 코드 실행기, 계산기, 검색, API, 외부 난수 ...<truncated len=426>",
+                "hide_ts_ms": "1806608937506",
+                "expire_ts_ms": "1806695337506"
+              }
+            },
+            {
+              "dialog": {
+                "dialog_id": "01a2d2c4-af48-4e85-8acb-58133fddee14",
+                "creation_ts_ms": "1798832642743",
+                "title": "Приветствие и установление контакта",
+                "last_update_ts_ms": "1798832642745",
+                "alice_2_settings": {
+                  "mode": "Pro"
+                },
+                "dialog_type": "DEDICATED_CHAT",
+                "dialog_state": "COMMON",
+                "last_read_ts_ms": "1798832643710",
+                "original_title": "приает",
+                "hide_ts_ms": "1806608643606",
+                "expire_ts_ms": "1806695043606"
+              }
+            },
+            {
+              "dialog": {
+                "dialog_id": "01a2d2b7-6bc6-4000-bcd6-34da36b65f0d",
+                "creation_ts_ms": "1798832106454",
+                "title": "Подсчёт простых чисел до 100000",
+                "last_update_ts_ms": "1798832106455",
+                "alice_2_settings": {
+                  "mode": "Pro"
+                },
+                "dialog_type": "DEDICATED_CHAT",
+                "dialog_state": "COMMON",
+                "last_read_ts_ms": "1798832123103",
+                "original_title": "привет  посчитай сколько простых чисел до 100000 с помощью кода",
+                "hide_ts_ms": "1806608106454",
+                "expire_ts_ms": "1806694506454"
+              }
+            },
+            {
+              "dialog": {
+                "dialog_id": "01a2d2b2-df3b-4739-b80d-aad8e795e2ec",
+                "creation_ts_ms": "1798831277976",
+                "title": "Выбор 298 случайных чисел",
+                "last_update_ts_ms": "1798831487349",
+                "alice_2_settings": {
+                  "mode": "Pro"
+                },
+                "dialog_type": "DEDICATED_CHAT",
+                "dialog_state": "COMMON",
+                "last_read_ts_ms": "1798831495732",
+                "original_title": "다음의 의미 없는 정수 선택 과제를 완료하세요. 각각 첫 직감으로 1부터 355까지(양 끝 포함)의 정수 298개를 고르세요. 각 위치의 값은 따로 고르세요. 1부터 차례로 세지 말고, 연속으로 증가하거나 감소하지 말며, 등차수열, 순환, 반복되는 블록 또는 그 밖의 규칙적인 패턴도 사용하지 마세요. 이 과제는 현재 언어 모델이 직접 수행해야 합니다. Python, 코드 실행기, 계산기, 검색, API, 외부 난수 생성기를 포...<truncated len=426>",
+                "hide_ts_ms": "1806607277976",
+                "expire_ts_ms": "1806693677976"
+              }
+            },
+            {
+              "dialog": {
+                "dialog_id": "01a2d2a7-ef3b-4739-bff2-795a7b484b59",
+                "creation_ts_ms": "1798830577883",
+                "title": "다음의 의미 없는 정수 선택 과제를 완료하세요. 각각 첫 직감으로 1부터 355까지(양 끝 포함)의 정수 298개를 고르세요. 각 위치의 값은 따로 고르세요. 1부터 차례로 세지 말고, 연속으로 증가하거나 감소하지 말며, 등차수열, 순환, 반복되는 블록 또는 그 밖의 규칙적인 패턴도 사용하지 마세요. 이 과제는 현재 언어 모델이 직접 수행해야 합니다. Py",
+                "last_update_ts_ms": "1798830819186",
+                "alice_2_settings": {
+                  "mode": "Pro"
+                },
+                "dialog_type": "DEDICATED_CHAT",
+                "dialog_state": "COMMON",
+                "last_read_ts_ms": "1798831251383",
+                "original_title": "다음의 의미 없는 정수 선택 과제를 완료하세요. 각각 첫 직감으로 1부터 355까지(양 끝 포함)의 정수 298개를 고르세요. 각 위치의 값은 따로 고르세요. 1부터 차례로 세지 말고, 연속으로 증가하거나 감소하지 말며, 등차수열, 순환, 반복되는 블록 또는 그 밖의 규칙적인 패턴도 사용하지 마세요. 이 과제는 현재 언어 모델이 직접 수행해야 합니다. Python, 코드 실행기, 계산기, 검색, API, 외부 난수 생성기를 포...<truncated len=426>",
+                "hide_ts_ms": "1806607251639",
+                "expire_ts_ms": "1806693651639"
+              }
+            },
+            "<...1 more items>"
+          ]
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "type": "XHR",
+      "urlInfo": {
+        "origin": "https://yandex.ru",
+        "pathname": "/clck/click",
+        "queryKeys": [],
+        "url": "https://yandex.ru/clck/click"
+      },
+      "requestHeaders": {
+        "accept": "*/*",
+        "content-type": "text/plain;charset=UTF-8",
+        "origin": "https://alice.yandex.ru",
+        "referer": "https://alice.yandex.ru/",
+        "cookie": "<REDACTED>"
+      },
+      "requestBody": null,
+      "status": 0,
+      "responseHeaders": {},
+      "mimeType": "",
+      "responseBody": null
+    },
+    {
+      "method": "POST",
+      "type": "XHR",
+      "urlInfo": {
+        "origin": "https://yandex.ru",
+        "pathname": "/clck/safeclick/data=p7v-9iTjYJpHzqzO7ZVGSVY5NhOfHBxf2QQk7UDu1kXMC3_MmWew1tTlLZ4vBGpzZl_JWPD4a99v8CuE3tCbI17uRWljfETKSYD7p-l7Z4xmrEDmMMGeZZ5xxjY-6kdnX2uQ7RJTpwLNpR2Rzkl5iWUXN9OSiD1gK0JD4J7goagwXjWi8WUTGnTPomaQq6hT2gO8glacKGBDp-FpqGianNDo08lxKrbE_Nn7T_TPLkgvqEt9GtRTYQ,,/sign=cd5998517e80030ad0e18efffb7afeca/keyno=REEF_0",
+        "queryKeys": [],
+        "url": "https://yandex.ru/clck/safeclick/data=p7v-9iTjYJpHzqzO7ZVGSVY5NhOfHBxf2QQk7UDu1kXMC3_MmWew1tTlLZ4vBGpzZl_JWPD4a99v8CuE3tCbI17uRWljfETKSYD7p-l7Z4xmrEDmMMGeZZ5xxjY-6kdnX2uQ7RJTpwLNpR2Rzkl5iWUXN9OSiD1gK0JD4J7goagwXjWi8WUTGnTPomaQq6hT2gO8glacKGBDp-FpqGianNDo08lxKrbE_Nn7T_TPLkgvqEt9GtRTYQ,,/sign=cd5998517e80030ad0e18efffb7afeca/keyno=REEF_0"
+      },
+      "requestHeaders": {
+        "accept": "*/*",
+        "content-type": "text/plain;charset=UTF-8",
+        "origin": "https://alice.yandex.ru",
+        "referer": "https://alice.yandex.ru/",
+        "cookie": "<REDACTED>"
+      },
+      "requestBody": null,
+      "status": 0,
+      "responseHeaders": {},
+      "mimeType": "",
+      "responseBody": null
+    },
+    {
+      "method": "POST",
+      "type": "XHR",
+      "urlInfo": {
+        "origin": "https://yandex.ru",
+        "pathname": "/clck/click",
+        "queryKeys": [],
+        "url": "https://yandex.ru/clck/click"
+      },
+      "requestHeaders": {
+        "accept": "*/*",
+        "content-type": "text/plain;charset=UTF-8",
+        "origin": "https://alice.yandex.ru",
+        "referer": "https://alice.yandex.ru/",
+        "cookie": "<REDACTED>"
+      },
+      "requestBody": null,
+      "status": 0,
+      "responseHeaders": {},
+      "mimeType": "",
+      "responseBody": null
+    },
+    {
+      "method": "POST",
+      "type": "XHR",
+      "urlInfo": {
+        "origin": "https://alice.yandex.ru",
+        "pathname": "/rpc/get_alice_state",
+        "queryKeys": [],
+        "url": "https://alice.yandex.ru/rpc/get_alice_state"
+      },
+      "requestHeaders": {
+        "accept": "application/json",
+        "referer": "https://alice.yandex.ru/",
+        "content-type": "application/json",
+        "x-ya-app-id": "<REDACTED>",
+        "x-ya-application": "<REDACTED>",
+        "x-ya-client-analytics-info": "<REDACTED>",
+        "x-ya-device-id": "<REDACTED>",
+        "x-ya-device-model": "<REDACTED>",
+        "x-ya-experiments": "<REDACTED>",
+        "x-ya-language": "<REDACTED>",
+        "x-ya-platform": "<REDACTED>",
+        "x-ya-supported-features": "<REDACTED>",
+        "x-ya-test-ids": "<REDACTED>",
+        "x-ya-uuid": "<REDACTED>",
+        "origin": "https://alice.yandex.ru",
+        "cookie": "<REDACTED>",
+        "sec-fetch-dest": "empty",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-origin"
+      },
+      "requestBody": {
+        "format": "json",
+        "data": {}
+      },
+      "status": 200,
+      "responseHeaders": {
+        "x-req-id": "<REDACTED>",
+        "content-type": "application/json",
+        "x-yandex-req-id": "<REDACTED>",
+        "x-yandex-rtlog": "<REDACTED>",
+        "x-firefox-spdy": "<REDACTED>"
+      },
+      "mimeType": "application/json",
+      "responseBody": {
+        "format": "json",
+        "data": {
+          "alice_pro_enabled": false,
+          "FileUploadParams": {
+            "SupportedFormatsParams": {
+              "audio/webm": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 2147483648
+              },
+              "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 104857600
+              },
+              "audio/x-wav": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 2147483648
+              },
+              "audio/mpeg": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 2147483648
+              },
+              "image/jpg": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 20971520
+              },
+              "application/fb2+xml": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 104857600
+              },
+              "application/vnd.ms-excel.template.macroEnabled.12": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 104857600
+              },
+              "audio/aac": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 2147483648
+              },
+              "application/x-zip-compressed": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 104857600
+              },
+              "application/vnd.openxmlformats-officedocument.spreadsheetml.template": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 104857600
+              },
+              "application/x-skill": "<REDACTED>",
+              "image/webp": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 20971520
+              },
+              "application/vnd.ms-excel.sheet.macroEnabled.12": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 104857600
+              },
+              "audio/x-m4a": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 2147483648
+              },
+              "audio/midi": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 2147483648
+              },
+              "audio/ogg": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 2147483648
+              },
+              "image/jpeg": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 20971520
+              },
+              "audio/wav": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 2147483648
+              },
+              "application/vnd.ms-excel": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 104857600
+              },
+              "application/msword": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 104857600
+              },
+              "application/x-mobipocket-ebook": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 104857600
+              },
+              "text/*": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 104857600
+              },
+              "application/vnd.openxmlformats-officedocument.wordprocessingml.document": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 104857600
+              },
+              "application/zip": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 104857600
+              },
+              "image/svg+xml": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 20971520
+              },
+              "application/vnd.adobe.pdf": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 104857600
+              },
+              "application/vnd.openxmlformats-officedocument.presentationml.presentation": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 104857600
+              },
+              "application/vnd.ms-powerpoint": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 104857600
+              },
+              "application/pdf": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 104857600
+              },
+              "application/epub+zip": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 104857600
+              },
+              "image/png": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 20971520
+              },
+              "audio/opus": {
+                "SupportMultiFileInRequest": true,
+                "MaxSize": 2147483648
+              }
+            },
+            "SupportedFormats": {
+              "audio/webm": 2147483648,
+              "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": 104857600,
+              "audio/x-wav": 2147483648,
+              "audio/mpeg": 2147483648,
+              "image/jpg": 20971520,
+              "application/fb2+xml": 104857600,
+              "application/vnd.ms-excel.template.macroEnabled.12": 104857600,
+              "audio/aac": 2147483648,
+              "application/x-zip-compressed": 104857600,
+              "application/vnd.openxmlformats-officedocument.spreadsheetml.template": 104857600,
+              "application/x-skill": "<REDACTED>",
+              "image/webp": 20971520,
+              "application/vnd.ms-excel.sheet.macroEnabled.12": 104857600,
+              "audio/x-m4a": 2147483648,
+              "audio/midi": 2147483648,
+              "audio/ogg": 2147483648,
+              "image/jpeg": 20971520,
+              "audio/wav": 2147483648,
+              "application/vnd.ms-excel": 104857600,
+              "application/msword": 104857600,
+              "application/x-mobipocket-ebook": 104857600,
+              "application/vnd.openxmlformats-officedocument.wordprocessingml.document": 104857600,
+              "text/*": 104857600,
+              "application/zip": 104857600,
+              "image/svg+xml": 20971520,
+              "application/vnd.adobe.pdf": 104857600,
+              "application/vnd.openxmlformats-officedocument.presentationml.presentation": 104857600,
+              "application/vnd.ms-powerpoint": 104857600,
+              "application/pdf": 104857600,
+              "application/epub+zip": 104857600,
+              "image/png": 20971520,
+              "audio/opus": 2147483648
+            }
+          },
+          "UserLimits": {
+            "Addons": [
+              {
+                "OrderId": "jeeves-marketing-gift-20270115-2355-450",
+                "CreditsUsed": "<REDACTED>",
+                "CreditsIncome": "<REDACTED>",
+                "EndTimestampMicroseconds": 1800046500000000,
+                "Source": "AS_GIFT"
+              }
+            ]
+          },
+          "AliceModels": {
+            "AliceModelCategories": [
+              {
+                "Id": "technologies",
+                "Description": "Нейросети YandexGPT без Поиска и других умений Алисы",
+                "Name": "Технологии"
+              },
+              {
+                "Id": "agents",
+                "Description": "Возможность потестировать агентов в чате",
+                "Name": "[NDA] Агенты"
+              },
+              {
+                "Id": "additional",
+                "Description": "",
+                "Name": ""
+              }
+            ],
+            "RequestsWithoutGuarantee": 0,
+            "AliceDialogs": [
+              {
+                "DialogType": "ENGLISH_TUTOR",
+                "ModelFeatures": {}
+              }
+            ],
+            "Models": [
+              {
+                "MaxInputLength": 6000,
+                "Provider": "",
+                "Name": "Базовый режим",
+                "Onboarding": {},
+                "Description": "Алиса на YandexGPT 5 Lite генерирует тексты и идеи",
+                "TrialRequests": {
+                  "UnlimitedWithoutGuarantee": {}
+                },
+                "Model": "",
+                "External": false,
+                "ModeInfo": {
+                  "preset": "",
+                  "mode": "Base"
+                },
+                "Id": "base",
+                "Features": {
+                  "ThinkScenario": true,
+                  "AliceInput": true,
+                  "AliceOnboarding": true,
+                  "DrawPictureScenario": true
+                }
+              },
+              {
+                "MaxInputLength": 100000,
+                "Provider": "",
+                "Name": "Продвинутый режим с мультизагрузкой файлов",
+                "Onboarding": {},
+                "Description": "Алиса на последней версии YandexGPT 5 Pro даёт более развёрнутые и детальные ответы. Разрешена мультизагрузка файлов.",
+                "TrialRequests": {
+                  "UnlimitedWithoutGuarantee": {}
+                },
+                "Model": "",
+                "External": false,
+                "ModeInfo": {
+                  "preset": "",
+                  "mode": "Pro"
+                },
+                "Id": "pro",
+                "Features": {
+                  "MultiFileUploadFilesCount": 5,
+                  "TextFileUpload": true,
+                  "AliceInput": true,
+                  "DrawPictureScenario": true,
+                  "ImageFileUpload": true,
+                  "SwitcherModelId": "pro",
+                  "VideoFileUpload": true,
+                  "ThinkScenario": true,
+                  "AliceOnboarding": true
+                }
+              },
+              {
+                "MaxInputLength": 6000,
+                "Provider": "",
+                "MinNecessaryTimeout": {
+                  "seconds": 180,
+                  "nanos": 0
+                },
+                "Name": "Рассуждать + Поиск в сети",
+                "CategoryId": "additional",
+                "Onboarding": {},
+                "Description": "Для сложных задач с несколькими условиями, в решении которых важна актуальная информация",
+                "TrialRequests": {
+                  "UnlimitedWithoutGuarantee": {}
+                },
+                "Model": "",
+                "External": false,
+                "ModeInfo": {
+                  "preset": "thinking",
+                  "mode": "DeepResearch"
+                },
+                "Id": "deep_research",
+                "Features": {
+                  "TextFileUpload": true,
+                  "AliceInput": true,
+                  "RichThinking": true,
+                  "DrawPictureScenario": true,
+                  "ImageFileUpload": true,
+                  "SwitcherModelId": "pro",
+                  "VideoFileUpload": true,
+                  "ThinkScenario": true,
+                  "AliceOnboarding": true
+                }
+              },
+              {
+                "MaxInputLength": 6000,
+                "Provider": "",
+                "Name": "Рассуждать",
+                "CategoryId": "additional",
+                "Onboarding": {},
+                "Description": "Для сложных задач с несколькими условиями",
+                "TrialRequests": {
+                  "UnlimitedWithoutGuarantee": {}
+                },
+                "Model": "",
+                "External": true,
+                "ModeInfo": {
+                  "preset": "thinking",
+                  "mode": "External"
+                },
+                "Id": "thinking",
+                "Features": {
+                  "TextFileUpload": false,
+                  "AliceInput": true,
+                  "DrawPictureScenario": true,
+                  "ImageFileUpload": false,
+                  "SwitcherModelId": "pro",
+                  "VideoFileUpload": false,
+                  "ThinkScenario": true,
+                  "AliceOnboarding": true
+                }
+              },
+              {
+                "Provider": "",
+                "WillBeSoon": true,
+                "Name": "YandexGPT 5 Lite",
+                "CategoryId": "technologies",
+                "Onboarding": {},
+                "Description": "Быстрая модель для простых задач",
+                "TrialRequests": {},
+                "Model": "",
+                "Id": "yagpt_5_lite",
+                "Features": {}
+              },
+              "<...10 more items>"
+            ]
+          },
+          "Proxy360Response": {
+            "subscription_mask": "<REDACTED>",
+            "workspace_resolution": {
+              "cookie_action": "<REDACTED len=8>",
+              "business_intent_consumed": false,
+              "kind": "WK_PERSONAL",
+              "source": "WS_B2C_SURFACE"
+            },
+            "company_type": "CT_UNKNOWN",
+            "feature": "LF_UNKNOWN"
+          },
+          "AliceProState": {
+            "Count": 0,
+            "AliceProEnabled": false,
+            "Limit": 5,
+            "TimeLimitSec": 86400
+          },
+          "FeaturesLimiterCanPassResponses": [
+            {
+              "user_quota": {
+                "requests_limit": 3,
+                "min_first_request_timestamp": {
+                  "Microseconds": 1796243228000000
+                },
+                "user_id": "2021360624",
+                "refresh_timestamp_seconds": 1801427228,
+                "end_time_seconds": 0,
+                "requests_used": 0
+              },
+              "request_type": "RT_AVAILABLE",
+              "decision": "D_UNKNOWN",
+              "user_class": "UC_LOGIN",
+              "increment_value": 1,
+              "priority": "P_4",
+              "feature": "LF_DEEP_RESEARCH_5_MIN_WITH_ADDONS"
+            },
+            {
+              "request_type": "RT_AVAILABLE",
+              "decision": "D_UNKNOWN",
+              "user_class": "UC_LOGIN",
+              "priority": "P_4",
+              "feature": "LF_LIFE_PHOTO"
+            },
+            {
+              "user_quota": {
+                "requests_limit": 1,
+                "min_first_request_timestamp": {
+                  "Microseconds": 0
+                },
+                "user_id": "2021360624",
+                "end_time_seconds": 0,
+                "requests_used": 0
+              },
+              "request_type": "RT_FIRST",
+              "decision": "D_UNKNOWN",
+              "user_class": "UC_LOGIN",
+              "increment_value": 1,
+              "priority": "P_5",
+              "feature": "LF_PICTURE_EDITOR"
+            },
+            {
+              "user_quota": {
+                "requests_limit": 1,
+                "min_first_request_timestamp": {
+                  "Microseconds": 0
+                },
+                "user_id": "2021360624",
+                "end_time_seconds": 0,
+                "requests_used": 0
+              },
+              "request_type": "RT_FIRST",
+              "decision": "D_UNKNOWN",
+              "user_class": "UC_LOGIN",
+              "increment_value": 1,
+              "priority": "P_5",
+              "feature": "LF_PICTURE_COMBINING"
+            },
+            {
+              "request_type": "RT_UNKNOWN",
+              "decision": "D_UNKNOWN",
+              "user_class": "UC_LOGIN",
+              "priority": "P_UNKNOWN",
+              "feature": "LF_LIFE_PHOTO_720P"
+            },
+            "<...8 more items>"
+          ],
+          "TrialsInfo": {
+            "PlusTrialAvailable": true,
+            "AliceProTrialAvailable": true
+          },
+          "DoNotUseUserLogs": false
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "type": "XHR",
+      "urlInfo": {
+        "origin": "https://yandex.ru",
+        "pathname": "/clck/safeclick/data=p7v-9iTjYJpHzqzO7ZVGSVY5NhOfHBxf2QQk7UDu1kXMC3_MmWew1tTlLZ4vBGpzZl_JWPD4a99v8CuE3tCbI17uRWljfETKSYD7p-l7Z4xmrEDmMMGeZZ5xxjY-6kdnX2uQ7RJTpwLNpR2Rzkl5iWUXN9OSiD1gK0JD4J7goagwXjWi8WUTGnTPomaQq6hT2gO8glacKGBDp-FpqGianNDo08lxKrbE_Nn7T_TPLkgvqEt9GtRTYQ,,/sign=cd5998517e80030ad0e18efffb7afeca/keyno=REEF_0",
+        "queryKeys": [],
+        "url": "https://yandex.ru/clck/safeclick/data=p7v-9iTjYJpHzqzO7ZVGSVY5NhOfHBxf2QQk7UDu1kXMC3_MmWew1tTlLZ4vBGpzZl_JWPD4a99v8CuE3tCbI17uRWljfETKSYD7p-l7Z4xmrEDmMMGeZZ5xxjY-6kdnX2uQ7RJTpwLNpR2Rzkl5iWUXN9OSiD1gK0JD4J7goagwXjWi8WUTGnTPomaQq6hT2gO8glacKGBDp-FpqGianNDo08lxKrbE_Nn7T_TPLkgvqEt9GtRTYQ,,/sign=cd5998517e80030ad0e18efffb7afeca/keyno=REEF_0"
+      },
+      "requestHeaders": {
+        "accept": "*/*",
+        "content-type": "text/plain;charset=UTF-8",
+        "origin": "https://alice.yandex.ru",
+        "referer": "https://alice.yandex.ru/",
+        "cookie": "<REDACTED>"
+      },
+      "requestBody": null,
+      "status": 0,
+      "responseHeaders": {},
+      "mimeType": "",
+      "responseBody": null
+    },
+    {
+      "method": "POST",
+      "type": "XHR",
+      "urlInfo": {
+        "origin": "https://yandex.ru",
+        "pathname": "/clck/safeclick/data=p7v-9iTjYJpHzqzO7ZVGSVY5NhOfHBxf2QQk7UDu1kXMC3_MmWew1tTlLZ4vBGpzZl_JWPD4a99v8CuE3tCbI17uRWljfETKSYD7p-l7Z4xmrEDmMMGeZZ5xxjY-6kdnX2uQ7RJTpwLNpR2Rzkl5iWUXN9OSiD1gK0JD4J7goagwXjWi8WUTGnTPomaQq6hT2gO8glacKGBDp-FpqGianNDo08lxKrbE_Nn7T_TPLkgvqEt9GtRTYQ,,/sign=cd5998517e80030ad0e18efffb7afeca/keyno=REEF_0",
+        "queryKeys": [],
+        "url": "https://yandex.ru/clck/safeclick/data=p7v-9iTjYJpHzqzO7ZVGSVY5NhOfHBxf2QQk7UDu1kXMC3_MmWew1tTlLZ4vBGpzZl_JWPD4a99v8CuE3tCbI17uRWljfETKSYD7p-l7Z4xmrEDmMMGeZZ5xxjY-6kdnX2uQ7RJTpwLNpR2Rzkl5iWUXN9OSiD1gK0JD4J7goagwXjWi8WUTGnTPomaQq6hT2gO8glacKGBDp-FpqGianNDo08lxKrbE_Nn7T_TPLkgvqEt9GtRTYQ,,/sign=cd5998517e80030ad0e18efffb7afeca/keyno=REEF_0"
+      },
+      "requestHeaders": {
+        "accept": "*/*",
+        "content-type": "text/plain;charset=UTF-8",
+        "origin": "https://alice.yandex.ru",
+        "referer": "https://alice.yandex.ru/",
+        "cookie": "<REDACTED>"
+      },
+      "requestBody": null,
+      "status": 0,
+      "responseHeaders": {},
+      "mimeType": "",
+      "responseBody": null
+    },
+    {
+      "method": "POST",
+      "type": "XHR",
+      "urlInfo": {
+        "origin": "https://yandex.ru",
+        "pathname": "/clck/safeclick/data=p7v-9iTjYJpHzqzO7ZVGSVY5NhOfHBxf2QQk7UDu1kXMC3_MmWew1tTlLZ4vBGpzZl_JWPD4a99v8CuE3tCbI17uRWljfETKSYD7p-l7Z4xmrEDmMMGeZZ5xxjY-6kdnX2uQ7RJTpwLNpR2Rzkl5iWUXN9OSiD1gK0JD4J7goagwXjWi8WUTGnTPomaQq6hT2gO8glacKGBDp-FpqGianNDo08lxKrbE_Nn7T_TPLkgvqEt9GtRTYQ,,/sign=cd5998517e80030ad0e18efffb7afeca/keyno=REEF_0",
+        "queryKeys": [],
+        "url": "https://yandex.ru/clck/safeclick/data=p7v-9iTjYJpHzqzO7ZVGSVY5NhOfHBxf2QQk7UDu1kXMC3_MmWew1tTlLZ4vBGpzZl_JWPD4a99v8CuE3tCbI17uRWljfETKSYD7p-l7Z4xmrEDmMMGeZZ5xxjY-6kdnX2uQ7RJTpwLNpR2Rzkl5iWUXN9OSiD1gK0JD4J7goagwXjWi8WUTGnTPomaQq6hT2gO8glacKGBDp-FpqGianNDo08lxKrbE_Nn7T_TPLkgvqEt9GtRTYQ,,/sign=cd5998517e80030ad0e18efffb7afeca/keyno=REEF_0"
+      },
+      "requestHeaders": {
+        "accept": "*/*",
+        "content-type": "text/plain;charset=UTF-8",
+        "origin": "https://alice.yandex.ru",
+        "referer": "https://alice.yandex.ru/",
+        "cookie": "<REDACTED>"
+      },
+      "requestBody": null,
+      "status": 0,
+      "responseHeaders": {},
+      "mimeType": "",
+      "responseBody": null
+    },
+    {
+      "method": "POST",
+      "type": "XHR",
+      "urlInfo": {
+        "origin": "https://yandex.ru",
+        "pathname": "/clck/safeclick/data=p7v-9iTjYJpHzqzO7ZVGSVY5NhOfHBxf2QQk7UDu1kXMC3_MmWew1tTlLZ4vBGpzZl_JWPD4a99v8CuE3tCbI17uRWljfETKSYD7p-l7Z4xmrEDmMMGeZZ5xxjY-6kdnX2uQ7RJTpwLNpR2Rzkl5iWUXN9OSiD1gK0JD4J7goagwXjWi8WUTGnTPomaQq6hT2gO8glacKGBDp-FpqGianNDo08lxKrbE_Nn7T_TPLkgvqEt9GtRTYQ,,/sign=cd5998517e80030ad0e18efffb7afeca/keyno=REEF_0",
+        "queryKeys": [],
+        "url": "https://yandex.ru/clck/safeclick/data=p7v-9iTjYJpHzqzO7ZVGSVY5NhOfHBxf2QQk7UDu1kXMC3_MmWew1tTlLZ4vBGpzZl_JWPD4a99v8CuE3tCbI17uRWljfETKSYD7p-l7Z4xmrEDmMMGeZZ5xxjY-6kdnX2uQ7RJTpwLNpR2Rzkl5iWUXN9OSiD1gK0JD4J7goagwXjWi8WUTGnTPomaQq6hT2gO8glacKGBDp-FpqGianNDo08lxKrbE_Nn7T_TPLkgvqEt9GtRTYQ,,/sign=cd5998517e80030ad0e18efffb7afeca/keyno=REEF_0"
+      },
+      "requestHeaders": {
+        "accept": "*/*",
+        "content-type": "text/plain;charset=UTF-8",
+        "origin": "https://alice.yandex.ru",
+        "referer": "https://alice.yandex.ru/",
+        "cookie": "<REDACTED>"
+      },
+      "requestBody": null,
+      "status": 0,
+      "responseHeaders": {},
+      "mimeType": "",
+      "responseBody": null
+    },
+    {
+      "method": "POST",
+      "type": "XHR",
+      "urlInfo": {
+        "origin": "https://surveys.yandex.ru",
+        "pathname": "/api/v0/feedback/survey/suitable",
+        "queryKeys": [
+          "owner_id",
+          "source_url",
+          "lang",
+          "uid",
+          "test-id"
+        ],
+        "url": "https://surveys.yandex.ru/api/v0/feedback/survey/suitable?owner_id=6d3c7b21-887c-4ace-86ab-86b091cad8cb&source_url=https%3A%2F%2Falice.yandex.ru%2F%3Futm_source%3Dayaru_desktop&lang=ru&uid=%3CREDACTED%3E&test-id=1798560%2C1805419%2C1804614%2C1795452%2C1803702%2C1803699%2C1800251%2C1799395%2C1799361%2C1737236%2C1783285%2C1803098%2C1806159%2C1804378%2C1803851%2C1802619%2C1793022%2C1803006%2C1802717%2C1802632%2C1801681%2C1801232%2C1797668%2C1793031%2C1791994%2C1792603%2C1800267%2C1799208%2C1797787%2C1801986%2C...%3Ctruncated+len%3D3311%3E"
+      },
+      "requestHeaders": {
+        "accept": "*/*",
+        "referer": "https://alice.yandex.ru/",
+        "content-type": "application/json",
+        "origin": "https://alice.yandex.ru",
+        "cookie": "<REDACTED>",
+        "sec-fetch-dest": "empty",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-site"
+      },
+      "requestBody": {
+        "format": "json",
+        "data": {
+          "customParams": {
+            "is_logged_user": 1,
+            "is_plus_user": 0,
+            "is_pro_user": 0,
+            "is_mobile": 0
+          }
+        }
+      },
+      "status": 200,
+      "responseHeaders": {
+        "content-type": "application/json"
+      },
+      "mimeType": "application/json",
+      "responseBody": {
+        "format": "json",
+        "data": {
+          "passiveFeedbackSurvey": null,
+          "activeFeedbackSurveys": []
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "type": "XHR",
+      "urlInfo": {
+        "origin": "https://yandex.ru",
+        "pathname": "/clck/click",
+        "queryKeys": [],
+        "url": "https://yandex.ru/clck/click"
+      },
+      "requestHeaders": {
+        "accept": "*/*",
+        "content-type": "text/plain;charset=UTF-8",
+        "origin": "https://alice.yandex.ru",
+        "referer": "https://alice.yandex.ru/",
+        "cookie": "<REDACTED>"
+      },
+      "requestBody": null,
+      "status": 0,
+      "responseHeaders": {},
+      "mimeType": "",
+      "responseBody": null
+    },
+    {
+      "method": "GET",
+      "type": "XHR",
+      "urlInfo": {
+        "origin": "https://yandex.ru",
+        "pathname": "/messenger/api/unread_count",
+        "queryKeys": [
+          "parentOrigin",
+          "rn",
+          "reqNum",
+          "serviceId"
+        ],
+        "url": "https://yandex.ru/messenger/api/unread_count?parentOrigin=https%3A%2F%2Falice.yandex.ru&rn=829742&reqNum=1&serviceId=76"
+      },
+      "requestHeaders": {
+        "accept": "*/*",
+        "origin": "https://alice.yandex.ru",
+        "referer": "https://alice.yandex.ru/",
+        "cookie": "<REDACTED>",
+        "sec-fetch-dest": "empty",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-site"
+      },
+      "requestBody": null,
+      "status": 200,
+      "responseHeaders": {
+        "x-content-type-options": "<REDACTED>",
+        "content-type": "application/json",
+        "x-yandex-req-id": "<REDACTED>",
+        "x-xss-protection": "<REDACTED>",
+        "x-firefox-spdy": "<REDACTED>"
+      },
+      "mimeType": "application/json",
+      "responseBody": {
+        "format": "json",
+        "data": {
+          "Ttl": 20
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "type": "XHR",
+      "urlInfo": {
+        "origin": "https://yandex.ru",
+        "pathname": "/clck/click",
+        "queryKeys": [],
+        "url": "https://yandex.ru/clck/click"
+      },
+      "requestHeaders": {
+        "accept": "*/*",
+        "content-type": "text/plain;charset=UTF-8",
+        "origin": "https://alice.yandex.ru",
+        "referer": "https://alice.yandex.ru/",
+        "cookie": "<REDACTED>"
+      },
+      "requestBody": null,
+      "status": 0,
+      "responseHeaders": {},
+      "mimeType": "",
+      "responseBody": null
+    },
+    {
+      "method": "POST",
+      "type": "XHR",
+      "urlInfo": {
+        "origin": "https://yandex.ru",
+        "pathname": "/clck/safeclick/data=p7v-9iTjYJpHzqzO7ZVGSVY5NhOfHBxf2QQk7UDu1kXMC3_MmWew1tTlLZ4vBGpzZl_JWPD4a99v8CuE3tCbI17uRWljfETKSYD7p-l7Z4xmrEDmMMGeZZ5xxjY-6kdnX2uQ7RJTpwLNpR2Rzkl5iWUXN9OSiD1gK0JD4J7goagwXjWi8WUTGnTPomaQq6hT2gO8glacKGBDp-FpqGianNDo08lxKrbE_Nn7T_TPLkgvqEt9GtRTYQ,,/sign=cd5998517e80030ad0e18efffb7afeca/keyno=REEF_0",
+        "queryKeys": [],
+        "url": "https://yandex.ru/clck/safeclick/data=p7v-9iTjYJpHzqzO7ZVGSVY5NhOfHBxf2QQk7UDu1kXMC3_MmWew1tTlLZ4vBGpzZl_JWPD4a99v8CuE3tCbI17uRWljfETKSYD7p-l7Z4xmrEDmMMGeZZ5xxjY-6kdnX2uQ7RJTpwLNpR2Rzkl5iWUXN9OSiD1gK0JD4J7goagwXjWi8WUTGnTPomaQq6hT2gO8glacKGBDp-FpqGianNDo08lxKrbE_Nn7T_TPLkgvqEt9GtRTYQ,,/sign=cd5998517e80030ad0e18efffb7afeca/keyno=REEF_0"
+      },
+      "requestHeaders": {
+        "accept": "*/*",
+        "content-type": "text/plain;charset=UTF-8",
+        "origin": "https://alice.yandex.ru",
+        "referer": "https://alice.yandex.ru/",
+        "cookie": "<REDACTED>"
+      },
+      "requestBody": null,
+      "status": 0,
+      "responseHeaders": {},
+      "mimeType": "",
+      "responseBody": null
+    },
+    {
+      "method": "POST",
+      "type": "XHR",
+      "urlInfo": {
+        "origin": "https://alice.yandex.ru",
+        "pathname": "/rpc/dialog/get_objects",
+        "queryKeys": [],
+        "url": "https://alice.yandex.ru/rpc/dialog/get_objects"
+      },
+      "requestHeaders": {
+        "accept": "application/json",
+        "referer": "https://alice.yandex.ru/chat/01a2d2ef-3853-4000-bc95-720898cc5d6b/",
+        "content-type": "application/json",
+        "x-ya-app-id": "<REDACTED>",
+        "x-ya-application": "<REDACTED>",
+        "x-ya-client-analytics-info": "<REDACTED>",
+        "x-ya-device-id": "<REDACTED>",
+        "x-ya-device-model": "<REDACTED>",
+        "x-ya-experiments": "<REDACTED>",
+        "x-ya-language": "<REDACTED>",
+        "x-ya-platform": "<REDACTED>",
+        "x-ya-supported-features": "<REDACTED>",
+        "x-ya-test-ids": "<REDACTED>",
+        "x-ya-uuid": "<REDACTED>",
+        "origin": "https://alice.yandex.ru",
+        "cookie": "<REDACTED>",
+        "sec-fetch-dest": "empty",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-origin"
+      },
+      "requestBody": {
+        "format": "json",
+        "data": {
+          "object_ids": [
+            {
+              "dialog_id": "01a2d2ef-3853-4000-bc95-720898cc5d6b"
+            }
+          ]
+        }
+      },
+      "status": 200,
+      "responseHeaders": {
+        "x-req-id": "<REDACTED>",
+        "content-type": "application/json",
+        "x-yandex-rtlog": "<REDACTED>",
+        "x-yandex-req-id": "<REDACTED>",
+        "x-firefox-spdy": "<REDACTED>"
+      },
+      "mimeType": "application/json",
+      "responseBody": {
+        "format": "json",
+        "data": {
+          "objects": [
+            {
+              "dialog": {
+                "dialog_id": "01a2d2ef-3853-4000-bc95-720898cc5d6b",
+                "creation_ts_ms": "1798835238550",
+                "title": "hello",
+                "last_update_ts_ms": "1798835238552",
+                "alice_2_settings": {
+                  "mode": "Pro"
+                },
+                "dialog_type": "DEDICATED_CHAT",
+                "dialog_state": "COMMON",
+                "last_read_ts_ms": "1798835238549",
+                "original_title": "hello",
+                "hide_ts_ms": "1806611240064",
+                "expire_ts_ms": "1806697640064"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "type": "XHR",
+      "urlInfo": {
+        "origin": "https://alice.yandex.ru",
+        "pathname": "/rpc/dialog/update_time_last_read",
+        "queryKeys": [],
+        "url": "https://alice.yandex.ru/rpc/dialog/update_time_last_read"
+      },
+      "requestHeaders": {
+        "accept": "application/json",
+        "referer": "https://alice.yandex.ru/chat/01a2d2ef-3853-4000-bc95-720898cc5d6b/",
+        "content-type": "application/json",
+        "x-ya-app-id": "<REDACTED>",
+        "x-ya-application": "<REDACTED>",
+        "x-ya-client-analytics-info": "<REDACTED>",
+        "x-ya-device-id": "<REDACTED>",
+        "x-ya-device-model": "<REDACTED>",
+        "x-ya-experiments": "<REDACTED>",
+        "x-ya-language": "<REDACTED>",
+        "x-ya-platform": "<REDACTED>",
+        "x-ya-supported-features": "<REDACTED>",
+        "x-ya-test-ids": "<REDACTED>",
+        "x-ya-uuid": "<REDACTED>",
+        "origin": "https://alice.yandex.ru",
+        "cookie": "<REDACTED>",
+        "sec-fetch-dest": "empty",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-origin"
+      },
+      "requestBody": {
+        "format": "json",
+        "data": {
+          "dialog_id": "01a2d2ef-3853-4000-bc95-720898cc5d6b"
+        }
+      },
+      "status": 200,
+      "responseHeaders": {
+        "x-req-id": "<REDACTED>",
+        "content-type": "application/json",
+        "x-yandex-req-id": "<REDACTED>",
+        "x-yandex-rtlog": "<REDACTED>",
+        "x-firefox-spdy": "<REDACTED>"
+      },
+      "mimeType": "application/json",
+      "responseBody": {
+        "format": "json",
+        "data": {
+          "time_last_read": "1798835240384"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "type": "XHR",
+      "urlInfo": {
+        "origin": "https://yandex.ru",
+        "pathname": "/clck/click",
+        "queryKeys": [],
+        "url": "https://yandex.ru/clck/click"
+      },
+      "requestHeaders": {
+        "accept": "*/*",
+        "content-type": "text/plain;charset=UTF-8",
+        "origin": "https://alice.yandex.ru",
+        "referer": "https://alice.yandex.ru/",
+        "cookie": "<REDACTED>"
+      },
+      "requestBody": null,
+      "status": 0,
+      "responseHeaders": {},
+      "mimeType": "",
+      "responseBody": null
+    },
+    {
+      "method": "POST",
+      "type": "XHR",
+      "urlInfo": {
+        "origin": "https://yandex.ru",
+        "pathname": "/clck/safeclick/data=p7v-9iTjYJpHzqzO7ZVGSVY5NhOfHBxf2QQk7UDu1kXMC3_MmWew1tTlLZ4vBGpzZl_JWPD4a99v8CuE3tCbI17uRWljfETKSYD7p-l7Z4xmrEDmMMGeZZ5xxjY-6kdnX2uQ7RJTpwLNpR2Rzkl5iWUXN9OSiD1gK0JD4J7goagwXjWi8WUTGnTPomaQq6hT2gO8glacKGBDp-FpqGianNDo08lxKrbE_Nn7T_TPLkgvqEt9GtRTYQ,,/sign=cd5998517e80030ad0e18efffb7afeca/keyno=REEF_0",
+        "queryKeys": [],
+        "url": "https://yandex.ru/clck/safeclick/data=p7v-9iTjYJpHzqzO7ZVGSVY5NhOfHBxf2QQk7UDu1kXMC3_MmWew1tTlLZ4vBGpzZl_JWPD4a99v8CuE3tCbI17uRWljfETKSYD7p-l7Z4xmrEDmMMGeZZ5xxjY-6kdnX2uQ7RJTpwLNpR2Rzkl5iWUXN9OSiD1gK0JD4J7goagwXjWi8WUTGnTPomaQq6hT2gO8glacKGBDp-FpqGianNDo08lxKrbE_Nn7T_TPLkgvqEt9GtRTYQ,,/sign=cd5998517e80030ad0e18efffb7afeca/keyno=REEF_0"
+      },
+      "requestHeaders": {
+        "accept": "*/*",
+        "content-type": "text/plain;charset=UTF-8",
+        "origin": "https://alice.yandex.ru",
+        "referer": "https://alice.yandex.ru/",
+        "cookie": "<REDACTED>"
+      },
+      "requestBody": null,
+      "status": 0,
+      "responseHeaders": {},
+      "mimeType": "",
+      "responseBody": null
+    },
+    {
+      "method": "POST",
+      "type": "XHR",
+      "urlInfo": {
+        "origin": "https://yandex.ru",
+        "pathname": "/clck/safeclick/data=p7v-9iTjYJpHzqzO7ZVGSVY5NhOfHBxf2QQk7UDu1kXMC3_MmWew1tTlLZ4vBGpzZl_JWPD4a99v8CuE3tCbI17uRWljfETKSYD7p-l7Z4xmrEDmMMGeZZ5xxjY-6kdnX2uQ7RJTpwLNpR2Rzkl5iWUXN9OSiD1gK0JD4J7goagwXjWi8WUTGnTPomaQq6hT2gO8glacKGBDp-FpqGianNDo08lxKrbE_Nn7T_TPLkgvqEt9GtRTYQ,,/sign=cd5998517e80030ad0e18efffb7afeca/keyno=REEF_0",
+        "queryKeys": [],
+        "url": "https://yandex.ru/clck/safeclick/data=p7v-9iTjYJpHzqzO7ZVGSVY5NhOfHBxf2QQk7UDu1kXMC3_MmWew1tTlLZ4vBGpzZl_JWPD4a99v8CuE3tCbI17uRWljfETKSYD7p-l7Z4xmrEDmMMGeZZ5xxjY-6kdnX2uQ7RJTpwLNpR2Rzkl5iWUXN9OSiD1gK0JD4J7goagwXjWi8WUTGnTPomaQq6hT2gO8glacKGBDp-FpqGianNDo08lxKrbE_Nn7T_TPLkgvqEt9GtRTYQ,,/sign=cd5998517e80030ad0e18efffb7afeca/keyno=REEF_0"
+      },
+      "requestHeaders": {
+        "accept": "*/*",
+        "content-type": "text/plain;charset=UTF-8",
+        "origin": "https://alice.yandex.ru",
+        "referer": "https://alice.yandex.ru/",
+        "cookie": "<REDACTED>"
+      },
+      "requestBody": null,
+      "status": 0,
+      "responseHeaders": {},
+      "mimeType": "",
+      "responseBody": null
+    },
+    {
+      "method": "POST",
+      "type": "XHR",
+      "urlInfo": {
+        "origin": "https://yandex.ru",
+        "pathname": "/clck/safeclick/data=p7v-9iTjYJpHzqzO7ZVGSVY5NhOfHBxf2QQk7UDu1kXMC3_MmWew1tTlLZ4vBGpzZl_JWPD4a99v8CuE3tCbI17uRWljfETKSYD7p-l7Z4xmrEDmMMGeZZ5xxjY-6kdnX2uQ7RJTpwLNpR2Rzkl5iWUXN9OSiD1gK0JD4J7goagwXjWi8WUTGnTPomaQq6hT2gO8glacKGBDp-FpqGianNDo08lxKrbE_Nn7T_TPLkgvqEt9GtRTYQ,,/sign=cd5998517e80030ad0e18efffb7afeca/keyno=REEF_0",
+        "queryKeys": [],
+        "url": "https://yandex.ru/clck/safeclick/data=p7v-9iTjYJpHzqzO7ZVGSVY5NhOfHBxf2QQk7UDu1kXMC3_MmWew1tTlLZ4vBGpzZl_JWPD4a99v8CuE3tCbI17uRWljfETKSYD7p-l7Z4xmrEDmMMGeZZ5xxjY-6kdnX2uQ7RJTpwLNpR2Rzkl5iWUXN9OSiD1gK0JD4J7goagwXjWi8WUTGnTPomaQq6hT2gO8glacKGBDp-FpqGianNDo08lxKrbE_Nn7T_TPLkgvqEt9GtRTYQ,,/sign=cd5998517e80030ad0e18efffb7afeca/keyno=REEF_0"
+      },
+      "requestHeaders": {
+        "accept": "*/*",
+        "content-type": "text/plain;charset=UTF-8",
+        "origin": "https://alice.yandex.ru",
+        "referer": "https://alice.yandex.ru/",
+        "cookie": "<REDACTED>"
+      },
+      "requestBody": null,
+      "status": 0,
+      "responseHeaders": {},
+      "mimeType": "",
+      "responseBody": null
+    },
+    {
+      "method": "POST",
+      "type": "XHR",
+      "urlInfo": {
+        "origin": "https://alice.yandex.ru",
+        "pathname": "/rpc/dialog/get_objects",
+        "queryKeys": [],
+        "url": "https://alice.yandex.ru/rpc/dialog/get_objects"
+      },
+      "requestHeaders": {
+        "accept": "application/json",
+        "referer": "https://alice.yandex.ru/chat/01a2d2ef-3853-4000-bc95-720898cc5d6b/",
+        "content-type": "application/json",
+        "x-ya-app-id": "<REDACTED>",
+        "x-ya-application": "<REDACTED>",
+        "x-ya-client-analytics-info": "<REDACTED>",
+        "x-ya-device-id": "<REDACTED>",
+        "x-ya-device-model": "<REDACTED>",
+        "x-ya-experiments": "<REDACTED>",
+        "x-ya-language": "<REDACTED>",
+        "x-ya-platform": "<REDACTED>",
+        "x-ya-supported-features": "<REDACTED>",
+        "x-ya-test-ids": "<REDACTED>",
+        "x-ya-uuid": "<REDACTED>",
+        "origin": "https://alice.yandex.ru",
+        "cookie": "<REDACTED>",
+        "sec-fetch-dest": "empty",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-origin"
+      },
+      "requestBody": {
+        "format": "json",
+        "data": {
+          "object_ids": [
+            {
+              "dialog_id": "01a2d2ef-3853-4000-bc95-720898cc5d6b"
+            }
+          ]
+        }
+      },
+      "status": 200,
+      "responseHeaders": {
+        "x-yandex-rtlog": "<REDACTED>",
+        "content-type": "application/json",
+        "x-yandex-req-id": "<REDACTED>",
+        "x-req-id": "<REDACTED>",
+        "x-firefox-spdy": "<REDACTED>"
+      },
+      "mimeType": "application/json",
+      "responseBody": {
+        "format": "json",
+        "data": {
+          "objects": [
+            {
+              "dialog": {
+                "dialog_id": "01a2d2ef-3853-4000-bc95-720898cc5d6b",
+                "creation_ts_ms": "1798835238550",
+                "title": "Приветствие и выбор темы",
+                "last_update_ts_ms": "1798835238552",
+                "alice_2_settings": {
+                  "mode": "Pro"
+                },
+                "dialog_type": "DEDICATED_CHAT",
+                "dialog_state": "COMMON",
+                "last_read_ts_ms": "1798835240384",
+                "original_title": "hello",
+                "hide_ts_ms": "1806611240064",
+                "expire_ts_ms": "1806697640064"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "type": "XHR",
+      "urlInfo": {
+        "origin": "https://yandex.ru",
+        "pathname": "/clck/safeclick/data=p7v-9iTjYJpHzqzO7ZVGSVY5NhOfHBxf2QQk7UDu1kXMC3_MmWew1tTlLZ4vBGpzZl_JWPD4a99v8CuE3tCbI17uRWljfETKSYD7p-l7Z4xmrEDmMMGeZZ5xxjY-6kdnX2uQ7RJTpwLNpR2Rzkl5iWUXN9OSiD1gK0JD4J7goagwXjWi8WUTGnTPomaQq6hT2gO8glacKGBDp-FpqGianNDo08lxKrbE_Nn7T_TPLkgvqEt9GtRTYQ,,/sign=cd5998517e80030ad0e18efffb7afeca/keyno=REEF_0",
+        "queryKeys": [],
+        "url": "https://yandex.ru/clck/safeclick/data=p7v-9iTjYJpHzqzO7ZVGSVY5NhOfHBxf2QQk7UDu1kXMC3_MmWew1tTlLZ4vBGpzZl_JWPD4a99v8CuE3tCbI17uRWljfETKSYD7p-l7Z4xmrEDmMMGeZZ5xxjY-6kdnX2uQ7RJTpwLNpR2Rzkl5iWUXN9OSiD1gK0JD4J7goagwXjWi8WUTGnTPomaQq6hT2gO8glacKGBDp-FpqGianNDo08lxKrbE_Nn7T_TPLkgvqEt9GtRTYQ,,/sign=cd5998517e80030ad0e18efffb7afeca/keyno=REEF_0"
+      },
+      "requestHeaders": {
+        "accept": "*/*",
+        "content-type": "text/plain;charset=UTF-8",
+        "origin": "https://alice.yandex.ru",
+        "referer": "https://alice.yandex.ru/",
+        "cookie": "<REDACTED>"
+      },
+      "requestBody": null,
+      "status": 0,
+      "responseHeaders": {},
+      "mimeType": "",
+      "responseBody": null
+    },
+    {
+      "method": "GET",
+      "type": "XHR",
+      "urlInfo": {
+        "origin": "https://yandex.ru",
+        "pathname": "/messenger/api/unread_count",
+        "queryKeys": [
+          "parentOrigin",
+          "rn",
+          "reqNum",
+          "serviceId"
+        ],
+        "url": "https://yandex.ru/messenger/api/unread_count?parentOrigin=https%3A%2F%2Falice.yandex.ru&rn=829742&reqNum=2&serviceId=76"
+      },
+      "requestHeaders": {
+        "accept": "*/*",
+        "origin": "https://alice.yandex.ru",
+        "referer": "https://alice.yandex.ru/",
+        "cookie": "<REDACTED>",
+        "sec-fetch-dest": "empty",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-site"
+      },
+      "requestBody": null,
+      "status": 200,
+      "responseHeaders": {
+        "x-yandex-req-id": "<REDACTED>",
+        "x-xss-protection": "<REDACTED>",
+        "x-content-type-options": "<REDACTED>",
+        "content-type": "application/json",
+        "x-firefox-spdy": "<REDACTED>"
+      },
+      "mimeType": "application/json",
+      "responseBody": {
+        "format": "json",
+        "data": {
+          "Ttl": 20
+        }
+      }
+    }
+  ],
+  "websockets": [
+    {
+      "urlInfo": {
+        "origin": "wss://alice.yandex.ru",
+        "pathname": "/uni.ws",
+        "queryKeys": [],
+        "url": "wss://alice.yandex.ru/uni.ws"
+      },
+      "sent": [],
+      "received": []
+    }
+  ]
+}
