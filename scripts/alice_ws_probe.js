@@ -78,7 +78,24 @@ async function testWsVariant(account, variant) {
         });
 
         ws.addEventListener('message', (ev) => {
-            const raw = typeof ev.data === 'string' ? ev.data : String(ev.data || '');
+            const rawData = ev?.data;
+            if (typeof rawData !== 'string') {
+                const byteLen = rawData?.byteLength ?? rawData?.size ?? rawData?.length ?? 0;
+                if (result.receivedFrames.length < 30) {
+                    result.receivedFrames.push({
+                        parsedKind: 'binary',
+                        namespace: '',
+                        name: `binary_${byteLen}b`,
+                        done: false,
+                        textPreview: '',
+                        body: { byteLen },
+                    });
+                }
+                console.log(`    <- binary (${byteLen} bytes)`);
+                armIdle(12000);
+                return;
+            }
+            const raw = rawData;
             let json = null;
             try { json = JSON.parse(raw); } catch {}
             const parsed = parseUniProxyMessage(raw);
@@ -118,17 +135,17 @@ async function testWsVariant(account, variant) {
             }
             if (parsed.kind === 'stream_start') {
                 // Keep listening until streamed chunks arrive and stop.
-                armIdle(12000);
+                armIdle(15000);
                 return;
             }
             if (parsed.kind === 'delta') {
-                armIdle(6000);
+                armIdle(10000);
                 return;
             }
             if (parsed.done) {
                 finish();
             } else {
-                armIdle(8000);
+                armIdle(12000);
             }
         });
 
@@ -172,20 +189,21 @@ async function main() {
         existingDialogId = dialogs?.objects?.[0]?.dialog?.dialog_id || null;
     } catch {}
 
+    const longPrompt = 'Привет! Назови столицу Италии и подробно объясни почему так называется. Как профессор по истории.';
     const variants = [
         {
-            name: 'A_stream_no_dialog',
+            name: 'A_long_no_dialog',
             params: {
-                text: 'Привет! Назови столицу Франции одним словом.',
-                mode: 'Pro',
+                text: longPrompt,
+                mode: 'Base',
                 includeExperiments: true,
                 includeFeatures: true,
             },
         },
         {
-            name: 'B_stream_dedicated_chat',
+            name: 'B_long_dedicated_chat',
             params: {
-                text: 'Привет! Назови столицу Франции одним словом.',
+                text: longPrompt,
                 mode: 'Base',
                 dialogId: existingDialogId || crypto.randomUUID(),
                 includeExperiments: true,
@@ -199,7 +217,7 @@ async function main() {
         console.log(`[alice-probe] Тестирую ${v.name}...`);
         const res = await testWsVariant(account, v);
         trace.variants.push(res);
-        console.log(`  => mode=${res.effectiveMode || '-'} frames=${res.receivedFrames.length} reply=${JSON.stringify((res.replyText || '').slice(0, 120))}${res.wsError ? ` err=${res.wsError}` : ''}`);
+        console.log(`  => mode=${res.effectiveMode || '-'} frames=${res.receivedFrames.length} replyLen=${(res.replyText || '').length} reply=${JSON.stringify((res.replyText || '').slice(0, 120))}${res.wsError ? ` err=${res.wsError}` : ''}`);
     }
 
     const outFile = path.join(repoRoot, 'alice-ws-trace.json');

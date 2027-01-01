@@ -3451,6 +3451,7 @@ async function main() {
         else console.error('[DS-API] server error:', err);
         process.exit(1);
     });
+    server.requestTimeout = Math.max(server.requestTimeout || 0, 11 * 60 * 1000);
     // Periodically evict idle sessions (unref'd so it never keeps the process alive).
     setInterval(sweepIdleSessions, 10 * 60 * 1000).unref();
     server.listen(PORT, HOST, () => {
