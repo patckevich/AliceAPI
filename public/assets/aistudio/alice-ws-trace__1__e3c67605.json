@@ -1,0 +1,1030 @@
+{
+  "capturedAt": "2027-01-01T20:51:03.714Z",
+  "headerKeys": [
+    "x-ya-app-id",
+    "x-ya-app-type",
+    "x-ya-application",
+    "x-ya-client-analytics-info",
+    "x-ya-device-id",
+    "x-ya-experiments",
+    "x-ya-language",
+    "x-ya-supported-features",
+    "x-ya-uuid"
+  ],
+  "rpcStateOk": true,
+  "hasExistingDialog": true,
+  "models": [
+    {
+      "id": "base",
+      "mode": "Base",
+      "preset": ""
+    },
+    {
+      "id": "pro",
+      "mode": "Pro",
+      "preset": ""
+    },
+    {
+      "id": "deep_research",
+      "mode": "DeepResearch",
+      "preset": "thinking"
+    },
+    {
+      "id": "thinking",
+      "mode": "External",
+      "preset": "thinking"
+    },
+    {
+      "id": "yagpt_5_lite",
+      "mode": "",
+      "preset": ""
+    },
+    {
+      "id": "neuralsearch",
+      "mode": "External",
+      "preset": "neuralsearch"
+    },
+    {
+      "id": "alice-agents-best-price",
+      "mode": "External",
+      "preset": "agents_best_price"
+    },
+    {
+      "id": "alice-agents-troika",
+      "mode": "External",
+      "preset": "agents_troika_agent"
+    },
+    {
+      "id": "alice-agents-steam-topup",
+      "mode": "External",
+      "preset": "agents_steam_topup_agent"
+    },
+    {
+      "id": "alice-agents-ecom",
+      "mode": "External",
+      "preset": "agents_ecom_agent"
+    },
+    {
+      "id": "alice-agents-regular-purchases",
+      "mode": "External",
+      "preset": "agents_regular_purchases_agent"
+    },
+    {
+      "id": "dialogovo-alice-apps-sticky",
+      "mode": "External",
+      "preset": "dialogovo_alice_apps_sticky"
+    },
+    {
+      "id": "jeeves-agent-mode",
+      "mode": "External",
+      "preset": "jeeves_agent_mode"
+    },
+    {
+      "id": "education-learn-lm-agent",
+      "mode": "External",
+      "preset": "agents_education_learn_lm_agent"
+    },
+    {
+      "id": "alice-agents-expert",
+      "mode": "External",
+      "preset": "agents_RnServiceAliceExpert"
+    }
+  ],
+  "variants": [
+    {
+      "variant": "A_pro_with_features_and_experiments",
+      "wsConnected": true,
+      "wsCloseCode": 1000,
+      "wsError": null,
+      "effectiveMode": "Base",
+      "replyText": null,
+      "receivedCount": 3,
+      "sentFrame": {
+        "event": {
+          "header": {
+            "namespace": "Vins",
+            "name": "TextInput",
+            "messageId": "85a0fc58-8974-4b68-98b1-b77523358245"
+          },
+          "payload": {
+            "header": {
+              "request_id": "ba412859-6dee-4dd3-b32b-e5cde93c2a35"
+            },
+            "request": {
+              "event": {
+                "type": "text_input",
+                "text": "Привет! Назови столицу Франции одним словом."
+              },
+              "experiments": {
+                "alice_state_get_b2b_user_limits": "1",
+                "dont_skip_cancel_requests": "<REDACTED len=1>",
+                "enable_parallel_requests_to_chats": "1",
+                "read_dialogs_for_unauthorized_users": "<REDACTED len=1>",
+                "mm_allow_anonymous_request": "1",
+                "alice_state_get_user_limits": "1",
+                "alice2_multi_dislike_reasons": "1",
+                "enable_external_skills_for_webdesktop_and_webtouch": "<REDACTED len=1>",
+                "send_show_view_directive_on_supports_show_view_layer_content_interface": "1",
+                "standalone_alice_2_0": "1",
+                "mm_enable_protocol_scenario": "WebAliceControls",
+                "exp_flag_chat_dialog_history": "1",
+                "exp_flag_chat_dialog_history_main_context_save": "1",
+                "div2cards_in_external_skills_for_web_standalone": "<REDACTED len=1>",
+                "enable_find_poi_standalone": "1",
+                "use_server_pings": "1",
+                "enable_onboarding_adaptive_size": "1",
+                "standalone_show_fullscreen_image_gallery_directive": "1",
+                "draw_picture_enable_controls": "1",
+                "alice_has_borders_div_paddings": "1",
+                "enable_new_colors_for_alice_chat": "1",
+                "erase_serialized_response_from_json_deferred_alice_response": "1",
+                "skills_standalone_use_div_render": "<REDACTED len=1>",
+                "standalone_skill_card_cloud_ui": "<REDACTED len=1>",
+                "agent_platform_exp_ai_incentives_acceptor_cashback_v1": "1"
+              },
+              "reset_session": "<REDACTED>",
+              "voice_session": "<REDACTED>",
+              "device_state": {},
+              "additional_options": {
+                "client_time": 1798836664,
+                "timezone": "UTC",
+                "alice_2_settings": {
+                  "mode": "Pro"
+                },
+                "supported_features": [
+                  "<REDACTED_TOKEN len=49>",
+                  "background_response_streaming_in_read_dialog",
+                  "background_response_streaming",
+                  "supports_bso_answer",
+                  "open_link",
+                  "<...23 more items>"
+                ]
+              },
+              "alice_2_settings": {
+                "mode": "Pro"
+              }
+            },
+            "application": {
+              "app_id": "ru.yandex.webstandalone.desktop",
+              "app_version": "1.0.0",
+              "os_version": "1.0",
+              "platform": "web",
+              "uuid": "<REDACTED len=32>",
+              "device_id": "00000000000005766512431798831498",
+              "device_model": "browser",
+              "lang": "ru",
+              "timezone": "UTC"
+            }
+          }
+        }
+      },
+      "finalFrame": {
+        "format": "json",
+        "data": {
+          "streaming": {
+            "source": "InitialRequest"
+          },
+          "directive": {
+            "payload": {
+              "effective_alice_2_settings": {
+                "mode": "Base"
+              },
+              "counteractivation_features": {
+                "scenario_features": {
+                  "is_general_conversation": true
+                }
+              },
+              "force_server_request": true,
+              "header": {
+                "response_id": "4e58860c-f03b2c78-2170f2f5-e55ea527",
+                "ref_message_id": "85a0fc58-8974-4b68-98b1-b77523358245",
+                "request_id": "ba412859-6dee-4dd3-b32b-e5cde93c2a35",
+                "session_id": "<REDACTED len=34>",
+                "dialog_id": null
+              },
+              "response": {
+                "alice_2_effective_settings": {
+                  "effective_settings": {
+                    "mode": "Base"
+                  }
+                },
+                "directives": [],
+                "experiments": {},
+                "card": null,
+                "quality_storage": {
+                  "post_win_reason": "WR_PRIORITY",
+                  "scenarios_information": {
+                    "FindPoi": {
+                      "reason": "LR_NOT_ENABLED",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "Search": {
+                      "reason": "LR_NOT_ENABLED",
+                      "classification_stage": "ECS_POST"
+                    },
+                    "ForeignSkills": "<REDACTED>",
+                    "Vins": {
+                      "reason": "LR_NOT_ENABLED",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "TestScenario": {
+                      "reason": "LR_NOT_ENABLED",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "Agenticmind": {
+                      "reason": "LR_NOT_ENABLED",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "HardcodedResponse": {
+                      "reason": "LR_IRRELEVANT",
+                      "classification_stage": "ECS_POST"
+                    },
+                    "HollywoodMusic": {
+                      "reason": "LR_CUT_BY_FORMULA",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "ContentSearch": {
+                      "reason": "LR_NOT_ENABLED",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "MultiQuerySequencer": {
+                      "reason": "LR_NOT_ENABLED",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "News": {
+                      "reason": "LR_NOT_ENABLED",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "OpenAppsFixlist": {
+                      "reason": "LR_NOT_ENABLED",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "GptFuncPrototype": {
+                      "reason": "LR_NOT_ENABLED",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "SkillDiscoveryGc": "<REDACTED>",
+                    "Alice4Business": {
+                      "reason": "LR_NOT_ENABLED",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "GeneralConversationTr": {
+                      "reason": "LR_UNSUPPORTED_LANGUAGE",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "NaviExternalConfirmationTr": {
+                      "reason": "LR_UNSUPPORTED_LANGUAGE",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "Video": {
+                      "reason": "LR_NOT_ENABLED",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "SkillsDiscovery": "<REDACTED>",
+                    "SideSpeech": "<REDACTED>",
+                    "FactOrConversation": {
+                      "reason": "LR_NOT_ENABLED",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "DialogovoB2b": {
+                      "reason": "LR_NOT_ENABLED",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "Oim": {
+                      "reason": "LR_NOT_ENABLED",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "ForeignGeo": {
+                      "reason": "LR_UNSUPPORTED_LANGUAGE",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "SerpEthic": {
+                      "reason": "LR_EARLY_PRIORITY",
+                      "classification_stage": "ECS_POST"
+                    },
+                    "AliceStubResponse": {
+                      "reason": "LR_NOT_ENABLED",
+                      "classification_stage": "ECS_PRE"
+                    }
+                  },
+                  "pre_predicts": {
+                    "GeneralConversation": 4.50629282,
+                    "alice.general_conversation": 0,
+                    "Search": 1.11264861,
+                    "HollywoodMusic": -5.9760561,
+                    "SerpEthic": 0,
+                    "HardcodedResponse": 0
+                  },
+                  "post_predicts": {
+                    "GeneralConversation": 4.54788828,
+                    "Search": 0.728402615
+                  }
+                },
+                "chat_dialog_update": [
+                  {
+                    "add_message_request": {
+                      "resolved_settings": {
+                        "mode": "Base"
+                      },
+                      "effective_settings": {
+                        "mode": "Base"
+                      },
+                      "message_contexts": [
+                        {
+                          "message_context_data": "<MAX_DEPTH>",
+                          "message_context_key": "<REDACTED>"
+                        }
+                      ],
+                      "messages": [
+                        {
+                          "internal_dialog_type": "<MAX_DEPTH>",
+                          "request_id": "<MAX_DEPTH>",
+                          "history_message_id": "<MAX_DEPTH>",
+                          "ts_ms": "<MAX_DEPTH>",
+                          "content": "<MAX_DEPTH>"
+                        }
+                      ],
+                      "common_req_info": {
+                        "subscription_type": "BASE",
+                        "device_id": "00000000000005766512431798831498",
+                        "feature_limiter_request": {
+                          "RequestId": "<MAX_DEPTH>",
+                          "Experiments": "<MAX_DEPTH>",
+                          "UserClass": "<MAX_DEPTH>",
+                          "UserId": "<MAX_DEPTH>"
+                        },
+                        "supported_features": {
+                          "supports_unlimited_dialogs_creation": "<MAX_DEPTH>",
+                          "supports_default_dialog_as_dedicated": "<MAX_DEPTH>",
+                          "supports_multi_model_dialogs": "<MAX_DEPTH>"
+                        },
+                        "app_id": "ru.yandex.webstandalone.desktop",
+                        "puid_hash": "<REDACTED len=32>",
+                        "uuid": "<REDACTED len=32>"
+                      }
+                    }
+                  }
+                ],
+                "directives_execution_policy": "BeforeSpeech",
+                "is_streaming": true,
+                "cards": []
+              },
+              "voice_response": {
+                "is_streaming_response": true
+              },
+              "sbs_eligible": true,
+              "version": "tags/releases/alice/megamind/stable-738-6@22826637"
+            },
+            "header": {
+              "name": "VinsResponse",
+              "refMessageId": "85a0fc58-8974-4b68-98b1-b77523358245",
+              "messageId": "10d7afa-b093c6af-ebdf9acf-718ca4ea",
+              "namespace": "Vins"
+            }
+          }
+        }
+      }
+    },
+    {
+      "variant": "B_pro_with_fresh_dialog_id",
+      "wsConnected": true,
+      "wsCloseCode": 1000,
+      "wsError": null,
+      "effectiveMode": "Base",
+      "replyText": "Произошла ошибка",
+      "receivedCount": 3,
+      "sentFrame": {
+        "event": {
+          "header": {
+            "namespace": "Vins",
+            "name": "TextInput",
+            "messageId": "8e1224a5-df80-4027-a737-6511ec58d5bd"
+          },
+          "payload": {
+            "header": {
+              "request_id": "76c88e69-b427-4880-be50-c56233fd0264",
+              "dialog_id": "5f8a810c-d9ab-4fa9-a196-0126b7187f2e"
+            },
+            "request": {
+              "event": {
+                "type": "text_input",
+                "text": "Привет! Назови столицу Франции одним словом."
+              },
+              "dialog_id": "5f8a810c-d9ab-4fa9-a196-0126b7187f2e",
+              "experiments": {
+                "alice_state_get_b2b_user_limits": "1",
+                "dont_skip_cancel_requests": "<REDACTED len=1>",
+                "enable_parallel_requests_to_chats": "1",
+                "read_dialogs_for_unauthorized_users": "<REDACTED len=1>",
+                "mm_allow_anonymous_request": "1",
+                "alice_state_get_user_limits": "1",
+                "alice2_multi_dislike_reasons": "1",
+                "enable_external_skills_for_webdesktop_and_webtouch": "<REDACTED len=1>",
+                "send_show_view_directive_on_supports_show_view_layer_content_interface": "1",
+                "standalone_alice_2_0": "1",
+                "mm_enable_protocol_scenario": "WebAliceControls",
+                "exp_flag_chat_dialog_history": "1",
+                "exp_flag_chat_dialog_history_main_context_save": "1",
+                "div2cards_in_external_skills_for_web_standalone": "<REDACTED len=1>",
+                "enable_find_poi_standalone": "1",
+                "use_server_pings": "1",
+                "enable_onboarding_adaptive_size": "1",
+                "standalone_show_fullscreen_image_gallery_directive": "1",
+                "draw_picture_enable_controls": "1",
+                "alice_has_borders_div_paddings": "1",
+                "enable_new_colors_for_alice_chat": "1",
+                "erase_serialized_response_from_json_deferred_alice_response": "1",
+                "skills_standalone_use_div_render": "<REDACTED len=1>",
+                "standalone_skill_card_cloud_ui": "<REDACTED len=1>",
+                "agent_platform_exp_ai_incentives_acceptor_cashback_v1": "1"
+              },
+              "reset_session": "<REDACTED>",
+              "voice_session": "<REDACTED>",
+              "device_state": {},
+              "additional_options": {
+                "client_time": 1798836665,
+                "timezone": "UTC",
+                "alice_2_settings": {
+                  "mode": "Pro"
+                },
+                "supported_features": [
+                  "<REDACTED_TOKEN len=49>",
+                  "background_response_streaming_in_read_dialog",
+                  "background_response_streaming",
+                  "supports_bso_answer",
+                  "open_link",
+                  "<...23 more items>"
+                ]
+              },
+              "alice_2_settings": {
+                "mode": "Pro"
+              }
+            },
+            "application": {
+              "app_id": "ru.yandex.webstandalone.desktop",
+              "app_version": "1.0.0",
+              "os_version": "1.0",
+              "platform": "web",
+              "uuid": "<REDACTED len=32>",
+              "device_id": "00000000000005766512431798831498",
+              "device_model": "browser",
+              "lang": "ru",
+              "timezone": "UTC"
+            }
+          }
+        }
+      },
+      "finalFrame": {
+        "format": "json",
+        "data": {
+          "streaming": {
+            "source": "InitialRequest",
+            "routing": {
+              "dialog_id": "5f8a810c-d9ab-4fa9-a196-0126b7187f2e"
+            }
+          },
+          "directive": {
+            "payload": {
+              "effective_alice_2_settings": {
+                "mode": "Base"
+              },
+              "counteractivation_features": {
+                "scenario_features": {}
+              },
+              "force_server_request": true,
+              "header": {
+                "response_id": "bedc9e79-c8f065ca-1017c7cb-14020954",
+                "ref_message_id": "8e1224a5-df80-4027-a737-6511ec58d5bd",
+                "request_id": "76c88e69-b427-4880-be50-c56233fd0264",
+                "session_id": "<REDACTED len=35>",
+                "dialog_id": "5f8a810c-d9ab-4fa9-a196-0126b7187f2e"
+              },
+              "response": {
+                "card": {
+                  "card_id": "11a08d77-3bc62de-cc482558-c94a2554",
+                  "type": "simple_text",
+                  "text": "Произошла ошибка"
+                },
+                "cards": [
+                  {
+                    "card_id": "11a08d77-3bc62de-cc482558-c94a2554",
+                    "type": "simple_text",
+                    "text": "Произошла ошибка"
+                  }
+                ],
+                "quality_storage": {
+                  "post_win_reason": "WR_BOOSTED",
+                  "scenarios_information": {
+                    "AudioWhatIsPlaying": {
+                      "reason": "LR_BOOSTED_SCENARIO",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "AccessibleVoiceGPT": {
+                      "reason": "LR_BOOSTED_SCENARIO",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "StaffBugreport": {
+                      "reason": "LR_BOOSTED_SCENARIO",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "CurrencyConverter": {
+                      "reason": "LR_BOOSTED_SCENARIO",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "MultiQuerySequencer": {
+                      "reason": "LR_BOOSTED_SCENARIO",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "DeviceNotifications": {
+                      "reason": "LR_BOOSTED_SCENARIO",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "OnboardingCriticalUpdate": {
+                      "reason": "LR_BOOSTED_SCENARIO",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "ShoppingList": {
+                      "reason": "LR_BOOSTED_SCENARIO",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "AccountControl": {
+                      "reason": "LR_BOOSTED_SCENARIO",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "Workout": {
+                      "reason": "LR_BOOSTED_SCENARIO",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "Geo": {
+                      "reason": "LR_BOOSTED_SCENARIO",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "Calls": {
+                      "reason": "LR_BOOSTED_SCENARIO",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "Translation": {
+                      "reason": "LR_BOOSTED_SCENARIO",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "GenerateDialogTitle": {
+                      "reason": "LR_BOOSTED_SCENARIO",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "Metronome": {
+                      "reason": "LR_BOOSTED_SCENARIO",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "MordoviaVideoSelection": {
+                      "reason": "LR_BOOSTED_SCENARIO",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "ImageWhatIsThis": {
+                      "reason": "LR_BOOSTED_SCENARIO",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "HollywoodRoute": {
+                      "reason": "LR_BOOSTED_SCENARIO",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "ImageSearch": {
+                      "reason": "LR_BOOSTED_SCENARIO",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "Operator": {
+                      "reason": "LR_BOOSTED_SCENARIO",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "ExternalSkillFlashBriefing": "<REDACTED>",
+                    "SmartDeviceExternalApp": {
+                      "reason": "LR_BOOSTED_SCENARIO",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "FactOrConversation": {
+                      "reason": "LR_BOOSTED_SCENARIO",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "AlicePro": {
+                      "reason": "LR_BOOSTED_SCENARIO",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "ShoppingAssistant": {
+                      "reason": "LR_BOOSTED_SCENARIO",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "Summarizer": {
+                      "reason": "LR_BOOSTED_SCENARIO",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "WebAliceControls": {
+                      "reason": "LR_BOOSTED_SCENARIO",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "Bluetooth": {
+                      "reason": "LR_BOOSTED_SCENARIO",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "Threesixty": {
+                      "reason": "LR_BOOSTED_SCENARIO",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "FeatureBoarding": {
+                      "reason": "LR_BOOSTED_SCENARIO",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "FindPoi": {
+                      "reason": "LR_BOOSTED_SCENARIO",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "Route": {
+                      "reason": "LR_BOOSTED_SCENARIO",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "KronstadtDemo": {
+                      "reason": "LR_BOOSTED_SCENARIO",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "ForeignGeo": {
+                      "reason": "LR_BOOSTED_SCENARIO",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "Equalizer": {
+                      "reason": "LR_BOOSTED_SCENARIO",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "BroDocsQuestionsAgentRouting": {
+                      "reason": "LR_BOOSTED_SCENARIO",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "Reminders": {
+                      "reason": "LR_BOOSTED_SCENARIO",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "ComputerVision": {
+                      "reason": "LR_BOOSTED_SCENARIO",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "KidsTvLimits": {
+                      "reason": "LR_BOOSTED_SCENARIO",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "FileService": {
+                      "reason": "LR_BOOSTED_SCENARIO",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "__truncated_keys__": 147
+                  },
+                  "post_predicts": {
+                    "Dialogovo": 0
+                  }
+                },
+                "experiments": {},
+                "alice_2_effective_settings": {
+                  "effective_settings": {
+                    "mode": "Base"
+                  }
+                },
+                "directives": [],
+                "directives_execution_policy": "BeforeSpeech"
+              },
+              "voice_response": {},
+              "sbs_eligible": true,
+              "version": "tags/releases/alice/megamind/stable-738-6@22826637"
+            },
+            "header": {
+              "name": "VinsResponse",
+              "refMessageId": "8e1224a5-df80-4027-a737-6511ec58d5bd",
+              "messageId": "848b0c45-a5c545b1-8362e94d-d868cc5",
+              "namespace": "Vins"
+            }
+          }
+        }
+      }
+    },
+    {
+      "variant": "C_pro_with_dedicated_chat_and_base_fallback",
+      "wsConnected": true,
+      "wsCloseCode": null,
+      "wsError": null,
+      "effectiveMode": "Base",
+      "replyText": null,
+      "receivedCount": 3,
+      "sentFrame": {
+        "event": {
+          "header": {
+            "namespace": "Vins",
+            "name": "TextInput",
+            "messageId": "9a89971e-e0da-4724-9be0-2b835ae68e71"
+          },
+          "payload": {
+            "header": {
+              "request_id": "3a7216f1-b1d5-4d10-862f-75db4e034b2a",
+              "dialog_id": "01a2d2ef-3853-4000-bc95-720898cc5d6b",
+              "dialog_type": "DEDICATED_CHAT"
+            },
+            "request": {
+              "event": {
+                "type": "text_input",
+                "text": "Привет! Назови столицу Франции одним словом."
+              },
+              "dialog_id": "01a2d2ef-3853-4000-bc95-720898cc5d6b",
+              "experiments": {
+                "alice_state_get_b2b_user_limits": "1",
+                "dont_skip_cancel_requests": "<REDACTED len=1>",
+                "enable_parallel_requests_to_chats": "1",
+                "read_dialogs_for_unauthorized_users": "<REDACTED len=1>",
+                "mm_allow_anonymous_request": "1",
+                "alice_state_get_user_limits": "1",
+                "alice2_multi_dislike_reasons": "1",
+                "enable_external_skills_for_webdesktop_and_webtouch": "<REDACTED len=1>",
+                "send_show_view_directive_on_supports_show_view_layer_content_interface": "1",
+                "standalone_alice_2_0": "1",
+                "mm_enable_protocol_scenario": "WebAliceControls",
+                "exp_flag_chat_dialog_history": "1",
+                "exp_flag_chat_dialog_history_main_context_save": "1",
+                "div2cards_in_external_skills_for_web_standalone": "<REDACTED len=1>",
+                "enable_find_poi_standalone": "1",
+                "use_server_pings": "1",
+                "enable_onboarding_adaptive_size": "1",
+                "standalone_show_fullscreen_image_gallery_directive": "1",
+                "draw_picture_enable_controls": "1",
+                "alice_has_borders_div_paddings": "1",
+                "enable_new_colors_for_alice_chat": "1",
+                "erase_serialized_response_from_json_deferred_alice_response": "1",
+                "skills_standalone_use_div_render": "<REDACTED len=1>",
+                "standalone_skill_card_cloud_ui": "<REDACTED len=1>",
+                "agent_platform_exp_ai_incentives_acceptor_cashback_v1": "1"
+              },
+              "reset_session": "<REDACTED>",
+              "voice_session": "<REDACTED>",
+              "device_state": {},
+              "additional_options": {
+                "client_time": 1798836666,
+                "timezone": "UTC",
+                "alice_2_settings": {
+                  "mode": "Base"
+                },
+                "supported_features": [
+                  "<REDACTED_TOKEN len=49>",
+                  "background_response_streaming_in_read_dialog",
+                  "background_response_streaming",
+                  "supports_bso_answer",
+                  "open_link",
+                  "<...23 more items>"
+                ]
+              },
+              "alice_2_settings": {
+                "mode": "Base"
+              }
+            },
+            "application": {
+              "app_id": "ru.yandex.webstandalone.desktop",
+              "app_version": "1.0.0",
+              "os_version": "1.0",
+              "platform": "web",
+              "uuid": "<REDACTED len=32>",
+              "device_id": "00000000000005766512431798831498",
+              "device_model": "browser",
+              "lang": "ru",
+              "timezone": "UTC"
+            }
+          }
+        }
+      },
+      "finalFrame": {
+        "format": "json",
+        "data": {
+          "streaming": {
+            "source": "InitialRequest",
+            "routing": {
+              "dialog_id": "01a2d2ef-3853-4000-bc95-720898cc5d6b"
+            }
+          },
+          "directive": {
+            "payload": {
+              "effective_alice_2_settings": {
+                "mode": "Base"
+              },
+              "counteractivation_features": {
+                "scenario_features": {
+                  "is_general_conversation": true
+                }
+              },
+              "force_server_request": true,
+              "header": {
+                "response_id": "6535273-69482798-1a5a2020-346021f5",
+                "ref_message_id": "9a89971e-e0da-4724-9be0-2b835ae68e71",
+                "request_id": "3a7216f1-b1d5-4d10-862f-75db4e034b2a",
+                "session_id": "<REDACTED len=35>",
+                "dialog_id": "01a2d2ef-3853-4000-bc95-720898cc5d6b"
+              },
+              "response": {
+                "alice_2_effective_settings": {
+                  "effective_settings": {
+                    "mode": "Base"
+                  }
+                },
+                "directives": [],
+                "experiments": {},
+                "card": null,
+                "quality_storage": {
+                  "post_win_reason": "WR_PRIORITY",
+                  "scenarios_information": {
+                    "FindPoi": {
+                      "reason": "LR_NOT_ENABLED",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "Search": {
+                      "reason": "LR_NOT_ENABLED",
+                      "classification_stage": "ECS_POST"
+                    },
+                    "Vins": {
+                      "reason": "LR_NOT_ENABLED",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "ForeignSkills": "<REDACTED>",
+                    "TestScenario": {
+                      "reason": "LR_NOT_ENABLED",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "HardcodedResponse": {
+                      "reason": "LR_IRRELEVANT",
+                      "classification_stage": "ECS_POST"
+                    },
+                    "Agenticmind": {
+                      "reason": "LR_NOT_ENABLED",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "HollywoodMusic": {
+                      "reason": "LR_CUT_BY_FORMULA",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "ContentSearch": {
+                      "reason": "LR_NOT_ENABLED",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "MultiQuerySequencer": {
+                      "reason": "LR_NOT_ENABLED",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "News": {
+                      "reason": "LR_NOT_ENABLED",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "SkillDiscoveryGc": "<REDACTED>",
+                    "OpenAppsFixlist": {
+                      "reason": "LR_NOT_ENABLED",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "GptFuncPrototype": {
+                      "reason": "LR_NOT_ENABLED",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "Alice4Business": {
+                      "reason": "LR_NOT_ENABLED",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "GeneralConversationTr": {
+                      "reason": "LR_UNSUPPORTED_LANGUAGE",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "NaviExternalConfirmationTr": {
+                      "reason": "LR_UNSUPPORTED_LANGUAGE",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "Video": {
+                      "reason": "LR_NOT_ENABLED",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "SkillsDiscovery": "<REDACTED>",
+                    "SideSpeech": "<REDACTED>",
+                    "DialogovoB2b": {
+                      "reason": "LR_NOT_ENABLED",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "FactOrConversation": {
+                      "reason": "LR_NOT_ENABLED",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "ForeignGeo": {
+                      "reason": "LR_UNSUPPORTED_LANGUAGE",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "Oim": {
+                      "reason": "LR_NOT_ENABLED",
+                      "classification_stage": "ECS_PRE"
+                    },
+                    "SerpEthic": {
+                      "reason": "LR_EARLY_PRIORITY",
+                      "classification_stage": "ECS_POST"
+                    },
+                    "AliceStubResponse": {
+                      "reason": "LR_NOT_ENABLED",
+                      "classification_stage": "ECS_PRE"
+                    }
+                  },
+                  "pre_predicts": {
+                    "GeneralConversation": 5.36174393,
+                    "alice.general_conversation": 0,
+                    "Search": 1.25690317,
+                    "SerpEthic": 0,
+                    "HollywoodMusic": -5.9094615,
+                    "HardcodedResponse": 0
+                  },
+                  "post_predicts": {
+                    "GeneralConversation": 5.04652166,
+                    "Search": 0.527582765
+                  }
+                },
+                "chat_dialog_update": [
+                  {
+                    "create_dialog_request": {
+                      "internal_dialog_type": "DHDT_STD_CHAT",
+                      "dialog_type": "DEDICATED_CHAT",
+                      "alice2_mode_info": {
+                        "mode": "Base"
+                      },
+                      "title": "Привет! Назови столицу Франции одним словом.",
+                      "ts_ms": "1798836666075",
+                      "dialog_id": "01a2d2ef-3853-4000-bc95-720898cc5d6b",
+                      "common_req_info": {
+                        "subscription_type": "BASE",
+                        "device_id": "00000000000005766512431798831498",
+                        "supported_features": {
+                          "supports_unlimited_dialogs_creation": "<MAX_DEPTH>",
+                          "supports_default_dialog_as_dedicated": "<MAX_DEPTH>",
+                          "supports_multi_model_dialogs": "<MAX_DEPTH>"
+                        },
+                        "app_id": "ru.yandex.webstandalone.desktop",
+                        "puid_hash": "<REDACTED len=32>",
+                        "uuid": "<REDACTED len=32>"
+                      }
+                    }
+                  },
+                  {
+                    "add_message_request": {
+                      "resolved_settings": {
+                        "mode": "Base"
+                      },
+                      "effective_settings": {
+                        "mode": "Base"
+                      },
+                      "message_contexts": [
+                        {
+                          "message_context_data": "<MAX_DEPTH>",
+                          "message_context_key": "<REDACTED>"
+                        }
+                      ],
+                      "messages": [
+                        {
+                          "internal_dialog_type": "<MAX_DEPTH>",
+                          "request_id": "<MAX_DEPTH>",
+                          "history_message_id": "<MAX_DEPTH>",
+                          "ts_ms": "<MAX_DEPTH>",
+                          "content": "<MAX_DEPTH>",
+                          "dialog_id": "<MAX_DEPTH>"
+                        }
+                      ],
+                      "common_req_info": {
+                        "subscription_type": "BASE",
+                        "device_id": "00000000000005766512431798831498",
+                        "feature_limiter_request": {
+                          "RequestId": "<MAX_DEPTH>",
+                          "Experiments": "<MAX_DEPTH>",
+                          "UserClass": "<MAX_DEPTH>",
+                          "UserId": "<MAX_DEPTH>"
+                        },
+                        "supported_features": {
+                          "supports_unlimited_dialogs_creation": "<MAX_DEPTH>",
+                          "supports_default_dialog_as_dedicated": "<MAX_DEPTH>",
+                          "supports_multi_model_dialogs": "<MAX_DEPTH>"
+                        },
+                        "app_id": "ru.yandex.webstandalone.desktop",
+                        "puid_hash": "<REDACTED len=32>",
+                        "uuid": "<REDACTED len=32>"
+                      }
+                    }
+                  }
+                ],
+                "directives_execution_policy": "BeforeSpeech",
+                "is_streaming": true,
+                "cards": []
+              },
+              "voice_response": {
+                "is_streaming_response": true
+              },
+              "sbs_eligible": true,
+              "version": "tags/releases/alice/megamind/stable-738-6@22826637"
+            },
+            "header": {
+              "name": "VinsResponse",
+              "refMessageId": "9a89971e-e0da-4724-9be0-2b835ae68e71",
+              "messageId": "fb959fd3-63bf51e4-aa225500-61457120",
+              "namespace": "Vins"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

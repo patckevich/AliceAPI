@@ -98,6 +98,20 @@ test('parseUniProxyMessage handles ack, delta, final, and errors', () => {
     assert.equal(finalMsg.dialogId, 'd-1');
     assert.equal(finalMsg.done, true);
 
+    const streamStart = alice.parseUniProxyMessage({
+        directive: {
+            header: { namespace: 'Vins', name: 'VinsResponse' },
+            payload: {
+                header: { dialog_id: 'd-stream' },
+                response: { is_streaming: true, card: null, cards: [] },
+                voice_response: { is_streaming_response: true },
+            },
+        },
+    });
+    assert.equal(streamStart.kind, 'stream_start');
+    assert.equal(streamStart.done, false);
+    assert.equal(streamStart.dialogId, 'd-stream');
+
     const errMsg = alice.parseUniProxyMessage({
         directive: {
             header: { namespace: 'System', name: 'InvalidAuth' },

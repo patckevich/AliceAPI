@@ -1,10 +1,8 @@
 #!/usr/bin/env node
 /*
   Diagnostic probe for alice.yandex.ru using your local alice-auth.json.
-  1. Verifies POST /rpc/get_alice_state (shows available models & auth validity).
-  2. Lists captured x-ya-* header NAMES (never prints secret values).
-  3. Tests multiple TextInput variants over wss://alice.yandex.ru/uni.ws and
-     writes a sanitized (secret-free) trace to alice-ws-trace.json.
+  Keeps the WebSocket open after `VinsResponse (is_streaming: true)` so we
+  capture ALL actual streamed reply frames into alice-ws-trace.json (secrets redacted).
 
   Usage:
     npm run alice:probe
@@ -15,7 +13,7 @@ const crypto = require('crypto');
 const path = require('path');
 const { loadDotEnv } = require('../lib/env');
 const { secureWriteJson } = require('./auth_import');
-const { sanitizePayload, summarizeBody } = require('./alice_chrome_auth');
+const { summarizeBody } = require('./alice_chrome_auth');
 const {
     loadAliceAccounts,
     fetchAliceState,
@@ -40,65 +38,97 @@ async function testWsVariant(account, variant) {
         wsCloseCode: null,
         wsError: null,
         effectiveMode: null,
-        replyText: null,
-        receivedCount: 0,
-        sentFrame: null,
-        finalFrame: null,
+        replyText: '',
+        receivedFrames: [],
     };
 
     await new Promise((resolve) => {
         const ws = new WebSocket(account.config.wsUrl, { headers });
         let inputSent = false;
         let done = false;
+        let idleTimer = null;
+
         const finish = () => {
             if (done) return;
             done = true;
-            clearTimeout(timer);
+            clearTimeout(maxTimer);
+            clearTimeout(idleTimer);
             try { ws.close(); } catch {}
             resolve();
         };
-        const timer = setTimeout(finish, 18000);
+        const armIdle = (ms = 8000) => {
+            clearTimeout(idleTimer);
+            idleTimer = setTimeout(finish, ms);
+        };
+        const maxTimer = setTimeout(finish, 25000);
 
         const sendInput = () => {
             if (inputSent || done) return;
             inputSent = true;
             const input = buildTextInputEvent(account, variant.params);
-            result.sentFrame = sanitizePayload(input);
             ws.send(JSON.stringify(input));
+            armIdle(12000);
         };
 
         ws.addEventListener('open', () => {
             result.wsConnected = true;
-            const sync = buildSynchronizeStateEvent(account);
-            ws.send(JSON.stringify(sync));
+            ws.send(JSON.stringify(buildSynchronizeStateEvent(account)));
             setTimeout(sendInput, 1200);
+            armIdle(15000);
         });
 
         ws.addEventListener('message', (ev) => {
-            result.receivedCount++;
             const raw = typeof ev.data === 'string' ? ev.data : String(ev.data || '');
             let json = null;
             try { json = JSON.parse(raw); } catch {}
             const parsed = parseUniProxyMessage(raw);
+
+            if (result.receivedFrames.length < 30) {
+                result.receivedFrames.push({
+                    parsedKind: parsed.kind,
+                    namespace: parsed.namespace || '',
+                    name: parsed.name || '',
+                    done: Boolean(parsed.done),
+                    textPreview: (parsed.text || '').slice(0, 120),
+                    body: parsed.kind === 'stream_start'
+                        ? { is_streaming: true, dialog_id: parsed.dialogId }
+                        : summarizeBody(raw),
+                });
+            }
+
+            console.log(`    <- ${parsed.kind} ${parsed.namespace || ''}.${parsed.name || ''}${parsed.text ? `: ${parsed.text.slice(0, 80)}` : ''}`);
+
             if (parsed.kind === 'ack') {
                 sendInput();
                 return;
             }
             if (parsed.kind === 'error') {
                 result.wsError = `${parsed.name}: ${parsed.message}`;
-                result.finalFrame = summarizeBody(raw);
                 finish();
                 return;
             }
-            if (parsed.kind === 'delta' || parsed.kind === 'final') {
-                if (parsed.text) result.replyText = parsed.text;
-                const eff = json?.directive?.payload?.effective_alice_2_settings
-                    || json?.directive?.payload?.response?.alice_2_effective_settings?.effective_settings;
-                if (eff?.mode) result.effectiveMode = eff.mode;
-                if (parsed.done) {
-                    result.finalFrame = summarizeBody(raw);
-                    finish();
-                }
+            const eff = json?.directive?.payload?.effective_alice_2_settings
+                || json?.directive?.payload?.response?.alice_2_effective_settings?.effective_settings;
+            if (eff?.mode) result.effectiveMode = eff.mode;
+
+            if (parsed.text) {
+                result.replyText = parsed.text.startsWith(result.replyText)
+                    ? parsed.text
+                    : result.replyText + parsed.text;
+            }
+            if (parsed.kind === 'stream_start') {
+                // Keep listening until streamed chunks arrive and stop.
+                armIdle(12000);
+                return;
+            }
+            if (parsed.kind === 'delta') {
+                armIdle(6000);
+                return;
+            }
+            if (parsed.done) {
+                finish();
+            } else {
+                armIdle(8000);
             }
         });
 
@@ -122,63 +152,38 @@ async function main() {
         process.exit(1);
     }
     const account = accounts[0];
-    const headerKeys = Object.keys(account.config.headers || {}).sort();
     console.log(`[alice-probe] Аккаунт: ${account.id} (ws: ${account.config.wsUrl})`);
-    console.log(`[alice-probe] Сохранённые заголовки (только имена): ${headerKeys.join(', ') || 'нет'}`);
 
     const trace = {
         capturedAt: new Date().toISOString(),
-        headerKeys,
         rpcStateOk: false,
-        hasExistingDialog: false,
-        models: [],
         variants: [],
     };
 
     let existingDialogId = null;
     try {
-        const state = await fetchAliceState(account);
+        await fetchAliceState(account);
         trace.rpcStateOk = true;
-        trace.models = (state?.AliceModels?.Models || []).map(m => ({
-            id: m.Id,
-            mode: m.ModeInfo?.mode || '',
-            preset: m.ModeInfo?.preset || '',
-        }));
-        console.log(`[alice-probe] /rpc/get_alice_state OK — моделей: ${trace.models.length}`);
     } catch (err) {
-        console.error('[alice-probe] /rpc/get_alice_state ERROR:', err.message);
         trace.rpcError = err.message;
     }
-
     try {
         const dialogs = await listAliceDialogs(account, 5);
         existingDialogId = dialogs?.objects?.[0]?.dialog?.dialog_id || null;
-        trace.hasExistingDialog = Boolean(existingDialogId);
     } catch {}
-
-    if (typeof WebSocket === 'undefined') {
-        console.error('[alice-probe] Нужен Node.js 22+ для проверки WebSocket.');
-        secureWriteJson(path.join(repoRoot, 'alice-ws-trace.json'), trace);
-        process.exit(1);
-    }
 
     const variants = [
         {
-            name: 'A_pro_with_features_and_experiments',
-            params: { text: 'Привет! Назови столицу Франции одним словом.', mode: 'Pro', includeExperiments: true, includeFeatures: true },
-        },
-        {
-            name: 'B_pro_with_fresh_dialog_id',
+            name: 'A_stream_no_dialog',
             params: {
                 text: 'Привет! Назови столицу Франции одним словом.',
                 mode: 'Pro',
-                dialogId: crypto.randomUUID(),
                 includeExperiments: true,
                 includeFeatures: true,
             },
         },
         {
-            name: 'C_pro_with_dedicated_chat_and_base_fallback',
+            name: 'B_stream_dedicated_chat',
             params: {
                 text: 'Привет! Назови столицу Франции одним словом.',
                 mode: 'Base',
@@ -191,15 +196,15 @@ async function main() {
     ];
 
     for (const v of variants) {
-        console.log(`[alice-probe] Тестирую вариант ${v.name}...`);
+        console.log(`[alice-probe] Тестирую ${v.name}...`);
         const res = await testWsVariant(account, v);
         trace.variants.push(res);
-        console.log(`  -> mode=${res.effectiveMode || '-'} reply=${JSON.stringify((res.replyText || '').slice(0, 100))}${res.wsError ? ` err=${res.wsError}` : ''}`);
+        console.log(`  => mode=${res.effectiveMode || '-'} frames=${res.receivedFrames.length} reply=${JSON.stringify((res.replyText || '').slice(0, 120))}${res.wsError ? ` err=${res.wsError}` : ''}`);
     }
 
     const outFile = path.join(repoRoot, 'alice-ws-trace.json');
     secureWriteJson(outFile, trace);
-    console.log(`[alice-probe] Безопасный отчёт сохранён: ${outFile}`);
+    console.log(`[alice-probe] Готово! Отчёт сохранён: ${outFile}`);
 }
 
 main().catch(err => {
