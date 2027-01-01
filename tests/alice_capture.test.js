@@ -71,3 +71,45 @@ test('summarizeBody handles JSON, SSE, and plain text safely', () => {
     assert.equal(sse.format, 'sse');
     assert.equal(sse.preview.some(l => l.includes('abc')), false);
 });
+
+test('convertHarToTraceAndAuth extracts local auth and strictly redacts trace', () => {
+    const { convertHarToTraceAndAuth } = require('../scripts/alice_har_to_trace');
+    const result = convertHarToTraceAndAuth({
+        log: {
+            entries: [
+                {
+                    request: {
+                        method: 'POST',
+                        url: 'https://alice.yandex.ru/api/chat?csrf=url-secret',
+                        headers: [
+                            { name: 'Cookie', value: 'Session_id=live-cookie' },
+                            { name: 'X-Csrf-Token', value: 'live-csrf' },
+                            { name: 'Content-Type', value: 'application/json' },
+                        ],
+                        cookies: [{ name: 'Session_id', value: 'live-cookie' }],
+                        postData: { text: JSON.stringify({ text: 'Привет', token: 'body-secret' }) },
+                    },
+                    response: {
+                        status: 200,
+                        headers: [{ name: 'Content-Type', value: 'application/json' }],
+                        content: { mimeType: 'application/json', text: JSON.stringify({ reply: 'Здравствуйте' }) },
+                    },
+                },
+                {
+                    request: { method: 'GET', url: 'https://yastatic.net/app.js', headers: [] },
+                    response: { status: 200, headers: [], content: { mimeType: 'application/javascript', text: '' } },
+                },
+            ],
+        },
+    });
+    assert.equal(result.auth.cookie, 'Session_id=live-cookie');
+    assert.equal(result.auth.headers['x-csrf-token'], 'live-csrf');
+    assert.equal(result.trace.http.length, 1);
+    const traceStr = JSON.stringify(result.trace);
+    assert.equal(traceStr.includes('live-cookie'), false);
+    assert.equal(traceStr.includes('live-csrf'), false);
+    assert.equal(traceStr.includes('url-secret'), false);
+    assert.equal(traceStr.includes('body-secret'), false);
+    assert.equal(traceStr.includes('Привет'), true);
+    assert.equal(traceStr.includes('Здравствуйте'), true);
+});

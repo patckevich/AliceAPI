@@ -238,35 +238,69 @@ function resolveChromePath() {
         } catch {}
     }
     if (process.platform === 'win32') {
+        const localAppData = process.env.LOCALAPPDATA || '';
         const candidates = [
             'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
             'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
-        ];
+            localAppData && path.join(localAppData, 'Google', 'Chrome', 'Application', 'chrome.exe'),
+            'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
+            'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
+            'C:\\Program Files\\BraveSoftware\\Brave-Browser\\Application\\brave.exe',
+            localAppData && path.join(localAppData, 'BraveSoftware', 'Brave-Browser', 'Application', 'brave.exe'),
+            localAppData && path.join(localAppData, 'Yandex', 'YandexBrowser', 'Application', 'browser.exe'),
+        ].filter(Boolean);
         for (const c of candidates) if (fs.existsSync(c)) return c;
     } else if (process.platform === 'darwin') {
         const candidates = [
             '/Applications/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing',
             '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+            '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
+            '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser',
+            '/Applications/Yandex.app/Contents/MacOS/Yandex',
+            '/Applications/Chromium.app/Contents/MacOS/Chromium',
         ];
         for (const c of candidates) if (fs.existsSync(c)) return c;
     } else {
-        for (const c of ['/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser']) {
-            if (fs.existsSync(c)) return c;
+        const linuxPaths = [
+            '/usr/bin/google-chrome',
+            '/usr/bin/google-chrome-stable',
+            '/usr/bin/chromium',
+            '/usr/bin/chromium-browser',
+            '/snap/bin/chromium',
+            '/usr/bin/microsoft-edge',
+            '/usr/bin/brave-browser',
+            '/usr/bin/yandex-browser',
+            '/usr/bin/yandex-browser-stable',
+        ];
+        for (const c of linuxPaths) if (fs.existsSync(c)) return c;
+        for (const cmd of ['google-chrome', 'chromium', 'chromium-browser', 'microsoft-edge', 'brave-browser', 'yandex-browser']) {
+            try {
+                const found = execFileSync('which', [cmd], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim().split(/\r?\n/)[0];
+                if (found && fs.existsSync(found)) return found;
+            } catch {}
         }
     }
     return '';
 }
 
 function chromeInstallHelp(missingPath) {
-    return `Chrome/Chromium not found${missingPath ? `: ${missingPath}` : ''}.
+    return `Браузер на базе Chromium не найден${missingPath ? `: ${missingPath}` : ''}.
 
-Install Google Chrome (https://www.google.com/chrome/) or pass CHROME_PATH:
-  Windows PowerShell:
-    $env:CHROME_PATH="C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"; npm run alice:capture
-  macOS:
-    CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" npm run alice:capture
-  Linux:
-    CHROME_PATH=$(which chromium || which google-chrome) npm run alice:capture`;
+Подходят: Google Chrome, Chromium, Microsoft Edge, Brave, Яндекс Браузер.
+Firefox / LibreWolf / модифицированный Firefox не поддерживают протокол CDP.
+
+Что можно сделать:
+  1. Указать путь через CHROME_PATH:
+     Windows (PowerShell):
+       $env:CHROME_PATH="C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"; npm run alice:capture
+     macOS:
+       CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" npm run alice:capture
+     Linux:
+       CHROME_PATH=$(which chromium || which google-chrome || which microsoft-edge) npm run alice:capture
+  2. Или использовать любой браузер (включая Firefox) через HAR-файл:
+     F12 → Сеть (Network) → отправить "Привет" → ПКМ → "Сохранить всё как HAR"
+     Затем выполнить:
+       npm run alice:har -- ./alice.har`;
 }
 
 function sleep(ms) {
@@ -292,13 +326,26 @@ async function devtoolsReady() {
     }
 }
 
-async function waitDevtools() {
-    for (let i = 0; i < 80; i++) {
+async function waitDevtools(procState = null) {
+    for (let i = 0; i < 120; i++) {
         const v = await devtoolsReady();
         if (v) return v;
+        if (procState && procState.exited) {
+            const extra = procState.stderr.trim();
+            throw new Error(
+                `Браузер завершился до запуска DevTools (код ${procState.code ?? 'unknown'}).` +
+                (extra ? `\nВывод браузера:\n${extra.slice(-1000)}` : '') +
+                '\n\nЕсли у вас только Firefox — используйте вариант через HAR: npm run alice:har -- ./alice.har'
+            );
+        }
         await sleep(250);
     }
-    throw new Error('Chrome DevTools endpoint did not start');
+    const extra = procState?.stderr?.trim() || '';
+    throw new Error(
+        `Chrome DevTools endpoint не запустился на порту ${port} за 30 секунд.` +
+        (extra ? `\nВывод браузера:\n${extra.slice(-1000)}` : '') +
+        '\n\nПопробуйте закрыть лишние окна браузера, задать другой порт (ALICE_CHROME_PORT=9345) или использовать HAR из Firefox: npm run alice:har -- ./alice.har'
+    );
 }
 
 async function getPageTarget() {
@@ -379,6 +426,13 @@ function removeProfileSafely(dir) {
 
 async function main() {
     const chromePath = resolveChromePath();
+    if (/firefox|librewolf|waterfox|camoufox|floorp|zen-browser/i.test(chromePath)) {
+        throw new Error(
+            `Обнаружен браузер на базе Firefox (${chromePath}), он не поддерживает Chrome DevTools Protocol.\n` +
+            'Используйте браузер на базе Chromium (Chrome, Edge, Brave, Яндекс Браузер) или сохраните HAR в Firefox и запустите:\n' +
+            '  npm run alice:har -- ./alice.har'
+        );
+    }
     if (!fs.existsSync(chromePath)) throw new Error(chromeInstallHelp(chromePath));
     if (typeof WebSocket === 'undefined') {
         throw new Error(`npm run alice:capture needs Node.js 22+ (built-in WebSocket); this is Node ${process.versions.node}.`);
@@ -391,12 +445,17 @@ async function main() {
     }
     fs.mkdirSync(profileDir, { recursive: true });
 
+    let procState = null;
     if (!(reuseChrome && (await devtoolsReady()))) {
+        console.log(`[alice-capture] Запуск браузера: ${chromePath}`);
+        console.log(`[alice-capture] Профиль: ${profileDir} (порт DevTools: ${port})`);
+        procState = { exited: false, code: null, stderr: '' };
         const chrome = spawn(
             chromePath,
             [
                 `--user-data-dir=${profileDir}`,
                 `--remote-debugging-port=${port}`,
+                '--remote-allow-origins=*',
                 '--use-mock-keychain',
                 '--password-store=basic',
                 '--disable-sync',
@@ -406,12 +465,24 @@ async function main() {
                 '--disable-infobars',
                 TARGET_URL,
             ],
-            { stdio: 'ignore', detached: true },
+            { stdio: ['ignore', 'ignore', 'pipe'], detached: true },
         );
+        chrome.stderr?.on('data', chunk => {
+            if (procState.stderr.length < 4000) procState.stderr += chunk.toString('utf8');
+        });
+        chrome.on('exit', code => {
+            procState.exited = true;
+            procState.code = code;
+        });
+        chrome.on('error', err => {
+            procState.exited = true;
+            procState.stderr += `\nspawn error: ${err.message}`;
+        });
+        chrome.stderr?.unref?.();
         chrome.unref();
     }
 
-    await waitDevtools();
+    await waitDevtools(procState);
     const target = await getPageTarget();
     const cdp = new CDP(target.webSocketDebuggerUrl);
     await cdp.ready();
