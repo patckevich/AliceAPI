@@ -249,3 +249,66 @@ test('selectAliceAccount fails with 503 no_auth when no Alice accounts are confi
         err => err.status === 503 && err.type === 'no_auth',
     );
 });
+
+test('POST /v1/chat/completions routes alice-base through server.js cleanly (non-stream and stream)', async () => {
+    const origWS = globalThis.WebSocket;
+    const origAccounts = [...serverInternals.aliceAccounts];
+    globalThis.WebSocket = MockWebSocket;
+    serverInternals.aliceAccounts.length = 0;
+    serverInternals.aliceAccounts.push({
+        id: 'alice_e2e_mock',
+        file: 'mock',
+        config: {
+            baseUrl: 'https://alice.yandex.ru',
+            wsUrl: 'wss://alice.yandex.ru/uni.ws',
+            cookie: 'Session_id=mock-only',
+            headers: { 'x-ya-platform': 'web' },
+            uuid: '00000000-0000-0000-0000-000000000002',
+        },
+        cooldownUntil: 0,
+        failures: 0,
+        lastUsedAt: 0,
+    });
+
+    await new Promise(r => serverInternals.server.listen(0, '127.0.0.1', r));
+    try {
+        const port = serverInternals.server.address().port;
+        const resp = await fetch(`http://127.0.0.1:${port}/v1/chat/completions`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'x-agent-session': 'alice-e2e-1' },
+            body: JSON.stringify({
+                model: 'alice-base',
+                messages: [{ role: 'user', content: 'Привет!' }],
+            }),
+        });
+        assert.equal(resp.status, 200);
+        const data = await resp.json();
+        assert.equal(data.model, 'alice-base');
+        assert.equal(data.choices[0].message.content, 'Привет из mock Алисы!');
+
+        const streamResp = await fetch(`http://127.0.0.1:${port}/v1/chat/completions`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'x-agent-session': 'alice-e2e-2' },
+            body: JSON.stringify({
+                model: 'alice-base',
+                stream: true,
+                messages: [{ role: 'user', content: 'Привет потоком!' }],
+            }),
+        });
+        assert.equal(streamResp.status, 200);
+        const sse = await streamResp.text();
+        assert.ok(sse.includes('data: [DONE]'), 'expected SSE [DONE]');
+        const streamedText = sse.split(/\r?\n/)
+            .filter(line => line.startsWith('data: ') && line !== 'data: [DONE]')
+            .map(line => JSON.parse(line.slice(6)).choices?.[0]?.delta?.content || '')
+            .join('');
+        assert.equal(streamedText, 'Привет из mock Алисы!');
+    } finally {
+        globalThis.WebSocket = origWS;
+        serverInternals.aliceAccounts.length = 0;
+        serverInternals.aliceAccounts.push(...origAccounts);
+        serverInternals.sessions.delete('alice-e2e-1');
+        serverInternals.sessions.delete('alice-e2e-2');
+        await new Promise(r => serverInternals.server.close(r));
+    }
+});

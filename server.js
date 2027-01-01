@@ -2856,7 +2856,7 @@ const server = http.createServer(async (req, res) => {
                     mode: modelCfg.alice_mode || 'Pro',
                     preset: modelCfg.alice_preset || '',
                     dialogId: aliceSession.aliceDialogId || null,
-                    signal: reqAbort.signal,
+                    signal: requestAbort.signal,
                     onDelta: onAliceDelta || null,
                 });
                 if (aliceResult.dialogId) aliceSession.aliceDialogId = aliceResult.dialogId;
@@ -2869,7 +2869,7 @@ const server = http.createServer(async (req, res) => {
                     : buildTextResponse(fullAliceContent, clientPromptText, requestedModel, aliceReasoning, 'stop');
                 if (live) live.finish(openaiResponse);
                 else sendCompletion(res, apiMode, false, openaiResponse);
-                console.log(`${agentTag} [alice:${aliceAccount.id}] ${stream ? 'Streamed' : 'Response'} ${apiMode} (${requestedModel}, ${Date.now() - startTime}ms, ${fullAliceContent.length} chars)`);
+                console.log(`${agentTag} [alice:${aliceAccount.id}] ${stream ? 'Streamed' : 'Response'} ${apiMode} (${requestedModel}, ${Date.now() - requestStartedAt}ms, ${fullAliceContent.length} chars)`);
                 return;
             }
 
