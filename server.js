@@ -143,8 +143,8 @@ const SERVER_PUBLIC_IP = (() => {
 })();
 
 const FORGETMEAI_WATERMARK = 't.me/forgetmeai';
-const PORT = Number(process.env.PORT || 9655);
-const HOST = process.env.HOST || '127.0.0.1';
+const PORT = Number(process.env.PORT || 3000);
+const HOST = process.env.HOST || '0.0.0.0';
 
 function loadProxyApiKey(env = process.env) {
     if (env.PROXY_API_KEY) return String(env.PROXY_API_KEY);
@@ -3334,8 +3334,13 @@ function printStatus() {
 }
 
 async function showStartupMenu() {
-    if (isTruthy(process.env.SKIP_ACCOUNT_MENU) || isTruthy(process.env.NON_INTERACTIVE)) {
-        if (!hasAuthConfig()) loadDeepSeekConfig({ fatal: true });
+    if (isTruthy(process.env.SKIP_ACCOUNT_MENU) || isTruthy(process.env.NON_INTERACTIVE) || !process.stdin.isTTY) {
+        if (!hasAuthConfig()) {
+            const loaded = loadDeepSeekConfig({ fatal: false });
+            if (!loaded) {
+                console.warn('[DS-API] WARNING: No DeepSeek auth config found. Starting server without upstream credentials (/health returns 200, /readyz and completion endpoints return 503). Provide deepseek-auth.json or set DEEPSEEK_AUTH_PATH / DEEPSEEK_AUTH_DIR to enable upstream requests.');
+            }
+        }
         return true;
     }
     while (true) {

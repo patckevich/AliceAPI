@@ -10,6 +10,10 @@ data/accounts/*.json
 .chrome-profile-deepseek/
 .chrome-for-testing-profile-deepseek/
 .chrome-for-testing-profile-deepseek.stale-*/
+alice-auth.json
+alice-trace.json
+.chrome-for-testing-profile-alice/
+.chrome-for-testing-profile-alice.stale-*/
 *.session.json
 /tmp/deepseek_response_*
 .DS_Store
