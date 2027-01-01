@@ -1,0 +1,373 @@
+{
+  "capturedAt": "2027-01-01T20:42:39.661Z",
+  "rpcStateOk": true,
+  "models": [
+    {
+      "id": "base",
+      "name": "Базовый режим",
+      "mode": "Base",
+      "preset": "",
+      "maxInput": 6000
+    },
+    {
+      "id": "pro",
+      "name": "Продвинутый режим с мультизагрузкой файлов",
+      "mode": "Pro",
+      "preset": "",
+      "maxInput": 100000
+    },
+    {
+      "id": "deep_research",
+      "name": "Рассуждать + Поиск в сети",
+      "mode": "DeepResearch",
+      "preset": "thinking",
+      "maxInput": 6000
+    },
+    {
+      "id": "thinking",
+      "name": "Рассуждать",
+      "mode": "External",
+      "preset": "thinking",
+      "maxInput": 6000
+    },
+    {
+      "id": "yagpt_5_lite",
+      "name": "YandexGPT 5 Lite",
+      "mode": "",
+      "preset": "",
+      "maxInput": null
+    },
+    {
+      "id": "neuralsearch",
+      "name": "Нейропоиск",
+      "mode": "External",
+      "preset": "neuralsearch",
+      "maxInput": 4000
+    },
+    {
+      "id": "alice-agents-best-price",
+      "name": "Найти дешевле",
+      "mode": "External",
+      "preset": "agents_best_price",
+      "maxInput": 100000
+    },
+    {
+      "id": "alice-agents-troika",
+      "name": "Тройка",
+      "mode": "External",
+      "preset": "agents_troika_agent",
+      "maxInput": 100000
+    },
+    {
+      "id": "alice-agents-steam-topup",
+      "name": "Пополнение Steam",
+      "mode": "External",
+      "preset": "agents_steam_topup_agent",
+      "maxInput": 100000
+    },
+    {
+      "id": "alice-agents-ecom",
+      "name": "Еком-агент",
+      "mode": "External",
+      "preset": "agents_ecom_agent",
+      "maxInput": 100000
+    },
+    {
+      "id": "alice-agents-regular-purchases",
+      "name": "Агент регулярных покупок",
+      "mode": "External",
+      "preset": "agents_regular_purchases_agent",
+      "maxInput": 100000
+    },
+    {
+      "id": "dialogovo-alice-apps-sticky",
+      "name": "Залипание в Alice Apps",
+      "mode": "External",
+      "preset": "dialogovo_alice_apps_sticky",
+      "maxInput": 100000
+    },
+    {
+      "id": "jeeves-agent-mode",
+      "name": "Jeeves",
+      "mode": "External",
+      "preset": "jeeves_agent_mode",
+      "maxInput": 100000
+    },
+    {
+      "id": "education-learn-lm-agent",
+      "name": "Репетитор",
+      "mode": "External",
+      "preset": "agents_education_learn_lm_agent",
+      "maxInput": 100000
+    },
+    {
+      "id": "alice-agents-expert",
+      "name": "Expert",
+      "mode": "External",
+      "preset": "agents_RnServiceAliceExpert",
+      "maxInput": 100000
+    }
+  ],
+  "wsConnected": true,
+  "wsCloseCode": null,
+  "wsError": null,
+  "sentFrames": [
+    {
+      "event": {
+        "header": {
+          "namespace": "System",
+          "name": "SynchronizeState",
+          "messageId": "90b7ecc2-ac57-4715-a4ce-cfa05f8cb6d3"
+        },
+        "payload": {
+          "uuid": "<REDACTED len=32>",
+          "lang": "ru",
+          "vins": {
+            "application": {
+              "app_id": "ru.yandex.webstandalone.desktop",
+              "app_version": "1.0.0",
+              "os_version": "1.0",
+              "platform": "web",
+              "uuid": "<REDACTED len=32>",
+              "device_id": "00000000000005766512431798831498",
+              "device_model": "browser"
+            }
+          },
+          "user_agent": "AliceWeb",
+          "disable_local_experiments": false
+        }
+      }
+    },
+    {
+      "event": {
+        "header": {
+          "namespace": "Vins",
+          "name": "TextInput",
+          "messageId": "42f0d320-d01a-4629-8336-e35b812c0036"
+        },
+        "payload": {
+          "header": {
+            "request_id": "5de002a2-ba3e-4226-bbfc-a01596f066a0"
+          },
+          "request": {
+            "event": {
+              "type": "text_input",
+              "text": "Привет"
+            },
+            "additional_options": {
+              "alice_2_settings": {
+                "mode": "Pro"
+              }
+            }
+          },
+          "application": {
+            "app_id": "ru.yandex.webstandalone.desktop",
+            "app_version": "1.0.0",
+            "os_version": "1.0",
+            "platform": "web",
+            "uuid": "<REDACTED len=32>",
+            "device_id": "00000000000005766512431798831498",
+            "device_model": "browser"
+          }
+        }
+      }
+    }
+  ],
+  "receivedFrames": [
+    {
+      "format": "json",
+      "data": {
+        "directive": {
+          "payload": {
+            "SessionId": "<REDACTED len=35>"
+          },
+          "header": {
+            "name": "SynchronizeStateResponse",
+            "refMessageId": "90b7ecc2-ac57-4715-a4ce-cfa05f8cb6d3",
+            "namespace": "System"
+          }
+        }
+      }
+    },
+    {
+      "format": "json",
+      "data": {
+        "directive": {
+          "payload": {
+            "input_start_ack": {
+              "request_start_time": 1798836161002595
+            }
+          },
+          "header": {
+            "name": "InputStartAck",
+            "refMessageId": "42f0d320-d01a-4629-8336-e35b812c0036",
+            "messageId": "642a1d91-cb5625d5-c221cdc6-44792dc2",
+            "namespace": "System"
+          }
+        }
+      }
+    },
+    {
+      "format": "json",
+      "data": {
+        "streaming": {
+          "source": "InitialRequest"
+        },
+        "directive": {
+          "payload": {
+            "version": "tags/releases/alice/megamind/stable-738-6@22826637",
+            "sbs_eligible": true,
+            "header": {
+              "response_id": "2deee483-628f4910-30b3b639-291019be",
+              "ref_message_id": "42f0d320-d01a-4629-8336-e35b812c0036",
+              "request_id": "5de002a2-ba3e-4226-bbfc-a01596f066a0",
+              "session_id": "<REDACTED len=35>",
+              "dialog_id": null
+            },
+            "response": {
+              "card": {
+                "card_id": "d268c0ad-9e2a9ae6-444a3d1f-de71b016",
+                "type": "simple_text",
+                "text": "Мне нечего ответить."
+              },
+              "cards": [
+                {
+                  "card_id": "d268c0ad-9e2a9ae6-444a3d1f-de71b016",
+                  "type": "simple_text",
+                  "text": "Мне нечего ответить."
+                }
+              ],
+              "quality_storage": {
+                "post_win_reason": "WR_PRIORITY",
+                "scenarios_information": {
+                  "FindPoi": {
+                    "reason": "LR_NOT_ENABLED",
+                    "classification_stage": "ECS_PRE"
+                  },
+                  "Search": {
+                    "reason": "LR_CUT_BY_FORMULA",
+                    "classification_stage": "ECS_PRE"
+                  },
+                  "Vins": {
+                    "reason": "LR_NOT_ENABLED",
+                    "classification_stage": "ECS_PRE"
+                  },
+                  "ForeignSkills": "<REDACTED>",
+                  "TestScenario": {
+                    "reason": "LR_NOT_ENABLED",
+                    "classification_stage": "ECS_PRE"
+                  },
+                  "Agenticmind": {
+                    "reason": "LR_NOT_ENABLED",
+                    "classification_stage": "ECS_PRE"
+                  },
+                  "HollywoodMusic": {
+                    "reason": "LR_CUT_BY_FORMULA",
+                    "classification_stage": "ECS_PRE"
+                  },
+                  "ContentSearch": {
+                    "reason": "LR_NOT_ENABLED",
+                    "classification_stage": "ECS_PRE"
+                  },
+                  "MultiQuerySequencer": {
+                    "reason": "LR_NOT_ENABLED",
+                    "classification_stage": "ECS_PRE"
+                  },
+                  "News": {
+                    "reason": "LR_NOT_ENABLED",
+                    "classification_stage": "ECS_PRE"
+                  },
+                  "OpenAppsFixlist": {
+                    "reason": "LR_NOT_ENABLED",
+                    "classification_stage": "ECS_PRE"
+                  },
+                  "Alice4Business": {
+                    "reason": "LR_NOT_ENABLED",
+                    "classification_stage": "ECS_PRE"
+                  },
+                  "GptFuncPrototype": {
+                    "reason": "LR_NOT_ENABLED",
+                    "classification_stage": "ECS_PRE"
+                  },
+                  "NaviExternalConfirmationTr": {
+                    "reason": "LR_UNSUPPORTED_LANGUAGE",
+                    "classification_stage": "ECS_PRE"
+                  },
+                  "GeneralConversationTr": {
+                    "reason": "LR_UNSUPPORTED_LANGUAGE",
+                    "classification_stage": "ECS_PRE"
+                  },
+                  "Video": {
+                    "reason": "LR_NOT_ENABLED",
+                    "classification_stage": "ECS_PRE"
+                  },
+                  "SideSpeech": "<REDACTED>",
+                  "FactOrConversation": {
+                    "reason": "LR_NOT_ENABLED",
+                    "classification_stage": "ECS_PRE"
+                  },
+                  "DialogovoB2b": {
+                    "reason": "LR_NOT_ENABLED",
+                    "classification_stage": "ECS_PRE"
+                  },
+                  "HandcraftedTr": {
+                    "reason": "LR_UNSUPPORTED_LANGUAGE",
+                    "classification_stage": "ECS_PRE"
+                  },
+                  "ForeignGeo": {
+                    "reason": "LR_UNSUPPORTED_LANGUAGE",
+                    "classification_stage": "ECS_PRE"
+                  },
+                  "Oim": {
+                    "reason": "LR_NOT_ENABLED",
+                    "classification_stage": "ECS_PRE"
+                  },
+                  "AliceStubResponse": {
+                    "reason": "LR_NOT_ENABLED",
+                    "classification_stage": "ECS_PRE"
+                  },
+                  "SerpEthic": {
+                    "reason": "LR_EARLY_PRIORITY",
+                    "classification_stage": "ECS_POST"
+                  }
+                },
+                "pre_predicts": {
+                  "GeneralConversation": 5.75933361,
+                  "alice.general_conversation": 0,
+                  "Search": -4.91833496,
+                  "HollywoodMusic": -5.66624165,
+                  "SerpEthic": 0,
+                  "HardcodedResponse": 0
+                },
+                "post_predicts": {
+                  "HardcodedResponse": 0
+                }
+              },
+              "experiments": {},
+              "alice_2_effective_settings": {
+                "effective_settings": {
+                  "mode": "Base"
+                }
+              },
+              "directives": [],
+              "directives_execution_policy": "BeforeSpeech"
+            },
+            "effective_alice_2_settings": {
+              "mode": "Base"
+            },
+            "voice_response": {},
+            "counteractivation_features": {
+              "scenario_features": {}
+            }
+          },
+          "header": {
+            "name": "VinsResponse",
+            "refMessageId": "42f0d320-d01a-4629-8336-e35b812c0036",
+            "messageId": "25588bfc-b9743544-fe0361e2-6c3ba1",
+            "namespace": "Vins"
+          }
+        }
+      }
+    }
+  ]
+}
