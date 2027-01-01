@@ -3382,7 +3382,7 @@ async function runAuthScript() {
 function printStatus() {
     console.log(`\n${formatWatermark()}`);
     console.log(`Auth: ${hasAuthConfig() ? '✅ OK' : '❌ не найден deepseek-auth.json'}`);
-    console.log(`Alice Auth: ${aliceProvider.hasAliceAuth(aliceAccounts) ? '✅ OK' : '⚠️ не найден alice-auth.json (npm run alice:har / alice:capture)'}`);
+    console.log(`Alice Auth: ${aliceProvider.hasAliceAuth(aliceAccounts) ? `✅ OK (${aliceAccounts.map(a => a.id).join(', ')})` : '⚠️ не найден alice-auth.json (npm run alice:har / alice:capture)'}`);
     console.log(`Auth source: ${process.env.DEEPSEEK_AUTH_DIR || DS_CONFIG_PATH}`);
     console.log(`Аккаунты: ${accounts.length ? accounts.map(a => `${a.id}${a.cooldownUntil > Date.now() ? ' (cooldown)' : ''}`).join(', ') : 'нет'}`);
     console.log(`Рабочие модели: ${SUPPORTED_MODEL_IDS.join(', ')}`);
@@ -3394,8 +3394,10 @@ async function showStartupMenu() {
     if (isTruthy(process.env.SKIP_ACCOUNT_MENU) || isTruthy(process.env.NON_INTERACTIVE) || !process.stdin.isTTY) {
         if (!hasAuthConfig()) {
             const loaded = loadDeepSeekConfig({ fatal: false });
-            if (!loaded) {
-                console.warn('[DS-API] WARNING: No DeepSeek auth config found. Starting server without upstream credentials (/health returns 200, /readyz and completion endpoints return 503). Provide deepseek-auth.json or set DEEPSEEK_AUTH_PATH / DEEPSEEK_AUTH_DIR to enable upstream requests.');
+            if (!loaded && aliceProvider.hasAliceAuth(aliceAccounts)) {
+                console.log(`[ALICE] DeepSeek auth not configured — starting proxy with Alice accounts only: ${aliceAccounts.map(a => a.id).join(', ')}.`);
+            } else if (!loaded) {
+                console.warn('[DS-API] WARNING: No DeepSeek or Alice auth config found. Starting server without upstream credentials (/health returns 200, /readyz and completion endpoints return 503). Provide deepseek-auth.json or alice-auth.json to enable upstream requests.');
             }
         }
         return true;
@@ -3420,9 +3422,14 @@ async function showStartupMenu() {
             console.log(JSON.stringify(ALL_MODEL_CAPABILITIES, null, 2));
             await prompt('\nНажмите Enter, чтобы вернуться в меню...');
         } else if (choice === '4') {
-            if (!hasAuthConfig()) {
-                console.log('Нужен deepseek-auth.json. Запустите пункт 1 или 2.');
+            const hasDeepSeek = hasAuthConfig();
+            const hasAlice = aliceProvider.hasAliceAuth(aliceAccounts);
+            if (!hasDeepSeek && !hasAlice) {
+                console.log('Нужен deepseek-auth.json (пункт 1 или 2) или alice-auth.json (npm run alice:har / alice:capture).');
                 continue;
+            }
+            if (!hasDeepSeek && hasAlice) {
+                console.log('Запуск в режиме Alice-only (deepseek-auth.json не найден, доступны модели alice*).');
             }
             return true;
         } else if (choice === '5') {
