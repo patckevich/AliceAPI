@@ -17,7 +17,7 @@ const { summarizeBody } = require('./alice_chrome_auth');
 const {
     loadAliceAccounts,
     fetchAliceState,
-    listAliceDialogs,
+    aliceRpc,
     buildAliceHeaders,
     buildSynchronizeStateEvent,
     buildTextInputEvent,
@@ -60,7 +60,7 @@ async function testWsVariant(account, variant) {
             clearTimeout(idleTimer);
             idleTimer = setTimeout(finish, ms);
         };
-        const maxTimer = setTimeout(finish, 25000);
+        const maxTimer = setTimeout(finish, 35000);
 
         const sendInput = () => {
             if (inputSent || done) return;
@@ -107,9 +107,7 @@ async function testWsVariant(account, variant) {
                     name: parsed.name || '',
                     done: Boolean(parsed.done),
                     textPreview: (parsed.text || '').slice(0, 120),
-                    body: parsed.kind === 'stream_start'
-                        ? { is_streaming: true, dialog_id: parsed.dialogId }
-                        : summarizeBody(raw),
+                    body: summarizeBody(raw),
                 });
             }
 
@@ -134,18 +132,18 @@ async function testWsVariant(account, variant) {
                     : result.replyText + parsed.text;
             }
             if (parsed.kind === 'stream_start') {
-                // Keep listening until streamed chunks arrive and stop.
-                armIdle(15000);
+                // Keep listening long enough to capture slow/streaming responses or confirm silence.
+                armIdle(20000);
                 return;
             }
             if (parsed.kind === 'delta') {
-                armIdle(10000);
+                armIdle(12000);
                 return;
             }
             if (parsed.done) {
                 finish();
             } else {
-                armIdle(12000);
+                armIdle(15000);
             }
         });
 
@@ -158,6 +156,17 @@ async function testWsVariant(account, variant) {
             finish();
         });
     });
+
+    if (variant.params.dialogId && !result.replyText) {
+        try {
+            const rpcObj = await aliceRpc(account, '/rpc/dialog/get_objects', {
+                object_ids: [{ dialog_id: variant.params.dialogId }],
+            });
+            result.dialogRpcCheck = summarizeBody(JSON.stringify(rpcObj));
+        } catch (err) {
+            result.dialogRpcError = err.message;
+        }
+    }
 
     return result;
 }
@@ -177,22 +186,18 @@ async function main() {
         variants: [],
     };
 
-    let existingDialogId = null;
     try {
         await fetchAliceState(account);
         trace.rpcStateOk = true;
     } catch (err) {
         trace.rpcError = err.message;
     }
-    try {
-        const dialogs = await listAliceDialogs(account, 5);
-        existingDialogId = dialogs?.objects?.[0]?.dialog?.dialog_id || null;
-    } catch {}
 
     const longPrompt = 'Привет! Назови столицу Италии и подробно объясни почему так называется. Как профессор по истории.';
+    const freshDialogId = crypto.randomUUID();
     const variants = [
         {
-            name: 'A_long_no_dialog',
+            name: 'A_long_no_dialog_full_vins',
             params: {
                 text: longPrompt,
                 mode: 'Base',
@@ -201,14 +206,23 @@ async function main() {
             },
         },
         {
-            name: 'B_long_dedicated_chat',
+            name: 'B_long_dedicated_chat_rpc_check',
             params: {
                 text: longPrompt,
                 mode: 'Base',
-                dialogId: existingDialogId || crypto.randomUUID(),
+                dialogId: freshDialogId,
                 includeExperiments: true,
                 includeFeatures: true,
                 headerExtras: { dialog_type: 'DEDICATED_CHAT' },
+            },
+        },
+        {
+            name: 'C_long_no_features',
+            params: {
+                text: longPrompt,
+                mode: 'Base',
+                includeExperiments: true,
+                includeFeatures: false,
             },
         },
     ];
