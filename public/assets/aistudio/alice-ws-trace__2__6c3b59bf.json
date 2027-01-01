@@ -1,0 +1,402 @@
+{
+  "capturedAt": "2027-01-01T20:57:21.174Z",
+  "rpcStateOk": true,
+  "variants": [
+    {
+      "variant": "A_stream_no_dialog",
+      "wsConnected": true,
+      "wsCloseCode": 1000,
+      "wsError": null,
+      "effectiveMode": "Base",
+      "replyText": "",
+      "receivedFrames": [
+        {
+          "parsedKind": "ack",
+          "namespace": "System",
+          "name": "SynchronizeStateResponse",
+          "done": false,
+          "textPreview": "",
+          "body": {
+            "format": "json",
+            "data": {
+              "directive": {
+                "payload": {
+                  "SessionId": "<REDACTED len=34>"
+                },
+                "header": {
+                  "name": "SynchronizeStateResponse",
+                  "refMessageId": "2de257d3-835e-44a3-b434-39323a8ad955",
+                  "namespace": "System"
+                }
+              }
+            }
+          }
+        },
+        {
+          "parsedKind": "other",
+          "namespace": "System",
+          "name": "InputStartAck",
+          "done": false,
+          "textPreview": "",
+          "body": {
+            "format": "json",
+            "data": {
+              "directive": {
+                "payload": {
+                  "input_start_ack": {
+                    "request_start_time": 1798837041767415
+                  }
+                },
+                "header": {
+                  "name": "InputStartAck",
+                  "refMessageId": "980bd5db-e634-4db2-8e4e-43b39b4fb55b",
+                  "messageId": "e6f145b6-d2c79571-fe0cdc97-85a7eec7",
+                  "namespace": "System"
+                }
+              }
+            }
+          }
+        },
+        {
+          "parsedKind": "stream_start",
+          "namespace": "Vins",
+          "name": "VinsResponse",
+          "done": false,
+          "textPreview": "",
+          "body": {
+            "is_streaming": true,
+            "dialog_id": null
+          }
+        },
+        {
+          "parsedKind": "delta",
+          "namespace": "Vins",
+          "name": "DeferredAliceResponse",
+          "done": false,
+          "textPreview": "",
+          "body": {
+            "format": "json",
+            "data": {
+              "streaming": {
+                "source": "InitialRequest"
+              },
+              "directive": {
+                "payload": {
+                  "serialized_response": "<REDACTED_TOKEN len=27916>",
+                  "json_response": {
+                    "is_last": true,
+                    "base_response": {
+                      "cards": [
+                        {
+                          "text_card": {
+                            "text": "Париж"
+                          },
+                          "card_id": "2caee7e2-7474-27a7-40fd-6b99f31d21ea"
+                        },
+                        {
+                          "card_id": "2caee7e2-7474-27a7-40fd-6b99f31d21ea-origin",
+                          "sources_card": {
+                            "sources": [
+                              "<MAX_DEPTH>"
+                            ],
+                            "json_source_data": "[{\"Description\":\"\",\"DocumentTitle\":\"Париж — Википедия\",\"ForcedShortUrl\":\"ru.wikipedia.org\",\"FullUrl\":\"https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B8%D0%B6\",\"Num\":1,\"UrlMenu\":{\"Items\":[{\"Title\":\"ru.wikipedia.org\",\"Url\":\"https://ru.wi...<truncated len=3075>"
+                          }
+                        }
+                      ],
+                      "text": "Париж",
+                      "directives": [
+                        {
+                          "name": "send_plus_city_event",
+                          "payload": {
+                            "alice_event": {
+                              "aliceGcRequestEvent": "<MAX_DEPTH>",
+                              "type": "<MAX_DEPTH>"
+                            }
+                          },
+                          "type": "uniproxy_action",
+                          "is_led_silent": true
+                        }
+                      ]
+                    },
+                    "request_id": "98b999e5-5c95-474f-a013-7941900d4b62"
+                  }
+                },
+                "header": {
+                  "name": "DeferredAliceResponse",
+                  "refMessageId": "980bd5db-e634-4db2-8e4e-43b39b4fb55b",
+                  "messageId": "97b7f328-84888636-be2507d1-a0a6457b",
+                  "namespace": "Vins"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "variant": "B_stream_dedicated_chat",
+      "wsConnected": true,
+      "wsCloseCode": null,
+      "wsError": null,
+      "effectiveMode": "Base",
+      "replyText": "",
+      "receivedFrames": [
+        {
+          "parsedKind": "ack",
+          "namespace": "System",
+          "name": "SynchronizeStateResponse",
+          "done": false,
+          "textPreview": "",
+          "body": {
+            "format": "json",
+            "data": {
+              "directive": {
+                "payload": {
+                  "SessionId": "<REDACTED len=35>"
+                },
+                "header": {
+                  "name": "SynchronizeStateResponse",
+                  "refMessageId": "609cf4b3-2e16-4d3d-8688-6a49e463a579",
+                  "namespace": "System"
+                }
+              }
+            }
+          }
+        },
+        {
+          "parsedKind": "other",
+          "namespace": "System",
+          "name": "InputStartAck",
+          "done": false,
+          "textPreview": "",
+          "body": {
+            "format": "json",
+            "data": {
+              "directive": {
+                "payload": {
+                  "input_start_ack": {
+                    "request_start_time": 1798837049560821
+                  }
+                },
+                "header": {
+                  "name": "InputStartAck",
+                  "refMessageId": "8d365484-2478-4756-9024-737b4602bd2d",
+                  "messageId": "3cad5cac-25643224-d7b61614-b04e82d5",
+                  "namespace": "System"
+                }
+              }
+            }
+          }
+        },
+        {
+          "parsedKind": "stream_start",
+          "namespace": "Vins",
+          "name": "VinsResponse",
+          "done": false,
+          "textPreview": "",
+          "body": {
+            "is_streaming": true,
+            "dialog_id": "01a2d2ef-3853-4000-bc95-720898cc5d6b"
+          }
+        },
+        {
+          "parsedKind": "other",
+          "namespace": "System",
+          "name": "DialogControl",
+          "done": false,
+          "textPreview": "",
+          "body": {
+            "format": "json",
+            "data": {
+              "streaming": {
+                "source": "BackgroundResponseStreaming",
+                "routing": {
+                  "dialog_id": "01a2d2ef-3853-4000-bc95-720898cc5d6b"
+                }
+              },
+              "directive": {
+                "payload": {
+                  "enrich_with_full_info": {
+                    "object": {
+                      "dialog": {
+                        "alice_2_settings": {
+                          "mode": 1
+                        },
+                        "title": "Привет! Назови столицу Франции одним словом.",
+                        "dialog_state": 1,
+                        "creation_ts_ms": 1798837049568,
+                        "last_update_ts_ms": 1798837049568,
+                        "original_title": "Привет! Назови столицу Франции одним словом.",
+                        "dialog_id": "01a2d2ef-3853-4000-bc95-720898cc5d6b",
+                        "dialog_type": 2,
+                        "last_read_ts_ms": 1798837049567
+                      }
+                    }
+                  },
+                  "object_id": {
+                    "dialog_id": "01a2d2ef-3853-4000-bc95-720898cc5d6b"
+                  }
+                },
+                "header": {
+                  "name": "DialogControl",
+                  "refMessageId": "8d365484-2478-4756-9024-737b4602bd2d",
+                  "messageId": "d4f7adb1-70af032d-de32a64f-27ec9169",
+                  "namespace": "System"
+                }
+              }
+            }
+          }
+        },
+        {
+          "parsedKind": "delta",
+          "namespace": "Vins",
+          "name": "DeferredAliceResponse",
+          "done": false,
+          "textPreview": "",
+          "body": {
+            "format": "json",
+            "data": {
+              "streaming": {
+                "source": "InitialRequest",
+                "routing": {
+                  "dialog_id": "01a2d2ef-3853-4000-bc95-720898cc5d6b"
+                }
+              },
+              "directive": {
+                "payload": {
+                  "serialized_response": "<REDACTED_TOKEN len=28920>",
+                  "json_response": {
+                    "is_last": true,
+                    "base_response": {
+                      "cards": [
+                        {
+                          "text_card": {
+                            "text": "Париж"
+                          },
+                          "card_id": "39f1aec8-6407-3e56-dc4c-98bf3743441d"
+                        },
+                        {
+                          "card_id": "39f1aec8-6407-3e56-dc4c-98bf3743441d-origin",
+                          "sources_card": {
+                            "sources": [
+                              "<MAX_DEPTH>"
+                            ],
+                            "json_source_data": "[{\"Description\":\"\",\"DocumentTitle\":\"Париж — Википедия\",\"ForcedShortUrl\":\"ru.wikipedia.org\",\"FullUrl\":\"https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B8%D0%B6\",\"Num\":1,\"UrlMenu\":{\"Items\":[{\"Title\":\"ru.wikipedia.org\",\"Url\":\"https://ru.wi...<truncated len=3075>"
+                          }
+                        }
+                      ],
+                      "text": "Париж",
+                      "directives": [
+                        {
+                          "name": "send_plus_city_event",
+                          "payload": {
+                            "alice_event": {
+                              "aliceGcRequestEvent": "<MAX_DEPTH>",
+                              "type": "<MAX_DEPTH>"
+                            }
+                          },
+                          "type": "uniproxy_action",
+                          "is_led_silent": true
+                        }
+                      ]
+                    },
+                    "request_id": "a04bf609-49c0-410d-bce6-809a2c56f498"
+                  }
+                },
+                "header": {
+                  "name": "DeferredAliceResponse",
+                  "refMessageId": "8d365484-2478-4756-9024-737b4602bd2d",
+                  "messageId": "c40d2ec8-713c4119-50fbaa5d-6e450ce0",
+                  "namespace": "Vins"
+                }
+              }
+            }
+          }
+        },
+        {
+          "parsedKind": "other",
+          "namespace": "System",
+          "name": "DialogControl",
+          "done": false,
+          "textPreview": "",
+          "body": {
+            "format": "json",
+            "data": {
+              "streaming": {
+                "source": "BackgroundResponseStreaming",
+                "routing": {
+                  "dialog_id": "01a2d2ef-3853-4000-bc95-720898cc5d6b"
+                }
+              },
+              "directive": {
+                "payload": {
+                  "enrich_with_full_info": {
+                    "object": {
+                      "dialog": {
+                        "alice_2_settings": {
+                          "mode": 1
+                        },
+                        "subtitle": "Париж",
+                        "title": "Привет! Назови столицу Франции одним словом.",
+                        "dialog_state": 1,
+                        "creation_ts_ms": 1798837049568,
+                        "last_update_ts_ms": 1798837049568,
+                        "original_title": "Привет! Назови столицу Франции одним словом.",
+                        "dialog_type": 2,
+                        "dialog_id": "01a2d2ef-3853-4000-bc95-720898cc5d6b",
+                        "last_read_ts_ms": 1798837049567
+                      }
+                    }
+                  },
+                  "object_id": {
+                    "dialog_id": "01a2d2ef-3853-4000-bc95-720898cc5d6b"
+                  }
+                },
+                "header": {
+                  "name": "DialogControl",
+                  "refMessageId": "8d365484-2478-4756-9024-737b4602bd2d",
+                  "messageId": "69ba8fc7-e24f6a75-407bf06e-20f5aed9",
+                  "namespace": "System"
+                }
+              }
+            }
+          }
+        },
+        {
+          "parsedKind": "other",
+          "namespace": "System",
+          "name": "DialogControl",
+          "done": false,
+          "textPreview": "",
+          "body": {
+            "format": "json",
+            "data": {
+              "streaming": {
+                "source": "BackgroundResponseStreaming",
+                "routing": {
+                  "dialog_id": "01a2d2ef-3853-4000-bc95-720898cc5d6b"
+                }
+              },
+              "directive": {
+                "payload": {
+                  "update_time_last_read": {
+                    "time_last_read": 1798837051270261
+                  },
+                  "object_id": {
+                    "dialog_id": "01a2d2ef-3853-4000-bc95-720898cc5d6b"
+                  }
+                },
+                "header": {
+                  "name": "DialogControl",
+                  "refMessageId": "<REDACTED_TOKEN len=80>",
+                  "messageId": "1bc6d0f9-cfe4119e-3b10761a-43152176",
+                  "namespace": "System"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

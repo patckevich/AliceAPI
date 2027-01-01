@@ -112,6 +112,58 @@ test('parseUniProxyMessage handles ack, delta, final, and errors', () => {
     assert.equal(streamStart.done, false);
     assert.equal(streamStart.dialogId, 'd-stream');
 
+    const deferredDelta = alice.parseUniProxyMessage({
+        streaming: { source: 'InitialRequest', routing: { dialog_id: 'd-def-1' } },
+        directive: {
+            header: { namespace: 'Vins', name: 'DeferredAliceResponse' },
+            payload: {
+                json_response: {
+                    is_last: false,
+                    base_response: {
+                        text: 'Пар',
+                        cards: [{ text_card: { text: 'Пар' } }],
+                    },
+                },
+            },
+        },
+    });
+    assert.equal(deferredDelta.kind, 'delta');
+    assert.equal(deferredDelta.done, false);
+    assert.equal(deferredDelta.text, 'Пар');
+    assert.equal(deferredDelta.dialogId, 'd-def-1');
+
+    const deferredFinal = alice.parseUniProxyMessage({
+        streaming: { source: 'InitialRequest', routing: { dialog_id: 'd-def-1' } },
+        directive: {
+            header: { namespace: 'Vins', name: 'DeferredAliceResponse' },
+            payload: {
+                json_response: {
+                    is_last: true,
+                    base_response: {
+                        cards: [
+                            { text_card: { text: 'Париж' } },
+                            { sources_card: { sources: [] } },
+                        ],
+                    },
+                },
+            },
+        },
+    });
+    assert.equal(deferredFinal.kind, 'final');
+    assert.equal(deferredFinal.done, true);
+    assert.equal(deferredFinal.text, 'Париж');
+    assert.equal(deferredFinal.dialogId, 'd-def-1');
+
+    const dialogCtrl = alice.parseUniProxyMessage({
+        streaming: { source: 'BackgroundResponseStreaming', routing: { dialog_id: 'd-def-1' } },
+        directive: {
+            header: { namespace: 'System', name: 'DialogControl' },
+            payload: { object_id: { dialog_id: 'd-def-1' } },
+        },
+    });
+    assert.equal(dialogCtrl.kind, 'other');
+    assert.equal(dialogCtrl.dialogId, 'd-def-1');
+
     const errMsg = alice.parseUniProxyMessage({
         directive: {
             header: { namespace: 'System', name: 'InvalidAuth' },
